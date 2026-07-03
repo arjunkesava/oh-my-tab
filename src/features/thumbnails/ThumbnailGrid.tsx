@@ -1,0 +1,74 @@
+import { useState } from "react";
+import type { Thumbnail } from "@/utilities/types";
+import { useSettingsStore } from "@/store/useSettingsStore";
+import { t } from "@/utilities/i18n";
+import { ThumbnailItem } from "@/features/thumbnails/ThumbnailItem";
+import { CustomThumbnailModal } from "@/features/thumbnails/CustomThumbnailModal";
+import { PlusIcon } from "@/components/icons";
+
+export function ThumbnailGrid() {
+  const thumbnails = useSettingsStore((state) => state.thumbnails);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editing, setEditing] = useState<Thumbnail | null>(null);
+
+  const openAdd = () => {
+    setEditing(null);
+    setModalOpen(true);
+  };
+
+  const openEdit = (thumbnail: Thumbnail) => {
+    setEditing(thumbnail);
+    setModalOpen(true);
+  };
+
+  // Constrain the row width so it wraps at exactly `columns` items.
+  const itemWidth = thumbnails.size + 24;
+  const rowMaxWidth =
+    thumbnails.columns * itemWidth + (thumbnails.columns - 1) * thumbnails.gap;
+
+  return (
+    <>
+      <div
+        className="mx-auto flex flex-wrap justify-center"
+        style={{
+          gap: thumbnails.gap,
+          maxWidth: `min(90vw, ${rowMaxWidth}px)`,
+        }}
+      >
+        {thumbnails.list.map((thumbnail) => (
+          <ThumbnailItem
+            key={thumbnail.id}
+            thumbnail={thumbnail}
+            size={thumbnails.size}
+            onEdit={openEdit}
+          />
+        ))}
+
+        <button
+          type="button"
+          onClick={openAdd}
+          aria-label={t("thumbnails.add")}
+          title={t("thumbnails.add")}
+          className="flex flex-col items-center gap-2 rounded-xl p-2 outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ring"
+          style={{ width: thumbnails.size + 24 }}
+        >
+          <span
+            className="flex items-center justify-center rounded-2xl border-2 border-dashed border-white/50 text-white/80"
+            style={{ width: thumbnails.size, height: thumbnails.size }}
+          >
+            <PlusIcon className="h-6 w-6" />
+          </span>
+          <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-white drop-shadow">
+            {t("thumbnails.add")}
+          </span>
+        </button>
+      </div>
+
+      <CustomThumbnailModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        editing={editing}
+      />
+    </>
+  );
+}

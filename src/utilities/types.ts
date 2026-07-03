@@ -1,0 +1,76 @@
+export type Tier = "free" | "pro";
+
+export interface SearchEngine {
+  id: string;
+  name: string;
+  /** URL template where {q} is replaced with the URL-encoded query. */
+  queryUrl: string;
+  tier: Tier;
+}
+
+export type AiPromptMode = "query" | "clipboard";
+
+export interface AiAgent {
+  id: string;
+  name: string;
+  /** Base URL opened for this agent. */
+  url: string;
+  /**
+   * How the prompt is passed to the agent:
+   * - "query": appended as a query param via {q} in queryUrl
+   * - "clipboard": copied to clipboard, agent opened at its home page
+   */
+  promptMode: AiPromptMode;
+  /** URL template with {q} placeholder, used when promptMode is "query". */
+  queryUrl?: string;
+  tier: Tier;
+}
+
+export interface PopularSite {
+  id: string;
+  name: string;
+  url: string;
+  /** Brand color used for the fallback monogram tile. */
+  color: string;
+}
+
+export interface Thumbnail {
+  id: string;
+  name: string;
+  url: string;
+  /** Image src (favicon URL or data URI). Empty means use monogram fallback. */
+  icon?: string;
+}
+
+export type BackgroundType =
+  | "color"
+  | "standard"
+  | "upload"
+  | "unsplash"
+  | "random";
+
+export type BackgroundScale = "fit" | "fill" | "stretch";
+
+export interface BackgroundSettings {
+  type: BackgroundType;
+  scale: BackgroundScale;
+  /** For "color": a CSS color. For "standard": a standard background id. */
+  value: string;
+  /** For "upload": a data URI of the uploaded image. */
+  uploadDataUrl?: string;
+  /** For "unsplash": a search term. */
+  unsplashQuery: string;
+}
+
+export type ThemeMode = "light" | "dark" | "system";
+
+export interface ThumbnailSettings {
+  columns: number;
+  size: number;
+  gap: number;
+  list: Thumbnail[];
+}
+
+export type FeatureKey = "search" | "aiAgent" | "thumbnails";
+
+export type FeatureToggles = Record<FeatureKey, boolean>;

@@ -1,0 +1,77 @@
+{
+  "app.title": "Oh My Tab",
+
+  "search.placeholder": "Search the web…",
+  "search.submit": "Search",
+  "search.engineLabel": "Search engine",
+
+  "ai.placeholder": "Ask AI anything…",
+  "ai.submit": "Ask",
+  "ai.agentLabel": "AI agent",
+  "ai.copiedPrompt": "Prompt copied to clipboard — paste it in the AI page.",
+
+  "thumbnails.add": "Add shortcut",
+  "thumbnails.openInNewTab": "Open",
+
+  "customThumbnail.title": "Add a shortcut",
+  "customThumbnail.editTitle": "Edit shortcut",
+  "customThumbnail.urlLabel": "URL",
+  "customThumbnail.urlPlaceholder": "example.com",
+  "customThumbnail.nameLabel": "Name",
+  "customThumbnail.namePlaceholder": "My site",
+  "customThumbnail.thumbnailLabel": "Thumbnail",
+  "customThumbnail.fetchFavicon": "Fetch favicon",
+  "customThumbnail.pickFromPopular": "Or pick a popular icon",
+  "customThumbnail.save": "Save",
+  "customThumbnail.cancel": "Cancel",
+  "customThumbnail.remove": "Remove",
+  "customThumbnail.invalidUrl": "Please enter a valid URL.",
+  "customThumbnail.loading": "Fetching…",
+
+  "settings.title": "Settings",
+  "settings.open": "Open settings",
+  "settings.close": "Close",
+  "settings.done": "Done",
+
+  "settings.tab.general": "General",
+  "settings.tab.thumbnails": "Shortcuts",
+  "settings.tab.background": "Background",
+  "settings.tab.features": "Features",
+
+  "settings.general.searchEngine": "Default search engine",
+  "settings.general.aiAgent": "Default AI agent",
+  "settings.general.theme": "Theme",
+  "settings.general.theme.light": "Light",
+  "settings.general.theme.dark": "Dark",
+  "settings.general.theme.system": "System",
+
+  "settings.thumbnails.columns": "Columns per row",
+  "settings.thumbnails.size": "Thumbnail size",
+  "settings.thumbnails.gap": "Spacing",
+
+  "settings.background.type": "Background type",
+  "settings.background.type.color": "Solid color",
+  "settings.background.type.standard": "Standard",
+  "settings.background.type.upload": "Upload",
+  "settings.background.type.unsplash": "Unsplash",
+  "settings.background.type.random": "Random",
+  "settings.background.scale": "Scaling",
+  "settings.background.scale.fit": "Scale to fit",
+  "settings.background.scale.fill": "Scale to fill",
+  "settings.background.scale.stretch": "Scale to stretch",
+  "settings.background.upload": "Upload image",
+  "settings.background.uploadHint": "Stored locally on your device only.",
+  "settings.background.unsplashQuery": "Unsplash search term",
+  "settings.background.unsplashHint": "A fresh random photo loads on each new tab.",
+  "settings.background.randomHint": "A new standard background appears on every new tab.",
+  "settings.background.color": "Color",
+
+  "settings.features.title": "Show or hide features",
+  "settings.features.search": "Search bar",
+  "settings.features.aiAgent": "AI agent bar",
+  "settings.features.thumbnails": "Shortcuts",
+
+  "settings.pro.badge": "Pro",
+
+  "common.reset": "Reset"
+}
