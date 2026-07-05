@@ -31,6 +31,41 @@ function useTheme() {
   }, [theme]);
 }
 
+function formatHeaderDateTime(date: Date) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).formatToParts(date);
+
+  const getPart = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+
+  return `${getPart("weekday")} ${getPart("month")} ${getPart("day")} | ${getPart(
+    "hour"
+  )}:${getPart("minute")} ${getPart("dayPeriod")}`;
+}
+
+function HeaderDateTime() {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return (
+    <time
+      dateTime={now.toISOString()}
+      className="text-sm font-medium tabular-nums text-foreground/80 drop-shadow-sm sm:text-base"
+    >
+      {formatHeaderDateTime(now)}
+    </time>
+  );
+}
+
 function App() {
   const features = useSettingsStore((state) => state.features);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -51,12 +86,17 @@ function App() {
 
       <header className="flex justify-between p-4 animate-fade-in">
         <HistoryButton onClick={() => setHistoryOpen(true)} />
-        <SettingsModal />
+
+        <div className="flex items-center gap-6">
+          <HeaderDateTime />
+          <SettingsModal />
+        </div>
       </header>
 
       <HistoryDrawer open={historyOpen} onClose={() => setHistoryOpen(false)} />
 
       <main className="flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-20">
+        <h1 className="flex justify-center mb-2 text-5xl font-bold text-shadow-lg/30">What's on your mind?</h1>
         {features.spotlight ? (
           <div className="relative z-50 w-full animate-fade-in-up">
             <Spotlight onActiveChange={setSpotlightActive} />

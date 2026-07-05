@@ -150,7 +150,7 @@ export function Spotlight({ onActiveChange }: SpotlightProps) {
     <div
       ref={containerRef}
       className={`relative mx-auto transition-[width] duration-300 ease-out ${
-        open ? "w-full max-w-[75vw]" : "w-full max-w-md"
+        open ? "w-full max-w-[60vw]" : "w-full max-w-3xl"
       }`}
     >
       <div
