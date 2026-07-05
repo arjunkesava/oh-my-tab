@@ -93,7 +93,15 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 1,
+      version: 2,
+      migrate: (persisted, version) => {
+        const state = persisted as SettingsState;
+        if (version < 2 && state?.features) {
+          // Seed feature toggles added after v1 (e.g. spotlight) as enabled.
+          state.features = { ...DEFAULT_FEATURE_TOGGLES, ...state.features };
+        }
+        return state;
+      },
     }
   )
 );

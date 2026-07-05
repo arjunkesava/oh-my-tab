@@ -75,6 +75,6 @@ export interface ThumbnailSettings {
   list: Thumbnail[];
 }
 
-export type FeatureKey = "search" | "aiAgent" | "thumbnails";
+export type FeatureKey = "spotlight" | "search" | "aiAgent" | "thumbnails";
 
 export type FeatureToggles = Record<FeatureKey, boolean>;

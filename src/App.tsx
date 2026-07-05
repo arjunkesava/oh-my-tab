@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { BackgroundLayer } from "@/features/background/BackgroundLayer";
+import { Spotlight } from "@/features/spotlight/Spotlight";
 import { SearchBar } from "@/features/search/SearchBar";
 import { AiAgentBar } from "@/features/ai-agent/AiAgentBar";
 import { ThumbnailGrid } from "@/features/thumbnails/ThumbnailGrid";
@@ -33,11 +34,20 @@ function useTheme() {
 function App() {
   const features = useSettingsStore((state) => state.features);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [spotlightActive, setSpotlightActive] = useState(false);
   useTheme();
 
   return (
     <div className="relative flex min-h-screen w-full flex-col">
       <BackgroundLayer />
+
+      {/* Full-viewport "lights off" scrim shown while the spotlight is engaged. */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-slate-950/60 transition-opacity duration-300 ${
+          spotlightActive ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
 
       <header className="flex justify-between p-4 animate-fade-in">
         <HistoryButton onClick={() => setHistoryOpen(true)} />
@@ -47,6 +57,12 @@ function App() {
       <HistoryDrawer open={historyOpen} onClose={() => setHistoryOpen(false)} />
 
       <main className="flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-20">
+        {features.spotlight ? (
+          <div className="relative z-50 w-full animate-fade-in-up">
+            <Spotlight onActiveChange={setSpotlightActive} />
+          </div>
+        ) : null}
+
         <div className="flex w-full max-w-4xl flex-col gap-4">
           {features.search ? (
             <div className="animate-fade-in-up [animation-delay:80ms]">

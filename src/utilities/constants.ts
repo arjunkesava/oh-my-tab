@@ -330,8 +330,9 @@ export const DEFAULT_THUMBNAILS: ThumbnailSettings = {
 };
 
 export const DEFAULT_FEATURE_TOGGLES: FeatureToggles = {
-  search: true,
-  aiAgent: true,
+  spotlight: true,
+  search: false,
+  aiAgent: false,
   thumbnails: true,
 };
 
