@@ -124,10 +124,24 @@ export const STANDARD_BACKGROUNDS: { id: string; name: string; value: string }[]
 ];
 
 export const COLOR_BACKGROUNDS: { id: string; name: string; value: string }[] = [
-  { id: "indigo", name: "Indigo", value: "#667eea" },
-  { id: "rose", name: "Rose", value: "#f5576c" },
-  { id: "emerald", name: "Emerald", value: "#43e97b" },
-  { id: "slate", name: "Slate", value: "#334155" },
+  { "id": "muted-periwinkle", "name": "Muted Periwinkle", "value": "#6867aa" },
+  { "id": "sky-blue", "name": "Sky Blue", "value": "#51accc" },
+  { "id": "dusty-rose", "name": "Dusty Rose", "value": "#d1747b" },
+  { "id": "royal-blue", "name": "Royal Blue", "value": "#4553ce" },
+  { "id": "peach-cream", "name": "Peach Cream", "value": "#f7dccc" },
+  { "id": "warm-ivory", "name": "Warm Ivory", "value": "#f0dfcb" },
+  { "id": "sand-gold", "name": "Sand Gold", "value": "#cda863" },
+  { "id": "raspberry-pink", "name": "Raspberry Pink", "value": "#be5491" },
+  { "id": "vermilion", "name": "Vermilion", "value": "#d84d33" },
+  { "id": "pale-blush", "name": "Pale Blush", "value": "#f0d4cf" },
+  { "id": "light-gray", "name": "Light Gray", "value": "#e3e4e5" },
+  { "id": "baby-pink", "name": "Baby Pink", "value": "#f7dee5" },
+  { "id": "slate-gray", "name": "Slate Gray", "value": "#7a7b80" },
+  { "id": "silver-gray", "name": "Silver Gray", "value": "#bebfc4" },
+  { "id": "charcoal-gray", "name": "Charcoal Gray", "value": "#545554" },
+  { "id": "teal", "name": "Teal", "value": "#347773" },
+  { "id": "seafoam-green", "name": "Seafoam Green", "value": "#80c2a4" },
+  { "id": "marigold", "name": "Marigold", "value": "#f3bb44" } 
 ];
 
 /**
@@ -218,6 +232,49 @@ export const PATTERN_BACKGROUNDS: {
       "conic-gradient(from 45deg at 50% 35%,#0000 75%,#bf7878 0) calc(90px/2) 0/90px calc(2*90px)," +
       "conic-gradient(#0004 135deg,#0000 0 225deg,#0009 0) 0 0/90px 90px," +
       "linear-gradient(#bf7878 50%,#2e4952 0) 0 90px/90px calc(2*90px)",
+  },
+];
+
+export const IMAGE_BACKGROUNDS: { id: string; name: string; src: string }[] = [
+  {
+    id: "andrew-ridley",
+    name: "Andrew Ridley",
+    src: "/backgrounds/andrew-ridley-jR4Zf-riEjI-unsplash.jpg",
+  },
+  {
+    id: "jeremy-thomas",
+    name: "Jeremy Thomas",
+    src: "/backgrounds/jeremy-thomas-4dpAqfTbvKA-unsplash.jpg",
+  },
+  {
+    id: "jonatan-pie",
+    name: "Jonatan Pie",
+    src: "/backgrounds/jonatan-pie-3l3RwQdHRHg-unsplash.jpg",
+  },
+  {
+    id: "mitchell-luo",
+    name: "Mitchell Luo",
+    src: "/backgrounds/mitchell-luo-xREzOtWzDrQ-unsplash.jpg",
+  },
+  {
+    id: "patrick-tomasso",
+    name: "Patrick Tomasso",
+    src: "/backgrounds/patrick-tomasso-5hvn-2WW6rY-unsplash.jpg",
+  },
+  {
+    id: "shur-shu",
+    name: "Shur Shu",
+    src: "/backgrounds/shur-shu-kKvQJ6rK6S4-unsplash.jpg",
+  },
+  {
+    id: "simon",
+    name: "Simon",
+    src: "/backgrounds/simon-twukN12EN7c-unsplash.jpg",
+  },
+  {
+    id: "xinyi-wen",
+    name: "Xinyi Wen",
+    src: "/backgrounds/xinyi-wen-qjCHPZbeXCQ-unsplash.jpg",
   },
 ];
 

@@ -62,7 +62,7 @@ export function AiAgentBar() {
       className="glass-panel flex w-full flex-col gap-2 rounded-2xl p-3 transition-all duration-300 hover:-translate-y-0.5"
     >
       <div className="flex items-start gap-2">
-        <SparklesIcon className="mt-2 h-5 w-5 shrink-0 text-foreground/70" />
+        <SparklesIcon className="mt-2 h-5 w-5 shrink-0 text-slate-700" />
         <Textarea
           value={prompt}
           onChange={(event) => {
@@ -74,7 +74,7 @@ export function AiAgentBar() {
           onKeyDown={handleKeyDown}
           placeholder={t("ai.placeholder")}
           aria-label={t("ai.placeholder")}
-          className="min-h-[48px] resize-none border-0 bg-transparent text-base shadow-none placeholder:text-foreground/50 focus-visible:ring-0"
+          className="min-h-[48px] resize-none border-0 bg-transparent text-base text-slate-800 shadow-none placeholder:text-slate-500 focus-visible:ring-0"
           rows={1}
         />
       </div>
@@ -82,7 +82,7 @@ export function AiAgentBar() {
       <div className="flex items-center justify-between gap-2">
         <Select value={agent.id} onValueChange={setAiAgent}>
           <SelectTrigger
-            className="w-auto min-w-[10rem] rounded-xl border-0 bg-white/5 text-foreground/80 transition-colors hover:bg-white/10 focus:ring-0"
+            className="w-auto min-w-[10rem] rounded-xl border-0 bg-slate-900/[0.06] text-slate-700 transition-colors hover:bg-slate-900/10 focus:ring-0"
             aria-label={t("ai.agentLabel")}
           >
             <SelectValue />
@@ -106,7 +106,7 @@ export function AiAgentBar() {
       </div>
 
       {hint ? (
-        <p className="text-xs text-foreground/70" role="status">
+        <p className="text-xs text-slate-700" role="status">
           {hint}
         </p>
       ) : null}

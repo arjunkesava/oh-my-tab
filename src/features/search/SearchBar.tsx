@@ -42,7 +42,7 @@ export function SearchBar() {
       role="search"
     >
       <div className="flex flex-1 items-center gap-2 pl-3">
-        <SearchIcon className="h-5 w-5 shrink-0 text-foreground/70" />
+        <SearchIcon className="h-5 w-5 shrink-0 text-slate-700" />
         <Input
           type="search"
           value={query}
@@ -51,14 +51,23 @@ export function SearchBar() {
           onBlur={() => setFocused(false)}
           placeholder={t("search.placeholder")}
           aria-label={t("search.placeholder")}
-          className="border-0 bg-transparent text-base shadow-none placeholder:text-foreground/50 focus-visible:ring-0"
+          className="border-0 bg-transparent text-base text-slate-800 shadow-none placeholder:text-slate-500 focus-visible:ring-0"
           autoFocus
         />
       </div>
 
+      <Button
+        type="submit"
+        size="icon"
+        aria-label={t("search.submit")}
+        className="rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95"
+      >
+        <SearchIcon className="h-5 w-5" />
+      </Button>
+
       <Select value={engine.id} onValueChange={setSearchEngine}>
         <SelectTrigger
-          className="w-auto min-w-[7.5rem] rounded-xl border-0 bg-white/5 text-foreground/80 shadow-none transition-colors hover:bg-white/10 focus:ring-0"
+          className="w-auto min-w-[7.5rem] rounded-xl border-0 bg-slate-900/[0.06] text-slate-700 shadow-none transition-colors hover:bg-slate-900/10 focus:ring-0"
           aria-label={t("search.engineLabel")}
         >
           <SelectValue />
@@ -71,15 +80,6 @@ export function SearchBar() {
           ))}
         </SelectContent>
       </Select>
-
-      <Button
-        type="submit"
-        size="icon"
-        aria-label={t("search.submit")}
-        className="rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95"
-      >
-        <SearchIcon className="h-5 w-5" />
-      </Button>
     </form>
   );
 }

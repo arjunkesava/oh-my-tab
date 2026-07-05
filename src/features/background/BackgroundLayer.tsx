@@ -1,6 +1,10 @@
 import { useMemo } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
-import { PATTERN_BACKGROUNDS, STANDARD_BACKGROUNDS } from "@/utilities/constants";
+import {
+  IMAGE_BACKGROUNDS,
+  PATTERN_BACKGROUNDS,
+  STANDARD_BACKGROUNDS,
+} from "@/utilities/constants";
 import type { BackgroundScale, BackgroundSettings } from "@/utilities/types";
 
 function scaleToBackgroundSize(scale: BackgroundScale): string {
@@ -36,6 +40,14 @@ function resolvePatternStyle(background: BackgroundSettings): React.CSSPropertie
   return { background: match.value, backgroundSize: match.size };
 }
 
+/** Resolves the src for the selected bundled image background. */
+function resolveImageSrc(background: BackgroundSettings): string {
+  const match =
+    IMAGE_BACKGROUNDS.find((img) => img.id === background.value) ??
+    IMAGE_BACKGROUNDS[0];
+  return match.src;
+}
+
 /**
  * Renders the full-screen background layer based on the current settings.
  * Random and Unsplash types resolve to a fresh value on each mount (new tab).
@@ -56,6 +68,11 @@ export function BackgroundLayer() {
         return { background: background.value };
       case "pattern":
         return resolvePatternStyle(background);
+      case "images":
+        return {
+          ...common,
+          backgroundImage: `url(${resolveImageSrc(background)})`,
+        };
       case "upload":
         return background.uploadDataUrl
           ? { ...common, backgroundImage: `url(${background.uploadDataUrl})` }

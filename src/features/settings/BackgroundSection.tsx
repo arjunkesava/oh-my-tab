@@ -2,6 +2,7 @@ import { type ChangeEvent, type ReactNode, useRef } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import {
   COLOR_BACKGROUNDS,
+  IMAGE_BACKGROUNDS,
   PATTERN_BACKGROUNDS,
   STANDARD_BACKGROUNDS,
   UNSPLASH_BACKGROUNDS,
@@ -86,6 +87,7 @@ export function BackgroundSection() {
   const isColor = background.type === "color";
   const isUnsplash = background.type === "unsplash";
   const isPattern = background.type === "pattern";
+  const isImages = background.type === "images";
   const isColorPreset =
     isColor && COLOR_BACKGROUNDS.some((c) => c.value === background.value);
 
@@ -139,6 +141,31 @@ export function BackgroundSection() {
                 }`}
                 style={{ background: pattern.value, backgroundSize: pattern.size }}
                 title={pattern.name}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <Label>{t("settings.background.section.images")}</Label>
+        <div className="grid grid-cols-3 gap-2">
+          {IMAGE_BACKGROUNDS.map((image) => {
+            const selected = isImages && background.value === image.id;
+            return (
+              <button
+                key={image.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() =>
+                  setBackground({ type: "images", value: image.id })
+                }
+                className={`h-16 rounded-lg bg-cover bg-center ring-offset-2 transition ${
+                  selected ? "ring-2 ring-primary" : ""
+                }`}
+                style={{ backgroundImage: `url(${image.src})` }}
+                title={image.name}
               />
             );
           })}

@@ -70,38 +70,35 @@
 }
 
 @layer components {
-  /* Premium frosted-glass surface used across the new-tab UI. */
+  /*
+   * Readable light-gray frosted surface used across the new-tab UI. The high
+   * opacity keeps text/icons legible with a compliant contrast ratio no matter
+   * how light or busy the underlying background is.
+   */
   .glass-panel {
-    background: linear-gradient(
-      135deg,
-      hsl(0 0% 100% / 0.18) 0%,
-      hsl(0 0% 100% / 0.08) 100%
-    );
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid hsl(0 0% 100% / 0.22);
+    background: hsl(220 16% 96% / 0.82);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(0 0% 100% / 0.6);
     box-shadow:
-      0 10px 30px -12px hsl(220 40% 5% / 0.45),
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.25);
+      0 10px 30px -12px hsl(220 40% 5% / 0.35),
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.7);
   }
 
+  /* Keep the surface light-gray in dark mode too so controls stay readable. */
   .dark .glass-panel {
-    background: linear-gradient(
-      135deg,
-      hsl(0 0% 100% / 0.1) 0%,
-      hsl(0 0% 100% / 0.03) 100%
-    );
-    border-color: hsl(0 0% 100% / 0.12);
+    background: hsl(220 16% 94% / 0.8);
+    border-color: hsl(0 0% 100% / 0.5);
     box-shadow:
-      0 16px 40px -14px hsl(220 60% 2% / 0.7),
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.12);
+      0 16px 40px -14px hsl(220 60% 2% / 0.5),
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.6);
   }
 
   .glass-panel-focus {
     box-shadow:
-      0 10px 40px -10px hsl(220 40% 5% / 0.5),
-      0 0 0 3px hsl(0 0% 100% / 0.25),
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.3);
+      0 10px 40px -10px hsl(220 40% 5% / 0.4),
+      0 0 0 3px hsl(221 83% 53% / 0.45),
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.7);
   }
 }
 

@@ -48,6 +48,7 @@ export type BackgroundType =
   | "color"
   | "standard"
   | "pattern"
+  | "images"
   | "upload"
   | "unsplash"
   | "random";
@@ -57,7 +58,7 @@ export type BackgroundScale = "fit" | "fill" | "stretch";
 export interface BackgroundSettings {
   type: BackgroundType;
   scale: BackgroundScale;
-  /** For "color": a CSS color. For "standard"/"pattern": a background id. */
+  /** For "color": a CSS color. For "standard"/"pattern"/"images": a background id. */
   value: string;
   /** For "upload": a data URI of the uploaded image. */
   uploadDataUrl?: string;

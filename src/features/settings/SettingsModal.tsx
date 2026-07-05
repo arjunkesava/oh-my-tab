@@ -25,7 +25,7 @@ export function SettingsModal() {
           variant="ghost"
           size="icon"
           aria-label={t("settings.open")}
-          className="glass-panel rounded-full text-white transition-all duration-300 hover:rotate-45 hover:scale-105"
+          className="glass-panel rounded-full text-slate-700 transition-all duration-300 hover:rotate-45 hover:scale-105"
         >
           <SettingsIcon className="h-5 w-5" />
         </Button>
