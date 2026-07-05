@@ -276,6 +276,31 @@ export const IMAGE_BACKGROUNDS: { id: string; name: string; src: string }[] = [
     name: "Xinyi Wen",
     src: "/backgrounds/xinyi-wen-qjCHPZbeXCQ-unsplash.jpg",
   },
+  {
+    id: "daniel-leone",
+    name: "Daniel Leone",
+    src: "/backgrounds/daniel-leone-v7daTKlZzaw-unsplash.jpg",
+  },
+  {
+    id: "jonatan-pie",
+    name: "Jonatan Pie",
+    src: "/backgrounds/jonatan-pie-h8nxGssjQXs-unsplash.jpg",
+  },
+  {
+    id: "madison-bracagila",
+    name: "Madison Bracagila",
+    src: "/backgrounds/madison-bracaglia-fcWAwPKpkTU-unsplash.jpg",
+  },
+  {
+    id: "qingbao-meng",
+    name: "Qingbao Meng",
+    src: "/backgrounds/qingbao-meng-01_igFr7hd4-unsplash.jpg",
+  },
+  {
+    id: "retrosupply",
+    name: "Retrosupply",
+    src: "/backgrounds/retrosupply-jLwVAUtLOAQ-unsplash.jpg",
+  },
 ];
 
 export const UNSPLASH_BACKGROUNDS: { id: string; name: string; query: string }[] = [
