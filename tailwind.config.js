@@ -56,11 +56,31 @@ export default {
         spin: {
           to: { transform: "rotate(360deg)" },
         },
+        "fade-in-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0) translateX(0) scale(1)" },
+          "50%": { transform: "translateY(-30px) translateX(20px) scale(1.05)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translateY(0) translateX(0) scale(1)" },
+          "50%": { transform: "translateY(25px) translateX(-25px) scale(1.08)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         spin: "spin 1s linear infinite",
+        "fade-in-up": "fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "fade-in": "fade-in 0.8s ease-out both",
+        float: "float 18s ease-in-out infinite",
+        "float-slow": "float-slow 24s ease-in-out infinite",
       },
     },
   },

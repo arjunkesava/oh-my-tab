@@ -195,6 +195,11 @@ export function CustomThumbnailModal({
                   if (!name.trim()) {
                     setName(site.name);
                   }
+                  if (site.icon) {
+                    setIcon(site.icon);
+                    setFavicon({ status: "success", icon: site.icon });
+                    return;
+                  }
                   setIcon(undefined);
                   setFavicon({ status: "idle" });
                   void loadFavicon(site.url)
@@ -207,7 +212,15 @@ export function CustomThumbnailModal({
                 className="flex aspect-square items-center justify-center rounded-lg text-sm font-semibold text-white transition hover:scale-105"
                 style={{ backgroundColor: site.color }}
               >
-                {getMonogram(site.name)}
+                {site.icon ? (
+                  <img
+                    src={site.icon}
+                    alt=""
+                    className="h-3/5 w-3/5 object-contain"
+                  />
+                ) : (
+                  getMonogram(site.name)
+                )}
               </button>
             ))}
           </div>

@@ -36,18 +36,26 @@ function App() {
     <div className="relative flex min-h-screen w-full flex-col">
       <BackgroundLayer />
 
-      <header className="flex justify-end p-4">
+      <header className="flex justify-end p-4 animate-fade-in">
         <SettingsModal />
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 pb-16">
-        <div className="flex w-full max-w-2xl flex-col gap-4">
-          {features.search ? <SearchBar /> : null}
-          {features.aiAgent ? <AiAgentBar /> : null}
+      <main className="flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-20">
+        <div className="flex w-full max-w-4xl flex-col gap-4">
+          {features.search ? (
+            <div className="animate-fade-in-up [animation-delay:80ms]">
+              <SearchBar />
+            </div>
+          ) : null}
+          {features.aiAgent ? (
+            <div className="animate-fade-in-up [animation-delay:180ms]">
+              <AiAgentBar />
+            </div>
+          ) : null}
         </div>
 
         {features.thumbnails ? (
-          <section className="w-full max-w-4xl">
+          <section className="w-full max-w-4xl animate-fade-in-up [animation-delay:280ms]">
             <ThumbnailGrid />
           </section>
         ) : null}

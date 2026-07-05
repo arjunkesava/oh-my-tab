@@ -1,11 +1,15 @@
-import { type ChangeEvent, useRef } from "react";
+import { type ChangeEvent, type ReactNode, useRef } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
-import { STANDARD_BACKGROUNDS } from "@/utilities/constants";
-import type { BackgroundScale, BackgroundType } from "@/utilities/types";
+import {
+  COLOR_BACKGROUNDS,
+  PATTERN_BACKGROUNDS,
+  STANDARD_BACKGROUNDS,
+  UNSPLASH_BACKGROUNDS,
+} from "@/utilities/constants";
+import type { BackgroundScale } from "@/utilities/types";
 import { t } from "@/utilities/i18n";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -14,14 +18,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const BACKGROUND_TYPES: { value: BackgroundType; labelKey: string }[] = [
-  { value: "standard", labelKey: "settings.background.type.standard" },
-  { value: "random", labelKey: "settings.background.type.random" },
-  { value: "color", labelKey: "settings.background.type.color" },
-  { value: "upload", labelKey: "settings.background.type.upload" },
-  { value: "unsplash", labelKey: "settings.background.type.unsplash" },
-];
-
 const SCALE_OPTIONS: { value: BackgroundScale; labelKey: string }[] = [
   { value: "fit", labelKey: "settings.background.scale.fit" },
   { value: "fill", labelKey: "settings.background.scale.fill" },
@@ -29,6 +25,45 @@ const SCALE_OPTIONS: { value: BackgroundScale; labelKey: string }[] = [
 ];
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+function RadioDot({ selected }: { selected: boolean }) {
+  return (
+    <span
+      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+        selected ? "border-primary" : "border-muted-foreground"
+      }`}
+    >
+      {selected ? <span className="h-2 w-2 rounded-full bg-primary" /> : null}
+    </span>
+  );
+}
+
+function RadioOption({
+  selected,
+  onSelect,
+  children,
+}: {
+  selected: boolean;
+  onSelect: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onSelect}
+      className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition ${
+        selected
+          ? "border-primary bg-primary/10 text-foreground"
+          : "border-input bg-background text-muted-foreground hover:bg-accent"
+      }`}
+    >
+      <RadioDot selected={selected} />
+      {children}
+    </button>
+  );
+}
 
 export function BackgroundSection() {
   const background = useSettingsStore((state) => state.background);
@@ -47,142 +82,215 @@ export function BackgroundSection() {
     reader.readAsDataURL(file);
   };
 
-  const showScale = background.type !== "color";
+  const isStandard = background.type === "standard";
+  const isColor = background.type === "color";
+  const isUnsplash = background.type === "unsplash";
+  const isPattern = background.type === "pattern";
+  const isColorPreset =
+    isColor && COLOR_BACKGROUNDS.some((c) => c.value === background.value);
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <Label>{t("settings.background.type")}</Label>
+    <div
+      role="radiogroup"
+      aria-label={t("settings.background.type")}
+      className="space-y-6"
+    >
+      <section className="space-y-2">
+        <Label>{t("settings.background.section.standard")}</Label>
+        <div className="grid grid-cols-3 gap-2">
+          {STANDARD_BACKGROUNDS.map((bg) => {
+            const selected = isStandard && background.value === bg.id;
+            return (
+              <button
+                key={bg.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() =>
+                  setBackground({ type: "standard", value: bg.id })
+                }
+                className={`h-16 rounded-lg ring-offset-2 transition ${
+                  selected ? "ring-2 ring-primary" : ""
+                }`}
+                style={{ background: bg.value }}
+                title={bg.name}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <Label>{t("settings.background.section.pattern")}</Label>
+        <div className="grid grid-cols-3 gap-2">
+          {PATTERN_BACKGROUNDS.map((pattern) => {
+            const selected = isPattern && background.value === pattern.id;
+            return (
+              <button
+                key={pattern.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() =>
+                  setBackground({ type: "pattern", value: pattern.id })
+                }
+                className={`h-16 rounded-lg ring-offset-2 transition ${
+                  selected ? "ring-2 ring-primary" : ""
+                }`}
+                style={{ background: pattern.value, backgroundSize: pattern.size }}
+                title={pattern.name}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <Label>{t("settings.background.section.color")}</Label>
+        <div className="flex flex-wrap items-center gap-2">
+          {COLOR_BACKGROUNDS.map((color) => {
+            const selected = isColor && background.value === color.value;
+            return (
+              <button
+                key={color.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() =>
+                  setBackground({ type: "color", value: color.value })
+                }
+                className={`h-10 w-10 rounded-full ring-offset-2 transition ${
+                  selected ? "ring-2 ring-primary" : ""
+                }`}
+                style={{ background: color.value }}
+                title={color.name}
+              />
+            );
+          })}
+          <label
+            className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition ${
+              isColor && !isColorPreset
+                ? "border-primary bg-primary/10 text-foreground"
+                : "border-input bg-background text-muted-foreground hover:bg-accent"
+            }`}
+          >
+            <RadioDot selected={isColor && !isColorPreset} />
+            {t("settings.background.customColor")}
+            <input
+              type="color"
+              value={/^#/.test(background.value) ? background.value : "#667eea"}
+              onChange={(event) =>
+                setBackground({ type: "color", value: event.target.value })
+              }
+              className="h-6 w-8 cursor-pointer rounded border border-input bg-background"
+            />
+          </label>
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <Label>{t("settings.background.section.unsplash")}</Label>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {UNSPLASH_BACKGROUNDS.map((preset) => {
+            const selected =
+              isUnsplash && background.unsplashQuery === preset.query;
+            return (
+              <RadioOption
+                key={preset.id}
+                selected={selected}
+                onSelect={() =>
+                  setBackground({
+                    type: "unsplash",
+                    unsplashQuery: preset.query,
+                  })
+                }
+              >
+                {preset.name}
+              </RadioOption>
+            );
+          })}
+        </div>
+        <Input
+          id="unsplash-query"
+          value={background.unsplashQuery}
+          onChange={(event) =>
+            setBackground({
+              type: "unsplash",
+              unsplashQuery: event.target.value,
+            })
+          }
+          placeholder="nature, city, space…"
+        />
+        <p className="text-xs text-muted-foreground">
+          {t("settings.background.unsplashHint")}
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <Label>{t("settings.background.section.random")}</Label>
+        <RadioOption
+          selected={background.type === "random"}
+          onSelect={() => setBackground({ type: "random" })}
+        >
+          {t("settings.background.randomOption")}
+        </RadioOption>
+        <p className="text-xs text-muted-foreground">
+          {t("settings.background.randomHint")}
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <Label>{t("settings.background.section.upload")}</Label>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleUpload}
+          className="hidden"
+        />
+        <div className="flex items-center gap-3">
+          <RadioOption
+            selected={background.type === "upload"}
+            onSelect={() => {
+              setBackground({ type: "upload" });
+              fileInputRef.current?.click();
+            }}
+          >
+            {t("settings.background.chooseFile")}
+          </RadioOption>
+          {background.uploadDataUrl ? (
+            <img
+              src={background.uploadDataUrl}
+              alt=""
+              className="h-12 w-20 rounded object-cover"
+            />
+          ) : null}
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {t("settings.background.uploadHint")}
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <Label>{t("settings.background.scale")}</Label>
         <Select
-          value={background.type}
+          value={background.scale}
           onValueChange={(value) =>
-            setBackground({ type: value as BackgroundType })
+            setBackground({ scale: value as BackgroundScale })
           }
         >
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {BACKGROUND_TYPES.map((option) => (
+            {SCALE_OPTIONS.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {t(option.labelKey)}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-      </div>
-
-      {background.type === "standard" ? (
-        <div className="space-y-2">
-          <div className="grid grid-cols-3 gap-2">
-            {STANDARD_BACKGROUNDS.map((bg) => (
-              <button
-                key={bg.id}
-                type="button"
-                onClick={() => setBackground({ value: bg.id })}
-                className={`h-16 rounded-lg ring-offset-2 transition ${
-                  background.value === bg.id ? "ring-2 ring-primary" : ""
-                }`}
-                style={{ background: bg.value }}
-                title={bg.name}
-              />
-            ))}
-          </div>
-        </div>
-      ) : null}
-
-      {background.type === "random" ? (
-        <p className="text-sm text-muted-foreground">
-          {t("settings.background.randomHint")}
-        </p>
-      ) : null}
-
-      {background.type === "color" ? (
-        <div className="space-y-2">
-          <Label htmlFor="bg-color">{t("settings.background.color")}</Label>
-          <input
-            id="bg-color"
-            type="color"
-            value={/^#/.test(background.value) ? background.value : "#667eea"}
-            onChange={(event) => setBackground({ value: event.target.value })}
-            className="h-10 w-16 cursor-pointer rounded border border-input bg-background"
-          />
-        </div>
-      ) : null}
-
-      {background.type === "upload" ? (
-        <div className="space-y-2">
-          <Label>{t("settings.background.upload")}</Label>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleUpload}
-            className="hidden"
-          />
-          <div className="flex items-center gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              {t("settings.background.upload")}
-            </Button>
-            {background.uploadDataUrl ? (
-              <img
-                src={background.uploadDataUrl}
-                alt=""
-                className="h-12 w-20 rounded object-cover"
-              />
-            ) : null}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {t("settings.background.uploadHint")}
-          </p>
-        </div>
-      ) : null}
-
-      {background.type === "unsplash" ? (
-        <div className="space-y-2">
-          <Label htmlFor="unsplash-query">
-            {t("settings.background.unsplashQuery")}
-          </Label>
-          <Input
-            id="unsplash-query"
-            value={background.unsplashQuery}
-            onChange={(event) =>
-              setBackground({ unsplashQuery: event.target.value })
-            }
-            placeholder="nature, city, space…"
-          />
-          <p className="text-xs text-muted-foreground">
-            {t("settings.background.unsplashHint")}
-          </p>
-        </div>
-      ) : null}
-
-      {showScale ? (
-        <div className="space-y-2">
-          <Label>{t("settings.background.scale")}</Label>
-          <Select
-            value={background.scale}
-            onValueChange={(value) =>
-              setBackground({ scale: value as BackgroundScale })
-            }
-          >
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {SCALE_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {t(option.labelKey)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      ) : null}
+      </section>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function ThumbnailIcon({ name, icon, size, color }: ThumbnailIconProps) {
 
   return (
     <div
-      className="flex items-center justify-center overflow-hidden rounded-2xl bg-background/90 shadow-md ring-1 ring-black/5"
+      className="flex items-center justify-center overflow-hidden rounded-2xl bg-white/90 shadow-lg ring-1 ring-white/40 transition-all duration-300 group-hover:shadow-2xl group-hover:ring-white/70"
       style={{ width: size, height: size }}
     >
       {icon ? (

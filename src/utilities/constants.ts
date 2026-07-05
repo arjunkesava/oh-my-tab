@@ -96,21 +96,21 @@ export const AI_AGENTS: AiAgent[] = [
 export const DEFAULT_AI_AGENT_ID = "chatgpt";
 
 export const POPULAR_SITES: PopularSite[] = [
-  { id: "gmail", name: "Gmail", url: "https://mail.google.com", color: "#EA4335" },
-  { id: "youtube", name: "YouTube", url: "https://www.youtube.com", color: "#FF0000" },
-  { id: "instagram", name: "Instagram", url: "https://www.instagram.com", color: "#E4405F" },
-  { id: "whatsapp", name: "WhatsApp Web", url: "https://web.whatsapp.com", color: "#25D366" },
-  { id: "slack", name: "Slack", url: "https://slack.com", color: "#4A154B" },
-  { id: "netflix", name: "Netflix", url: "https://www.netflix.com", color: "#E50914" },
+  { id: "gmail", name: "Gmail", url: "https://mail.google.com", color: "#EA4335", icon: "/thumbnails/gmail.svg" },
+  { id: "youtube", name: "YouTube", url: "https://www.youtube.com", color: "#FF0000", icon: "/thumbnails/youtube.svg" },
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com", color: "#E4405F", icon: "/thumbnails/instagram.svg" },
+  { id: "whatsapp", name: "WhatsApp Web", url: "https://web.whatsapp.com", color: "#25D366", icon: "/thumbnails/whatsapp.svg" },
+  { id: "slack", name: "Slack", url: "https://slack.com", color: "#4A154B", icon: "/thumbnails/slack.svg" },
+  { id: "netflix", name: "Netflix", url: "https://www.netflix.com", color: "#E50914", icon: "/thumbnails/netflix.svg" },
   { id: "hotstar", name: "Hotstar", url: "https://www.hotstar.com", color: "#1F80E0" },
   { id: "hulu", name: "Hulu", url: "https://www.hulu.com", color: "#1CE783" },
   { id: "outlook", name: "Outlook", url: "https://outlook.live.com", color: "#0078D4" },
-  { id: "github", name: "GitHub", url: "https://github.com", color: "#181717" },
-  { id: "x", name: "X", url: "https://x.com", color: "#000000" },
-  { id: "reddit", name: "Reddit", url: "https://www.reddit.com", color: "#FF4500" },
-  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com", color: "#0A66C2" },
-  { id: "amazon", name: "Amazon", url: "https://www.amazon.com", color: "#FF9900" },
-  { id: "spotify", name: "Spotify", url: "https://open.spotify.com", color: "#1DB954" },
+  { id: "github", name: "GitHub", url: "https://github.com", color: "#181717", icon: "/thumbnails/github.svg" },
+  { id: "x", name: "X", url: "https://x.com", color: "#000000", icon: "/thumbnails/x.svg" },
+  { id: "reddit", name: "Reddit", url: "https://www.reddit.com", color: "#FF4500", icon: "/thumbnails/reddit.svg" },
+  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com", color: "#0A66C2", icon: "/thumbnails/linkedin.svg" },
+  { id: "amazon", name: "Amazon", url: "https://www.amazon.com", color: "#FF9900", icon: "/thumbnails/amazon.svg" },
+  { id: "spotify", name: "Spotify", url: "https://open.spotify.com", color: "#1DB954", icon: "/thumbnails/spotify.svg" },
   { id: "maps", name: "Maps", url: "https://maps.google.com", color: "#34A853" },
 ];
 
@@ -121,6 +121,111 @@ export const STANDARD_BACKGROUNDS: { id: string; name: string; value: string }[]
   { id: "forest", name: "Forest", value: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)" },
   { id: "dusk", name: "Dusk", value: "linear-gradient(135deg, #355c7d 0%, #6c5b7b 50%, #c06c84 100%)" },
   { id: "midnight", name: "Midnight", value: "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)" },
+];
+
+export const COLOR_BACKGROUNDS: { id: string; name: string; value: string }[] = [
+  { id: "indigo", name: "Indigo", value: "#667eea" },
+  { id: "rose", name: "Rose", value: "#f5576c" },
+  { id: "emerald", name: "Emerald", value: "#43e97b" },
+  { id: "slate", name: "Slate", value: "#334155" },
+];
+
+/**
+ * Pure-CSS geometric patterns. Each entry carries a fully-resolved `background`
+ * shorthand (no CSS variables) and, where the source relied on a separate
+ * `background-size`, a `size` value. Patterns tile via the default repeat.
+ */
+export const PATTERN_BACKGROUNDS: {
+  id: string;
+  name: string;
+  value: string;
+  size?: string;
+}[] = [
+  {
+    id: "checks",
+    name: "Checks",
+    value:
+      "conic-gradient(from 90deg at 2px 2px,#0000 90deg,#336666 0),conic-gradient(from 90deg at 1px 1px,#0000 90deg,#336666 0),#ffffff",
+    size: "100px 100px,20px 20px",
+  },
+  {
+    id: "mosaic",
+    name: "Mosaic",
+    value:
+      "conic-gradient(from 30deg at 50% 25%,#0000 300deg,#cd2942 0) calc(0.2885*162px) calc(7*162px/12)," +
+      "conic-gradient(from 30deg at 50% 25%,#0000 300deg,#cd2942 0) 0 calc(162px/12)," +
+      "conic-gradient(from 120deg at 50% calc(250%/3),#62928c 120deg,#0000 0)," +
+      "repeating-conic-gradient(from 30deg,#0000 0 60deg,#e8cba9 0 120deg)," +
+      "repeating-conic-gradient(#33152e 0 60deg,#62928c 0 120deg,#414352 0 180deg)",
+    size: "calc(0.577*162px) 162px",
+  },
+  {
+    id: "dots-diagonal",
+    name: "Diagonal Dots",
+    value:
+      "radial-gradient(calc(34px/2),#ffffff 97%,#0000)," +
+      "radial-gradient(calc(34px/2),#ffffff 97%,#0000) calc(2*34px) calc(2*34px)," +
+      "repeating-conic-gradient(from 45deg,#0000 0 25%,#7e1121 0 50%) calc(-.707*34px) calc(-.707*34px)," +
+      "repeating-linear-gradient(135deg,#ffffff calc(34px/-2) calc(34px/2),#7e1121 0 calc(2.328*34px))",
+    size: "calc(4*34px) calc(4*34px)",
+  },
+  {
+    id: "cubes",
+    name: "Cubes",
+    value:
+      "conic-gradient(from 120deg at 50% 87.5%,#f6edb3 120deg,#0000 0)," +
+      "conic-gradient(from 120deg at 50% 87.5%,#f6edb3 120deg,#0000 0) 0 calc(194px/2)," +
+      "conic-gradient(from 180deg at 75%,#acc4a3 60deg,#0000 0)," +
+      "conic-gradient(from 60deg at 75% 75%,#f6edb3 0 60deg,#0000 0)," +
+      "linear-gradient(150deg,#0000 calc(25%/3),#f6edb3 0 25%,#0000 0) 0 calc(194px/2)," +
+      "conic-gradient(at 25% 25%,#0000 50%,#acc4a3 0 240deg,#f6edb3 0 300deg,#acc4a3 0)," +
+      "linear-gradient(-150deg,#0000 calc(25%/3),#f6edb3 0 25%,#0000 0) #55897c",
+    size: "calc(0.866*194px) 194px",
+  },
+  {
+    id: "portholes",
+    name: "Portholes",
+    value:
+      "repeating-conic-gradient(#ffd56b 0 25%,#0000 0 50%) 0 0/calc(4*60px) calc(2*60px)," +
+      "conic-gradient(#0000 50%,#6f3e3e 0) calc(60px/2) 0/calc(2*60px) 1%," +
+      "radial-gradient(#6f3e3e 70%,#ffd56b 72%) 0 0/60px 60px",
+  },
+  {
+    id: "argyle",
+    name: "Argyle",
+    value:
+      "linear-gradient(-45deg,#0000 1.3%,#542437 0 32%,#0000 0)," +
+      "linear-gradient(45deg,#0000 48%,#ecd078 0 52%,#0000 0)," +
+      "linear-gradient(45deg,#0000 1.3%,#542437 0 32%,#0000 0) calc(65px/2) calc(65px/2)," +
+      "linear-gradient(-45deg,#0000 48%,#ecd078 0 52%,#0000 0) #542437",
+    size: "calc(2*65px) 65px,65px 65px",
+  },
+  {
+    id: "scales",
+    name: "Scales",
+    value:
+      "radial-gradient(50px at 100% 100%,#9d2053 99%,#0000 101%)," +
+      "radial-gradient(50px at 100% 0,#9d2053 99%,#0000 101%) calc(3*50px/2) 0," +
+      "radial-gradient(50px at 0 100%,#9d2053 99%,#0000 101%) calc(50px/2) 0," +
+      "radial-gradient(50px at 0 0,#9d2053 99%,#0000 101%) calc(2*50px) 0 #f5f3b8",
+    size: "calc(3*50px) calc(5*50px/2)",
+  },
+  {
+    id: "pyramids",
+    name: "Pyramids",
+    value:
+      "conic-gradient(from 45deg at 50% 35%,#0000 75%,#2e4952 0) calc(90px/2) 90px/90px calc(2*90px)," +
+      "conic-gradient(from 45deg at 50% 35%,#0000 75%,#bf7878 0) calc(90px/2) 0/90px calc(2*90px)," +
+      "conic-gradient(#0004 135deg,#0000 0 225deg,#0009 0) 0 0/90px 90px," +
+      "linear-gradient(#bf7878 50%,#2e4952 0) 0 90px/90px calc(2*90px)",
+  },
+];
+
+export const UNSPLASH_BACKGROUNDS: { id: string; name: string; query: string }[] = [
+  { id: "nature", name: "Nature", query: "nature" },
+  { id: "city", name: "City", query: "city" },
+  { id: "space", name: "Space", query: "space" },
+  { id: "abstract", name: "Abstract", query: "abstract" },
 ];
 
 export const DEFAULT_BACKGROUND: BackgroundSettings = {
@@ -138,6 +243,7 @@ export const DEFAULT_THUMBNAILS: ThumbnailSettings = {
     id: site.id,
     name: site.name,
     url: site.url,
+    icon: site.icon,
   })),
 };
 
@@ -148,7 +254,7 @@ export const DEFAULT_FEATURE_TOGGLES: FeatureToggles = {
 };
 
 export const THUMBNAIL_LIMITS = {
-  columns: { min: 3, max: 10, step: 1 },
-  size: { min: 40, max: 96, step: 4 },
+  columns: { min: 2, max: 10, step: 1 },
+  size: { min: 56, max: 120, step: 4 },
   gap: { min: 8, max: 48, step: 4 },
 };

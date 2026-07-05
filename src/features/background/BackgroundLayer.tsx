@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
-import { STANDARD_BACKGROUNDS } from "@/utilities/constants";
+import { PATTERN_BACKGROUNDS, STANDARD_BACKGROUNDS } from "@/utilities/constants";
 import type { BackgroundScale, BackgroundSettings } from "@/utilities/types";
 
 function scaleToBackgroundSize(scale: BackgroundScale): string {
@@ -28,6 +28,14 @@ function resolveStandardValue(background: BackgroundSettings): string {
   return match?.value ?? STANDARD_BACKGROUNDS[0].value;
 }
 
+/** Resolves the CSS for the selected pattern background. */
+function resolvePatternStyle(background: BackgroundSettings): React.CSSProperties {
+  const match =
+    PATTERN_BACKGROUNDS.find((p) => p.id === background.value) ??
+    PATTERN_BACKGROUNDS[0];
+  return { background: match.value, backgroundSize: match.size };
+}
+
 /**
  * Renders the full-screen background layer based on the current settings.
  * Random and Unsplash types resolve to a fresh value on each mount (new tab).
@@ -46,6 +54,8 @@ export function BackgroundLayer() {
     switch (background.type) {
       case "color":
         return { background: background.value };
+      case "pattern":
+        return resolvePatternStyle(background);
       case "upload":
         return background.uploadDataUrl
           ? { ...common, backgroundImage: `url(${background.uploadDataUrl})` }
@@ -64,10 +74,25 @@ export function BackgroundLayer() {
   }, [background]);
 
   return (
-    <div
-      aria-hidden
-      className="fixed inset-0 -z-10 h-full w-full transition-opacity"
-      style={style}
-    />
+    <>
+      <div
+        aria-hidden
+        className="fixed inset-0 -z-20 h-full w-full transition-opacity duration-700"
+        style={style}
+      />
+
+      {/* Ambient floating light blobs add depth and gentle motion. */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-32 -top-32 h-[36rem] w-[36rem] rounded-full bg-white/20 opacity-40 blur-3xl animate-float" />
+        <div className="absolute -bottom-40 -right-24 h-[32rem] w-[32rem] rounded-full bg-fuchsia-300/25 opacity-40 blur-3xl animate-float-slow" />
+        <div className="absolute left-1/3 top-1/4 h-72 w-72 rounded-full bg-sky-200/20 opacity-30 blur-3xl animate-float-slow" />
+      </div>
+
+      {/* Subtle vignette scrim improves foreground legibility. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-black/10 via-transparent to-black/30"
+      />
+    </>
   );
 }

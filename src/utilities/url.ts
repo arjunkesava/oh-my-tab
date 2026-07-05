@@ -45,6 +45,11 @@ export function openInNewTab(url: string): void {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
+/** Navigates to a URL in the current tab. */
+export function openInSameTab(url: string): void {
+  window.location.assign(url);
+}
+
 /** Returns the first grapheme(s) of a name for a monogram fallback tile. */
 export function getMonogram(name: string): string {
   const cleaned = name.trim();

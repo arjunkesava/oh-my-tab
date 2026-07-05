@@ -49,16 +49,16 @@ export function ThumbnailGrid() {
           onClick={openAdd}
           aria-label={t("thumbnails.add")}
           title={t("thumbnails.add")}
-          className="flex flex-col items-center gap-2 rounded-xl p-2 outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-white/60"
           style={{ width: thumbnails.size + 24 }}
         >
           <span
-            className="flex items-center justify-center rounded-2xl border-2 border-dashed border-white/50 text-white/80"
+            className="flex items-center justify-center rounded-2xl border-2 border-dashed border-white/50 bg-white/5 text-white/80 backdrop-blur-sm transition-all duration-300 group-hover:border-white/80 group-hover:bg-white/15 group-hover:text-white"
             style={{ width: thumbnails.size, height: thumbnails.size }}
           >
             <PlusIcon className="h-6 w-6" />
           </span>
-          <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-white drop-shadow">
+          <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-white drop-shadow-md">
             {t("thumbnails.add")}
           </span>
         </button>

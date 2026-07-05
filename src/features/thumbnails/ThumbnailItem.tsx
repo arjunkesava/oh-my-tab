@@ -1,6 +1,6 @@
 import { type MouseEvent, useState } from "react";
 import type { Thumbnail } from "@/utilities/types";
-import { openInNewTab } from "@/utilities/url";
+import { openInSameTab } from "@/utilities/url";
 import { t } from "@/utilities/i18n";
 import { ThumbnailIcon } from "@/features/thumbnails/ThumbnailIcon";
 import { EditIcon } from "@/components/icons";
@@ -25,16 +25,16 @@ export function ThumbnailItem({ thumbnail, size, onEdit }: ThumbnailItemProps) {
       href={thumbnail.url}
       onClick={(event) => {
         event.preventDefault();
-        openInNewTab(thumbnail.url);
+        openInSameTab(thumbnail.url);
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative flex flex-col items-center gap-2 rounded-xl p-2 outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ring"
+      className="group relative flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-white/60"
       style={{ width: size + 24 }}
       title={thumbnail.name}
     >
       <ThumbnailIcon name={thumbnail.name} icon={thumbnail.icon} size={size} />
-      <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-white drop-shadow">
+      <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-white drop-shadow-md">
         {thumbnail.name}
       </span>
 

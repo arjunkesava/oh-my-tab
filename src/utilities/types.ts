@@ -32,6 +32,8 @@ export interface PopularSite {
   url: string;
   /** Brand color used for the fallback monogram tile. */
   color: string;
+  /** Bundled icon src (served from the public folder). */
+  icon?: string;
 }
 
 export interface Thumbnail {
@@ -45,6 +47,7 @@ export interface Thumbnail {
 export type BackgroundType =
   | "color"
   | "standard"
+  | "pattern"
   | "upload"
   | "unsplash"
   | "random";
@@ -54,7 +57,7 @@ export type BackgroundScale = "fit" | "fill" | "stretch";
 export interface BackgroundSettings {
   type: BackgroundType;
   scale: BackgroundScale;
-  /** For "color": a CSS color. For "standard": a standard background id. */
+  /** For "color": a CSS color. For "standard"/"pattern": a background id. */
   value: string;
   /** For "upload": a data URI of the uploaded image. */
   uploadDataUrl?: string;
