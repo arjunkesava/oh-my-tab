@@ -28,6 +28,16 @@
   "customThumbnail.invalidUrl": "Please enter a valid URL.",
   "customThumbnail.loading": "Fetching…",
 
+  "history.open": "Open history",
+  "history.close": "Close history",
+  "history.title": "History",
+  "history.searchPlaceholder": "Search history",
+  "history.empty": "No history found.",
+  "history.loading": "Loading history…",
+  "history.unavailable": "History is only available inside the extension.",
+  "history.today": "Today",
+  "history.yesterday": "Yesterday",
+
   "settings.title": "Settings",
   "settings.open": "Open settings",
   "settings.close": "Close",
