@@ -160,7 +160,18 @@ export const PATTERN_BACKGROUNDS: {
     name: "Checks",
     value:
       "conic-gradient(from 90deg at 2px 2px,#0000 90deg,#336666 0),conic-gradient(from 90deg at 1px 1px,#0000 90deg,#336666 0),#ffffff",
-    size: "100px 100px,20px 20px",
+    size: "100px 100px, 20px 20px",
+  },
+  {
+    id: "dots",
+    name: "Dots",
+    value: "radial-gradient(circle, #336677 1.2px, transparent 1.2px)",
+    size: "3rem 3rem",
+  },
+  {
+    id: "waves",
+    name: "Waves",
+    value: "repeating-radial-gradient( circle at 0 0, transparent 0, #E5E5F7 2rem ), repeating-linear-gradient( #8d8fb355, #6b6c87 )",
   },
   {
     id: "mosaic",
@@ -171,7 +182,7 @@ export const PATTERN_BACKGROUNDS: {
       "conic-gradient(from 120deg at 50% calc(250%/3),#62928c 120deg,#0000 0)," +
       "repeating-conic-gradient(from 30deg,#0000 0 60deg,#e8cba9 0 120deg)," +
       "repeating-conic-gradient(#33152e 0 60deg,#62928c 0 120deg,#414352 0 180deg)",
-    size: "calc(0.577*162px) 162px",
+    size: "93px 162px",
   },
   {
     id: "dots-diagonal",
@@ -197,14 +208,6 @@ export const PATTERN_BACKGROUNDS: {
     size: "calc(0.866*194px) 194px",
   },
   {
-    id: "portholes",
-    name: "Portholes",
-    value:
-      "repeating-conic-gradient(#ffd56b 0 25%,#0000 0 50%) 0 0/calc(4*60px) calc(2*60px)," +
-      "conic-gradient(#0000 50%,#6f3e3e 0) calc(60px/2) 0/calc(2*60px) 1%," +
-      "radial-gradient(#6f3e3e 70%,#ffd56b 72%) 0 0/60px 60px",
-  },
-  {
     id: "argyle",
     name: "Argyle",
     value:
@@ -225,13 +228,15 @@ export const PATTERN_BACKGROUNDS: {
     size: "calc(3*50px) calc(5*50px/2)",
   },
   {
-    id: "pyramids",
-    name: "Pyramids",
-    value:
-      "conic-gradient(from 45deg at 50% 35%,#0000 75%,#2e4952 0) calc(90px/2) 90px/90px calc(2*90px)," +
-      "conic-gradient(from 45deg at 50% 35%,#0000 75%,#bf7878 0) calc(90px/2) 0/90px calc(2*90px)," +
-      "conic-gradient(#0004 135deg,#0000 0 225deg,#0009 0) 0 0/90px 90px," +
-      "linear-gradient(#bf7878 50%,#2e4952 0) 0 90px/90px calc(2*90px)",
+    id: "seigaiha",
+    name: "Seigaiha",
+    value: 
+      "radial-gradient(circle at 100% 150%, silver 24%, white 24%, white 28%, silver 28%, silver 36%, white 36%, white 40%, transparent 40%, transparent)," +
+      "radial-gradient(circle at 0    150%, silver 24%, white 24%, white 28%, silver 28%, silver 36%, white 36%, white 40%, transparent 40%, transparent)," +
+      "radial-gradient(circle at 50%  100%, white 10%, silver 10%, silver 23%, white 23%, white 30%, silver 30%, silver 43%, white 43%, white 50%, silver 50%, silver 63%, white 63%, white 71%, transparent 71%, transparent)," +
+      "radial-gradient(circle at 100% 50%, white 5%, silver 5%, silver 15%, white 15%, white 20%, silver 20%, silver 29%, white 29%, white 34%, silver 34%, silver 44%, white 44%, white 49%, transparent 49%, transparent)," +
+      "radial-gradient(circle at 0    50%, white 5%, silver 5%, silver 15%, white 15%, white 20%, silver 20%, silver 29%, white 29%, white 34%, silver 34%, silver 44%, white 44%, white 49%, transparent 49%, transparent)",
+    size: "100px 50px",
   },
 ];
 
@@ -247,7 +252,7 @@ export const IMAGE_BACKGROUNDS: { id: string; name: string; src: string }[] = [
     src: "/backgrounds/jeremy-thomas-4dpAqfTbvKA-unsplash.jpg",
   },
   {
-    id: "jonatan-pie",
+    id: "jonatan-pie-3l3RwQdHRHg",
     name: "Jonatan Pie",
     src: "/backgrounds/jonatan-pie-3l3RwQdHRHg-unsplash.jpg",
   },
@@ -282,7 +287,7 @@ export const IMAGE_BACKGROUNDS: { id: string; name: string; src: string }[] = [
     src: "/backgrounds/daniel-leone-v7daTKlZzaw-unsplash.jpg",
   },
   {
-    id: "jonatan-pie",
+    id: "jonatan-pie-h8nxGssjQXs",
     name: "Jonatan Pie",
     src: "/backgrounds/jonatan-pie-h8nxGssjQXs-unsplash.jpg",
   },
