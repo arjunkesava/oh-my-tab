@@ -5,12 +5,12 @@ import {
   IMAGE_BACKGROUNDS,
   PATTERN_BACKGROUNDS,
   STANDARD_BACKGROUNDS,
-  UNSPLASH_BACKGROUNDS,
 } from "@/utilities/constants";
 import type { BackgroundScale } from "@/utilities/types";
 import { t } from "@/utilities/i18n";
+import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
+import { ShuffleIcon } from "@/components/icons";
 import {
   Select,
   SelectContent,
@@ -85,11 +85,15 @@ export function BackgroundSection() {
 
   const isStandard = background.type === "standard";
   const isColor = background.type === "color";
-  const isUnsplash = background.type === "unsplash";
   const isPattern = background.type === "pattern";
   const isImages = background.type === "images";
   const isColorPreset =
     isColor && COLOR_BACKGROUNDS.some((c) => c.value === background.value);
+
+  const isShuffleStandard = background.type === "shuffle-standard";
+  const isShufflePattern = background.type === "shuffle-pattern";
+  const isShuffleImages = background.type === "shuffle-images";
+  const isShuffleColor = background.type === "shuffle-color";
 
   return (
     <div
@@ -98,7 +102,28 @@ export function BackgroundSection() {
       className="space-y-6"
     >
       <section className="space-y-2">
-        <Label>{t("settings.background.section.standard")}</Label>
+        <div className="flex items-center justify-between">
+          <Label>{t("settings.background.section.standard")}</Label>
+          <button
+            type="button"
+            onClick={() =>
+              setBackground(
+                isShuffleStandard
+                  ? { type: "standard", value: STANDARD_BACKGROUNDS[0].id }
+                  : { type: "shuffle-standard" }
+              )
+            }
+            className={cn(
+              "flex items-center gap-1 rounded px-2 py-0.5 text-xs transition",
+              isShuffleStandard
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-accent hover:text-background"
+            )}
+          >
+            <ShuffleIcon className="h-3 w-3" />
+            {t("settings.background.shuffleAll")}
+          </button>
+        </div>
         <div className="grid grid-cols-3 gap-2">
           {STANDARD_BACKGROUNDS.map((bg) => {
             const selected = isStandard && background.value === bg.id;
@@ -111,7 +136,7 @@ export function BackgroundSection() {
                 onClick={() =>
                   setBackground({ type: "standard", value: bg.id })
                 }
-                className={`h-16 rounded-lg ring-offset-2 transition ${
+                className={`h-24 rounded-lg ring-offset-2 transition ${
                   selected ? "ring-2 ring-primary" : ""
                 }`}
                 style={{ background: bg.value }}
@@ -123,7 +148,28 @@ export function BackgroundSection() {
       </section>
 
       <section className="space-y-2">
-        <Label>{t("settings.background.section.pattern")}</Label>
+        <div className="flex items-center justify-between">
+          <Label>{t("settings.background.section.pattern")}</Label>
+          <button
+            type="button"
+            onClick={() =>
+              setBackground(
+                isShufflePattern
+                  ? { type: "pattern", value: PATTERN_BACKGROUNDS[0].id }
+                  : { type: "shuffle-pattern" }
+              )
+            }
+            className={cn(
+              "flex items-center gap-1 rounded px-2 py-0.5 text-xs transition",
+              isShufflePattern
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-accent hover:text-background"
+            )}
+          >
+            <ShuffleIcon className="h-3 w-3" />
+            {t("settings.background.shuffleAll")}
+          </button>
+        </div>
         <div className="grid grid-cols-3 gap-2">
           {PATTERN_BACKGROUNDS.map((pattern) => {
             const selected = isPattern && background.value === pattern.id;
@@ -136,7 +182,7 @@ export function BackgroundSection() {
                 onClick={() =>
                   setBackground({ type: "pattern", value: pattern.id })
                 }
-                className={`h-16 rounded-lg ring-offset-2 transition ${
+                className={`h-24 rounded-lg ring-offset-2 transition ${
                   selected ? "ring-2 ring-primary" : ""
                 }`}
                 style={{ background: pattern.value, backgroundSize: pattern.size }}
@@ -148,7 +194,28 @@ export function BackgroundSection() {
       </section>
 
       <section className="space-y-2">
-        <Label>{t("settings.background.section.images")}</Label>
+        <div className="flex items-center justify-between">
+          <Label>{t("settings.background.section.images")}</Label>
+          <button
+            type="button"
+            onClick={() =>
+              setBackground(
+                isShuffleImages
+                  ? { type: "images", value: IMAGE_BACKGROUNDS[0].id }
+                  : { type: "shuffle-images" }
+              )
+            }
+            className={cn(
+              "flex items-center gap-1 rounded px-2 py-0.5 text-xs transition",
+              isShuffleImages
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-accent hover:text-background"
+            )}
+          >
+            <ShuffleIcon className="h-3 w-3" />
+            {t("settings.background.shuffleAll")}
+          </button>
+        </div>
         <div className="grid grid-cols-3 gap-2">
           {IMAGE_BACKGROUNDS.map((image) => {
             const selected = isImages && background.value === image.id;
@@ -161,7 +228,7 @@ export function BackgroundSection() {
                 onClick={() =>
                   setBackground({ type: "images", value: image.id })
                 }
-                className={`h-16 rounded-lg bg-cover bg-center ring-offset-2 transition ${
+                className={`h-24 rounded-lg bg-cover bg-center ring-offset-2 transition ${
                   selected ? "ring-2 ring-primary" : ""
                 }`}
                 style={{ backgroundImage: `url(${image.src})` }}
@@ -173,7 +240,28 @@ export function BackgroundSection() {
       </section>
 
       <section className="space-y-2">
-        <Label>{t("settings.background.section.color")}</Label>
+        <div className="flex items-center justify-between">
+          <Label>{t("settings.background.section.color")}</Label>
+          <button
+            type="button"
+            onClick={() =>
+              setBackground(
+                isShuffleColor
+                  ? { type: "color", value: COLOR_BACKGROUNDS[0].value }
+                  : { type: "shuffle-color" }
+              )
+            }
+            className={cn(
+              "flex items-center gap-1 rounded px-2 py-0.5 text-xs transition",
+              isShuffleColor
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-accent hover:text-background"
+            )}
+          >
+            <ShuffleIcon className="h-3 w-3" />
+            {t("settings.background.shuffleAll")}
+          </button>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           {COLOR_BACKGROUNDS.map((color) => {
             const selected = isColor && background.value === color.value;
@@ -186,7 +274,7 @@ export function BackgroundSection() {
                 onClick={() =>
                   setBackground({ type: "color", value: color.value })
                 }
-                className={`h-10 w-10 rounded-full ring-offset-2 transition ${
+                className={`h-12 w-12 rounded-full ring-offset-2 transition ${
                   selected ? "ring-2 ring-primary" : ""
                 }`}
                 style={{ background: color.value }}
@@ -213,44 +301,6 @@ export function BackgroundSection() {
             />
           </label>
         </div>
-      </section>
-
-      <section className="space-y-2">
-        <Label>{t("settings.background.section.unsplash")}</Label>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {UNSPLASH_BACKGROUNDS.map((preset) => {
-            const selected =
-              isUnsplash && background.unsplashQuery === preset.query;
-            return (
-              <RadioOption
-                key={preset.id}
-                selected={selected}
-                onSelect={() =>
-                  setBackground({
-                    type: "unsplash",
-                    unsplashQuery: preset.query,
-                  })
-                }
-              >
-                {preset.name}
-              </RadioOption>
-            );
-          })}
-        </div>
-        <Input
-          id="unsplash-query"
-          value={background.unsplashQuery}
-          onChange={(event) =>
-            setBackground({
-              type: "unsplash",
-              unsplashQuery: event.target.value,
-            })
-          }
-          placeholder="nature, city, space…"
-        />
-        <p className="text-xs text-muted-foreground">
-          {t("settings.background.unsplashHint")}
-        </p>
       </section>
 
       <section className="space-y-2">

@@ -121,6 +121,9 @@ export const STANDARD_BACKGROUNDS: { id: string; name: string; value: string }[]
   { id: "forest", name: "Forest", value: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)" },
   { id: "dusk", name: "Dusk", value: "linear-gradient(135deg, #355c7d 0%, #6c5b7b 50%, #c06c84 100%)" },
   { id: "midnight", name: "Midnight", value: "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)" },
+  { id: "lavender", name: "Lavender", value: "linear-gradient(135deg, #8e9eab 0%, #eef2f3 100%)" },
+  { id: "cosmos", name: "Cosmos", value: "linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%)" },
+  { id: "ember", name: "Ember", value: "linear-gradient(135deg, #ff6a00 0%, #ee0979 100%)" },
 ];
 
 export const COLOR_BACKGROUNDS: { id: string; name: string; value: string }[] = [
@@ -242,6 +245,11 @@ export const PATTERN_BACKGROUNDS: {
 
 export const IMAGE_BACKGROUNDS: { id: string; name: string; src: string }[] = [
   {
+    id: "mesh-gradient",
+    name: "Mesh Gradient",
+    src: "/backgrounds/colorFlow.webp",
+  },
+  {
     id: "andrew-ridley",
     name: "Andrew Ridley",
     src: "/backgrounds/andrew-ridley-jR4Zf-riEjI-unsplash.jpg",
@@ -306,20 +314,17 @@ export const IMAGE_BACKGROUNDS: { id: string; name: string; src: string }[] = [
     name: "Retrosupply",
     src: "/backgrounds/retrosupply-jLwVAUtLOAQ-unsplash.jpg",
   },
-];
-
-export const UNSPLASH_BACKGROUNDS: { id: string; name: string; query: string }[] = [
-  { id: "nature", name: "Nature", query: "nature" },
-  { id: "city", name: "City", query: "city" },
-  { id: "space", name: "Space", query: "space" },
-  { id: "abstract", name: "Abstract", query: "abstract" },
+  {
+    id: "pastel-background",
+    name: "Pastel Background",
+    src: "/backgrounds/pastel-background-goo.jpg",
+  },
 ];
 
 export const DEFAULT_BACKGROUND: BackgroundSettings = {
   type: "images",
   scale: "fill",
   value: "simon",
-  unsplashQuery: "nature",
 };
 
 export const DEFAULT_THUMBNAILS: ThumbnailSettings = {

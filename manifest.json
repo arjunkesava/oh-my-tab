@@ -9,7 +9,14 @@
     "48": "public/icons/icon-48.png",
     "128": "public/icons/icon-128.png"
   },
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
   "permissions": ["history", "bookmarks"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "chrome_url_overrides": {
     "newtab": "index.html"
   }

@@ -56,8 +56,11 @@ export type BackgroundType =
   | "pattern"
   | "images"
   | "upload"
-  | "unsplash"
-  | "random";
+  | "random"
+  | "shuffle-standard"
+  | "shuffle-pattern"
+  | "shuffle-images"
+  | "shuffle-color";
 
 export type BackgroundScale = "fit" | "fill" | "stretch";
 
@@ -68,8 +71,6 @@ export interface BackgroundSettings {
   value: string;
   /** For "upload": a data URI of the uploaded image. */
   uploadDataUrl?: string;
-  /** For "unsplash": a search term. */
-  unsplashQuery: string;
 }
 
 export type ThemeMode = "light" | "dark" | "system";

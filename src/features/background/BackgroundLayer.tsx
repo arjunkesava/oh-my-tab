@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import {
+  COLOR_BACKGROUNDS,
   IMAGE_BACKGROUNDS,
   PATTERN_BACKGROUNDS,
   STANDARD_BACKGROUNDS,
@@ -21,7 +22,7 @@ function scaleToBackgroundSize(scale: BackgroundScale): string {
 
 /** Picks a standard background, honoring the "random per new tab" behavior. */
 function resolveStandardValue(background: BackgroundSettings): string {
-  if (background.type === "random") {
+  if (background.type === "random" || background.type === "shuffle-standard") {
     const pick =
       STANDARD_BACKGROUNDS[
         Math.floor(Math.random() * STANDARD_BACKGROUNDS.length)
@@ -50,7 +51,7 @@ function resolveImageSrc(background: BackgroundSettings): string {
 
 /**
  * Renders the full-screen background layer based on the current settings.
- * Random and Unsplash types resolve to a fresh value on each mount (new tab).
+ * Random type resolve to a fresh value on each mount (new tab).
  */
 export function BackgroundLayer() {
   const background = useSettingsStore((state) => state.background);
@@ -77,12 +78,28 @@ export function BackgroundLayer() {
         return background.uploadDataUrl
           ? { ...common, backgroundImage: `url(${background.uploadDataUrl})` }
           : { background: STANDARD_BACKGROUNDS[0].value };
-      case "unsplash": {
-        const query = encodeURIComponent(background.unsplashQuery || "nature");
-        // Keyless random photo endpoint; cache-busted per mount (new tab).
-        const url = `https://source.unsplash.com/random/1920x1080/?${query}&sig=${Date.now()}`;
-        return { ...common, backgroundImage: `url(${url})` };
+      case "shuffle-pattern": {
+        const pick =
+          PATTERN_BACKGROUNDS[
+            Math.floor(Math.random() * PATTERN_BACKGROUNDS.length)
+          ] ?? PATTERN_BACKGROUNDS[0];
+        return { background: pick.value, backgroundSize: pick.size };
       }
+      case "shuffle-images": {
+        const pick =
+          IMAGE_BACKGROUNDS[
+            Math.floor(Math.random() * IMAGE_BACKGROUNDS.length)
+          ] ?? IMAGE_BACKGROUNDS[0];
+        return { ...common, backgroundImage: `url(${pick.src})` };
+      }
+      case "shuffle-color": {
+        const pick =
+          COLOR_BACKGROUNDS[
+            Math.floor(Math.random() * COLOR_BACKGROUNDS.length)
+          ] ?? COLOR_BACKGROUNDS[0];
+        return { background: pick.value };
+      }
+      case "shuffle-standard":
       case "standard":
       case "random":
       default:

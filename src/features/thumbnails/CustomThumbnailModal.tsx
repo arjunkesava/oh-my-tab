@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Thumbnail } from "@/utilities/types";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { POPULAR_SITES } from "@/utilities/constants";
 import { loadFavicon } from "@/utilities/favicon";
-import { getMonogram, normalizeUrl } from "@/utilities/url";
+import { normalizeUrl } from "@/utilities/url";
 import { t } from "@/utilities/i18n";
+import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -15,7 +16,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { GlobeIcon, SpinnerIcon, TrashIcon } from "@/components/icons";
+import { GlobeIcon, SpinnerIcon, TrashIcon, UploadIcon } from "@/components/icons";
+import { fetchPageTitle } from "@/utilities/fetchTitle";
+import { ThumbnailIcon } from "./ThumbnailIcon";
 
 interface CustomThumbnailModalProps {
   open: boolean;
@@ -36,6 +39,23 @@ type FaviconState =
   | { status: "success"; icon: string }
   | { status: "error" };
 
+/** Returns the popular site whose URL hostname matches the given URL, or null. */
+function findMatchingSite(inputUrl: string) {
+  const normalized = normalizeUrl(inputUrl);
+  if (!normalized) return null;
+  try {
+    const hostname = new URL(normalized).hostname.replace(/^www\./, "");
+    return (
+      POPULAR_SITES.find((site) => {
+        const siteHostname = new URL(site.url).hostname.replace(/^www\./, "");
+        return hostname === siteHostname;
+      }) ?? null
+    );
+  } catch {
+    return null;
+  }
+}
+
 export function CustomThumbnailModal({
   open,
   onOpenChange,
@@ -54,7 +74,11 @@ export function CustomThumbnailModal({
   const [favicon, setFavicon] = useState<FaviconState>({ status: "idle" });
   const [error, setError] = useState<string | null>(null);
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const isEditing = Boolean(editing);
+
+  // Derive which popular site (if any) corresponds to the current URL.
+  const selectedSiteId = useMemo(() => findMatchingSite(url)?.id ?? null, [url]);
 
   // Sync form state whenever the modal opens or the editing target changes.
   useEffect(() => {
@@ -71,7 +95,17 @@ export function CustomThumbnailModal({
     }
   }, [open, editing]);
 
-  const previewMonogram = useMemo(() => getMonogram(name || url || "?"), [name, url]);
+  // When URL changes, auto-match a popular site and pre-select its icon.
+  const handleUrlChange = (newUrl: string) => {
+    setUrl(newUrl);
+    setError(null);
+    const matched = findMatchingSite(newUrl);
+    if (matched?.icon) {
+      setIcon(matched.icon);
+      setFavicon({ status: "success", icon: matched.icon });
+      setName(matched.name);
+    }
+  };
 
   const handleFetchFavicon = async () => {
     const normalized = normalizeUrl(url);
@@ -81,14 +115,39 @@ export function CustomThumbnailModal({
     }
     setError(null);
     setFavicon({ status: "loading" });
-    try {
-      const found = await loadFavicon(normalized);
-      setIcon(found);
-      setFavicon({ status: "success", icon: found });
-    } catch {
+
+    const [faviconResult, titleResult] = await Promise.allSettled([
+      loadFavicon(normalized),
+      fetchPageTitle(normalized),
+    ]);
+
+    if (faviconResult.status === "fulfilled") {
+      setIcon(faviconResult.value);
+      setFavicon({ status: "success", icon: faviconResult.value });
+    } else {
       setIcon(undefined);
       setFavicon({ status: "error" });
     }
+
+    const pageTitle = titleResult.status === "fulfilled" ? titleResult.value : null;
+    const matched = findMatchingSite(normalized);
+    setName(pageTitle ?? matched?.name ?? new URL(normalized).hostname.replace(/^www\./, ""));
+  };
+
+  // Reads the selected file as a data URL and uses it as the thumbnail icon.
+  // Storing as a data URI is the only viable approach at browser runtime.
+  const handleCustomIconUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = e.target?.result as string;
+      setIcon(dataUrl);
+      setFavicon({ status: "success", icon: dataUrl });
+    };
+    reader.readAsDataURL(file);
+    // Reset so the same file can be re-selected if needed.
+    event.target.value = "";
   };
 
   const handleSave = () => {
@@ -123,8 +182,8 @@ export function CustomThumbnailModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
+      <DialogContent className="flex h-[800px] w-[900px] max-w-none flex-col overflow-hidden">
+        <DialogHeader className="shrink-0">
           <DialogTitle>
             {isEditing
               ? t("customThumbnail.editTitle")
@@ -132,110 +191,136 @@ export function CustomThumbnailModal({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-muted">
-            {favicon.status === "loading" ? (
-              <SpinnerIcon className="h-6 w-6 text-muted-foreground" />
-            ) : icon ? (
-              <img src={icon} alt="" className="h-3/5 w-3/5 object-contain" />
-            ) : (
-              <span className="text-xl font-semibold text-muted-foreground">
-                {previewMonogram}
-              </span>
-            )}
+        <div className="flex-1 min-h-0 overflow-y-auto space-y-4 pr-1">
+          {/* Preview + inputs row */}
+          <div className="flex items-start gap-4">
+            {/* Live preview — pointer-events-none so clicks are disabled */}
+            <div className="pointer-events-none shrink-0">
+              {favicon.status === "loading" ? (
+                <div
+                  className="flex items-center justify-center rounded-2xl bg-muted"
+                  style={{ width: '120px', height: '120px' }}
+                >
+                  <SpinnerIcon className="h-6 w-6 text-muted-foreground" />
+                </div>
+              ) : (
+                <ThumbnailIcon
+                  name={name || url || "?"}
+                  icon={icon}
+                  size={120}
+                />
+              )}
+            </div>
+
+            <div className="flex-1 min-w-0 space-y-2">
+              <div className="space-y-1">
+                <Label htmlFor="thumb-url">{t("customThumbnail.urlLabel")}</Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="thumb-url"
+                    value={url}
+                    onChange={(event) => handleUrlChange(event.target.value)}
+                    placeholder={t("customThumbnail.urlPlaceholder")}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleFetchFavicon}
+                    disabled={favicon.status === "loading" || !url.trim()}
+                  >
+                    {favicon.status === "loading" ? (
+                      <SpinnerIcon className="h-4 w-4" />
+                    ) : (
+                      <GlobeIcon className="h-4 w-4" />
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <Label htmlFor="thumb-name">{t("customThumbnail.nameLabel")}</Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="thumb-name"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    placeholder={t("customThumbnail.namePlaceholder")}
+                  />
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/png,image/svg+xml,image/gif,image/jpeg,image/webp,image/*"
+                    className="hidden"
+                    onChange={handleCustomIconUpload}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <UploadIcon className="h-4 w-4" />
+                    Upload icon
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="flex-1 space-y-2">
-            <div className="space-y-1">
-              <Label htmlFor="thumb-url">{t("customThumbnail.urlLabel")}</Label>
-              <div className="flex gap-2">
-                <Input
-                  id="thumb-url"
-                  value={url}
-                  onChange={(event) => {
-                    setUrl(event.target.value);
-                    setError(null);
-                  }}
-                  placeholder={t("customThumbnail.urlPlaceholder")}
-                />
-                <Button
+          {error ? (
+            <p className="text-sm text-destructive" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          {/* Popular sites picker */}
+          <div className="space-y-2">
+            <Label>{t("customThumbnail.pickFromPopular")}</Label>
+            <div className="grid grid-cols-5 gap-3">
+              {POPULAR_SITES.map((site) => (
+                <button
+                  key={site.id}
                   type="button"
-                  variant="outline"
-                  onClick={handleFetchFavicon}
-                  disabled={favicon.status === "loading" || !url.trim()}
-                >
-                  {favicon.status === "loading" ? (
-                    <SpinnerIcon className="h-4 w-4" />
-                  ) : (
-                    <GlobeIcon className="h-4 w-4" />
+                  title={site.name}
+                  onClick={() => {
+                    setUrl(site.url);
+                    setName(site.name);
+                    if (site.icon) {
+                      setIcon(site.icon);
+                      setFavicon({ status: "success", icon: site.icon });
+                      return;
+                    }
+                    setIcon(undefined);
+                    setFavicon({ status: "idle" });
+                    void loadFavicon(site.url)
+                      .then((found) => {
+                        setIcon(found);
+                        setFavicon({ status: "success", icon: found });
+                      })
+                      .catch(() => setFavicon({ status: "error" }));
+                  }}
+                  className={cn(
+                    "group flex flex-col items-center gap-1 rounded-2xl p-1 transition-all",
+                    selectedSiteId === site.id
+                      ? "ring-2 ring-foreground-inverse/70 scale-105"
+                      : "hover:scale-105"
                   )}
-                </Button>
-              </div>
+                >
+                  <ThumbnailIcon
+                    name={site.name}
+                    icon={site.icon}
+                    size={120}
+                    color={site.color}
+                  />
+                  <span className="w-full truncate text-center text-xs text-foreground-secondary">
+                    {site.name}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="space-y-1">
-          <Label htmlFor="thumb-name">{t("customThumbnail.nameLabel")}</Label>
-          <Input
-            id="thumb-name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder={t("customThumbnail.namePlaceholder")}
-          />
-        </div>
-
-        {error ? (
-          <p className="text-sm text-destructive" role="alert">
-            {error}
-          </p>
-        ) : null}
-
-        <div className="space-y-2">
-          <Label>{t("customThumbnail.pickFromPopular")}</Label>
-          <div className="grid max-h-40 grid-cols-8 gap-2 overflow-y-auto pr-1">
-            {POPULAR_SITES.map((site) => (
-              <button
-                key={site.id}
-                type="button"
-                title={site.name}
-                onClick={() => {
-                  setUrl(site.url);
-                  if (!name.trim()) {
-                    setName(site.name);
-                  }
-                  if (site.icon) {
-                    setIcon(site.icon);
-                    setFavicon({ status: "success", icon: site.icon });
-                    return;
-                  }
-                  setIcon(undefined);
-                  setFavicon({ status: "idle" });
-                  void loadFavicon(site.url)
-                    .then((found) => {
-                      setIcon(found);
-                      setFavicon({ status: "success", icon: found });
-                    })
-                    .catch(() => setFavicon({ status: "error" }));
-                }}
-                className="flex aspect-square items-center justify-center rounded-lg text-sm font-semibold text-foreground-inverse transition hover:scale-105"
-                style={{ backgroundColor: site.color }}
-              >
-                {site.icon ? (
-                  <img
-                    src={site.icon}
-                    alt=""
-                    className="h-3/5 w-3/5 object-contain"
-                  />
-                ) : (
-                  getMonogram(site.name)
-                )}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <DialogFooter className="gap-2 sm:justify-between">
+        <DialogFooter className="shrink-0 gap-2 sm:justify-between">
           {isEditing ? (
             <Button type="button" variant="destructive" onClick={handleRemove}>
               <TrashIcon className="h-4 w-4" />
