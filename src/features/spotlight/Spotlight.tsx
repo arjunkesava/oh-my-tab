@@ -174,7 +174,7 @@ export function Spotlight({ onActiveChange }: SpotlightProps) {
             activeId={activeId}
             listboxId={listboxId}
           />
-          <kbd className="mr-1 hidden shrink-0 rounded-md border border-slate-900/20 bg-slate-900/[0.06] px-2 py-1 font-sans text-xs font-medium text-slate-600 sm:inline-block">
+          <kbd className="mr-1 hidden shrink-0 rounded-md border border-border bg-surface-hover px-2 py-1 font-sans text-xs font-medium text-foreground-secondary sm:inline-block">
             {shortcutLabel}
           </kbd>
         </div>

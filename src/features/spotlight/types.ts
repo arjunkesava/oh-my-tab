@@ -13,12 +13,15 @@ export type SpotlightIconKey =
   | "calc"
   | "currency"
   | "command"
-  | "search";
+  | "search"
+  | "history";
 
 interface SpotlightOptionBase {
   id: string;
   title: string;
   subtitle?: string;
+  /** URL shown below the title for history results (truncated, slides on hover). */
+  urlLabel?: string;
   icon: SpotlightIconKey;
   /** Small trailing keyboard/action hint, e.g. "Enter" or "Copy". */
   hint?: string;
@@ -55,7 +58,16 @@ export interface CurrencyState {
   rate?: number;
 }
 
+export interface HistoryMatch {
+  id: string;
+  url: string;
+  title: string;
+  visitCount: number;
+  lastVisitTime: number;
+}
+
 export interface InstantState {
   calc?: CalcState;
   currency?: CurrencyState;
+  historyMatches?: HistoryMatch[];
 }

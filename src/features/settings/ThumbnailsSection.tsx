@@ -3,6 +3,7 @@ import { THUMBNAIL_LIMITS } from "@/utilities/constants";
 import { t } from "@/utilities/i18n";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 
 export function ThumbnailsSection() {
   const thumbnails = useSettingsStore((state) => state.thumbnails);
@@ -53,6 +54,24 @@ export function ThumbnailsSection() {
           max={THUMBNAIL_LIMITS.gap.max}
           step={THUMBNAIL_LIMITS.gap.step}
           onValueChange={([value]) => setThumbnailLayout({ gap: value })}
+        />
+      </div>
+
+      <div className="flex items-center justify-between rounded-lg border p-3">
+        <Label htmlFor="thumbnails-hide-add-button">{t("settings.thumbnails.hideAddButton")}</Label>
+        <Switch
+          id="thumbnails-hide-add-button"
+          checked={!thumbnails.hideAddButton}
+          onCheckedChange={(checked) => setThumbnailLayout({ hideAddButton: !checked })}
+        />
+      </div>
+
+      <div className="flex items-center justify-between rounded-lg border p-3">
+        <Label htmlFor="thumbnails-hide-new-group-button">{t("settings.thumbnails.hideNewGroupButton")}</Label>
+        <Switch
+          id="thumbnails-hide-new-group-button"
+          checked={!thumbnails.hideNewGroupButton}
+          onCheckedChange={(checked) => setThumbnailLayout({ hideNewGroupButton: !checked })}
         />
       </div>
     </div>

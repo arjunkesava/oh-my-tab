@@ -62,7 +62,7 @@ function Favicon({ url }: { url: string }) {
   const src = getFaviconUrl(url, 32);
 
   if (failed || !src) {
-    return <GlobeIcon className="h-4 w-4 shrink-0 text-slate-400" />;
+    return <GlobeIcon className="h-4 w-4 shrink-0 text-foreground-muted" />;
   }
 
   return (
@@ -143,13 +143,13 @@ export function HistoryList({ query }: HistoryListProps) {
 
   if (items === null) {
     return (
-      <p className="px-3 py-6 text-sm text-slate-500">{t("history.loading")}</p>
+      <p className="px-3 py-6 text-sm text-foreground-muted">{t("history.loading")}</p>
     );
   }
 
   if (!available) {
     return (
-      <p className="px-3 py-6 text-sm text-slate-500">
+      <p className="px-3 py-6 text-sm text-foreground-muted">
         {t("history.unavailable")}
       </p>
     );
@@ -157,7 +157,7 @@ export function HistoryList({ query }: HistoryListProps) {
 
   if (groups.length === 0) {
     return (
-      <p className="px-3 py-6 text-sm text-slate-500">{t("history.empty")}</p>
+      <p className="px-3 py-6 text-sm text-foreground-muted">{t("history.empty")}</p>
     );
   }
 
@@ -165,7 +165,7 @@ export function HistoryList({ query }: HistoryListProps) {
     <div className="flex flex-col gap-4">
       {groups.map((group) => (
         <section key={group.label}>
-          <h3 className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <h3 className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-foreground-muted">
             {group.label}
           </h3>
           <ul className="flex flex-col">
@@ -173,14 +173,14 @@ export function HistoryList({ query }: HistoryListProps) {
               <li key={entry.id}>
                 <a
                   href={entry.url}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-slate-200/60"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface-hover"
                   title={entry.url}
                 >
-                  <span className="w-10 shrink-0 text-xs tabular-nums text-slate-400">
+                  <span className="w-10 shrink-0 text-xs tabular-nums text-foreground-muted">
                     {formatTime(entry.lastVisitTime)}
                   </span>
                   <Favicon url={entry.url} />
-                  <span className="min-w-0 flex-1 truncate text-sm text-slate-700">
+                  <span className="min-w-0 flex-1 truncate text-sm text-foreground-secondary">
                     {entry.title}
                   </span>
                 </a>

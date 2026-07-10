@@ -44,24 +44,24 @@ export function ThumbnailGrid() {
           />
         ))}
 
-        <button
+        {!thumbnails.hideAddButton && <button
           type="button"
           onClick={openAdd}
           aria-label={t("thumbnails.add")}
           title={t("thumbnails.add")}
-          className="group flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-white/60"
+          className="group flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-foreground-inverse/60"
           style={{ width: thumbnails.size + 24 }}
         >
           <span
-            className="flex items-center justify-center rounded-2xl border-2 border-dashed border-white/50 bg-white/5 text-white/80 backdrop-blur-sm transition-all duration-300 group-hover:border-white/80 group-hover:bg-white/15 group-hover:text-white"
+            className="flex items-center justify-center rounded-2xl border-2 border-dashed border-foreground-inverse/50 bg-foreground-inverse/5 text-foreground-inverse/80 backdrop-blur-sm transition-all duration-300 group-hover:border-foreground-inverse/80 group-hover:bg-foreground-inverse/15 group-hover:text-foreground-inverse"
             style={{ width: thumbnails.size, height: thumbnails.size }}
           >
             <PlusIcon className="h-6 w-6" />
           </span>
-          <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-white drop-shadow-md">
+          <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-foreground-inverse drop-shadow-md">
             {t("thumbnails.add")}
           </span>
-        </button>
+        </button>}
       </div>
 
       <CustomThumbnailModal

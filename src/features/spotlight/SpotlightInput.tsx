@@ -20,7 +20,7 @@ export const SpotlightInput = forwardRef<HTMLInputElement, SpotlightInputProps>(
   ) {
     return (
       <div className="flex flex-1 items-center gap-2 pl-3">
-        <CommandIcon className="h-5 w-5 shrink-0 text-slate-700" aria-hidden="true" />
+        <CommandIcon className="h-5 w-5 shrink-0 text-foreground-secondary" aria-hidden="true" />
         <Input
           ref={ref}
           type="text"
@@ -37,7 +37,7 @@ export const SpotlightInput = forwardRef<HTMLInputElement, SpotlightInputProps>(
           onKeyDown={onKeyDown}
           onClick={onClick}
           placeholder={t("spotlight.placeholder")}
-          className="border-0 bg-transparent text-base text-slate-800 shadow-none placeholder:text-slate-500 focus-visible:ring-0"
+          className="border-0 bg-transparent text-base text-foreground shadow-none placeholder:text-foreground-muted focus-visible:ring-0"
         />
       </div>
     );

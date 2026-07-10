@@ -11,6 +11,7 @@ import type { SearchEngine } from "@/utilities/types";
 import type {
   CalcState,
   CurrencyState,
+  HistoryMatch,
   InstantState,
   SpotlightActionOption,
   SpotlightOption,
@@ -68,6 +69,45 @@ function directUrlOption(input: string, normalizedUrl: string): SpotlightActionO
     url: normalizedUrl,
     hint: t("spotlight.open"),
   };
+}
+
+const MAX_HISTORY_SUGGESTIONS = 5;
+
+function timeAgo(timestamp: number): string {
+  const diff = Date.now() - timestamp;
+  const minutes = Math.floor(diff / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  return `${months}mo ago`;
+}
+
+function historySubtitle(match: HistoryMatch): string {
+  const parts: string[] = [];
+  if (match.visitCount > 1) {
+    parts.push(`Visited ${match.visitCount} times`);
+  }
+  if (match.lastVisitTime) {
+    parts.push(`Last visited ${timeAgo(match.lastVisitTime)}`);
+  }
+  return parts.join(" · ");
+}
+
+function historyOptions(matches: HistoryMatch[]): SpotlightActionOption[] {
+  return matches.slice(0, MAX_HISTORY_SUGGESTIONS).map((match, i) => ({
+    type: "action",
+    id: `history-${i}`,
+    icon: "history",
+    title: match.title,
+    urlLabel: match.url,
+    subtitle: historySubtitle(match),
+    url: match.url,
+    hint: t("spotlight.open"),
+  }));
 }
 
 function fallbackOption(text: string, searchEngine: SearchEngine): SpotlightActionOption {
@@ -172,13 +212,14 @@ export function buildOptions(
       command.keyword.startsWith(parsed.command)
     );
     const options: SpotlightOption[] = matches.map(commandPrefillOption);
+    options.push(...historyOptions(instant.historyMatches ?? []));
     options.push(fallbackOption(parsed.raw, searchEngine));
     return options;
   }
 
   const command = findCommand(parsed.command);
   if (!command) {
-    return [fallbackOption(parsed.raw, searchEngine)];
+    return [...historyOptions(instant.historyMatches ?? []), fallbackOption(parsed.raw, searchEngine)];
   }
 
   if (command.special === "calc") {

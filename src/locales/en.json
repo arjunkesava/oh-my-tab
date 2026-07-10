@@ -96,6 +96,7 @@
   "settings.tab.thumbnails": "Shortcuts",
   "settings.tab.background": "Background",
   "settings.tab.features": "Features",
+  "settings.tab.system": "System",
 
   "settings.general.searchEngine": "Default search engine",
   "settings.general.aiAgent": "Default AI agent",
@@ -107,6 +108,8 @@
   "settings.thumbnails.columns": "Columns per row",
   "settings.thumbnails.size": "Thumbnail size",
   "settings.thumbnails.gap": "Spacing",
+  "settings.thumbnails.hideAddButton": "Display 'Add shortcut' button",
+  "settings.thumbnails.hideNewGroupButton": "Display 'New group' button",
 
   "settings.background.type": "Background type",
   "settings.background.type.color": "Solid color",
@@ -144,6 +147,44 @@
   "settings.features.thumbnails": "Shortcuts",
 
   "settings.pro.badge": "Pro",
+
+  "settings.system.theme": "Theme",
+  "settings.system.theme.hint": "System mode follows your operating system appearance.",
+  "settings.system.theme.light": "Light mode",
+  "settings.system.theme.dark": "Dark mode",
+  "settings.system.theme.system": "System mode",
+
+  "settings.system.data": "Backup & restore",
+  "settings.system.dataHint": "Carry your settings, shortcuts and background to another browser or device.",
+  "settings.system.import": "Import",
+  "settings.system.export": "Export",
+  "settings.system.importSuccess": "Settings imported successfully.",
+  "settings.system.importError": "That file isn’t a valid Oh My Tab settings export.",
+  "settings.system.exportError": "There are no settings to export yet.",
+
+  "settings.system.reset": "Reset",
+  "settings.system.resetSection": "Reset extension",
+  "settings.system.resetSectionHint": "Restore settings, background and shortcuts to their defaults.",
+  "settings.system.resetTitle": "Reset all settings?",
+  "settings.system.resetDesc": "This permanently restores the default settings, background and shortcuts. This action cannot be undone.",
+  "settings.system.resetConfirm": "Yes, reset everything",
+  "settings.system.resetCancel": "Cancel",
+
+  "groups.new": "New group",
+  "groups.defaultName": "My Group",
+  "groups.editName": "Rename group",
+  "groups.delete": "Delete",
+  "groups.back": "Back to groups",
+  "groups.confirmDelete": "Delete \"{name}\"?",
+  "groups.confirmDeleteDesc": "All shortcuts in this group will be permanently removed.",
+  "groups.cancel": "Cancel",
+  "groups.empty": "No shortcuts yet. Add one below.",
+
+  "import.title": "Import your bookmarks?",
+  "import.description": "Bring your existing browser bookmarks into Oh My Tab. Folders become groups and loose bookmarks become shortcuts.",
+  "import.confirm": "Import bookmarks",
+  "import.skip": "Not now",
+  "import.importing": "Importing…",
 
   "common.reset": "Reset"
 }

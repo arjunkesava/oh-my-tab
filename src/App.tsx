@@ -4,7 +4,8 @@ import { BackgroundLayer } from "@/features/background/BackgroundLayer";
 import { Spotlight } from "@/features/spotlight/Spotlight";
 import { SearchBar } from "@/features/search/SearchBar";
 import { AiAgentBar } from "@/features/ai-agent/AiAgentBar";
-import { ThumbnailGrid } from "@/features/thumbnails/ThumbnailGrid";
+import { ThumbnailGroupsContainer } from "@/features/thumbnails/ThumbnailGroupsContainer";
+import { BookmarkImportModal } from "@/features/thumbnails/BookmarkImportModal";
 import { SettingsModal } from "@/features/settings/SettingsModal";
 import { HistoryButton } from "@/features/history/HistoryButton";
 import { HistoryDrawer } from "@/features/history/HistoryDrawer";
@@ -59,7 +60,7 @@ function HeaderDateTime() {
   return (
     <time
       dateTime={now.toISOString()}
-      className="text-sm font-medium tabular-nums text-foreground/80 drop-shadow-sm sm:text-base"
+      className="text-sm font-medium tabular-nums text-foreground-inverse/90 drop-shadow-sm sm:text-base"
     >
       {formatHeaderDateTime(now)}
     </time>
@@ -79,7 +80,7 @@ function App() {
       {/* Full-viewport "lights off" scrim shown while the spotlight is engaged. */}
       <div
         aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-slate-950/60 transition-opacity duration-300 ${
+        className={`fixed inset-0 z-40 bg-overlay/70 transition-opacity duration-300 ${
           spotlightActive ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -96,7 +97,7 @@ function App() {
       <HistoryDrawer open={historyOpen} onClose={() => setHistoryOpen(false)} />
 
       <main className="flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-20">
-        <h1 className="flex justify-center mb-2 text-5xl font-bold text-shadow-lg/30">What's on your mind?</h1>
+        <h1 className="flex justify-center mb-2 text-5xl font-bold text-foreground-inverse text-shadow-lg/30">What's on your mind?</h1>
         {features.spotlight ? (
           <div className="relative z-50 w-full animate-fade-in-up">
             <Spotlight onActiveChange={setSpotlightActive} />
@@ -118,10 +119,12 @@ function App() {
 
         {features.thumbnails ? (
           <section className="w-full max-w-4xl animate-fade-in-up [animation-delay:280ms]">
-            <ThumbnailGrid />
+            <ThumbnailGroupsContainer />
           </section>
         ) : null}
       </main>
+
+      <BookmarkImportModal />
     </div>
   );
 }

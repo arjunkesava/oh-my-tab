@@ -34,7 +34,7 @@ export function HistoryDrawer({ open, onClose }: HistoryDrawerProps) {
   return (
     <>
       <div
-        className={`fixed inset-0 z-40 bg-slate-900/20 transition-opacity duration-300 ${
+        className={`fixed inset-0 z-40 bg-overlay/40 transition-opacity duration-300 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={onClose}
@@ -42,7 +42,7 @@ export function HistoryDrawer({ open, onClose }: HistoryDrawerProps) {
       />
 
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-full w-1/4 min-w-[300px] flex-col bg-background text-slate-800 shadow-2xl transition-transform duration-300 ease-out ${
+        className={`fixed left-0 top-0 z-50 flex h-full w-1/4 min-w-[300px] flex-col bg-surface text-foreground shadow-2xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
         role="dialog"
@@ -50,8 +50,8 @@ export function HistoryDrawer({ open, onClose }: HistoryDrawerProps) {
         aria-label={t("history.title")}
         aria-hidden={!open}
       >
-        <header className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-          <h2 className="text-base font-semibold text-slate-500">
+        <header className="flex items-center justify-between border-b border-border px-4 py-3">
+          <h2 className="text-base font-semibold text-foreground-muted">
             {t("history.title")}
           </h2>
           <Button
@@ -59,7 +59,7 @@ export function HistoryDrawer({ open, onClose }: HistoryDrawerProps) {
             size="icon"
             aria-label={t("history.close")}
             onClick={onClose}
-            className="text-slate-600 hover:bg-slate-200/70"
+            className="text-foreground-secondary hover:bg-surface-hover"
           >
             <CloseIcon className="h-5 w-5" />
           </Button>

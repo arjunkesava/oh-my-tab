@@ -14,7 +14,7 @@ export function HistoryButton({ onClick }: HistoryButtonProps) {
       size="icon"
       aria-label={t("history.open")}
       onClick={onClick}
-      className="glass-panel rounded-full text-slate-700 transition-all duration-300 hover:scale-105"
+      className="glass-panel rounded-full text-foreground-secondary transition-all duration-300 hover:scale-105"
     >
       <MenuIcon className="h-5 w-5" />
     </Button>

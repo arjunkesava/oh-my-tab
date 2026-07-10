@@ -22,6 +22,12 @@ interface CustomThumbnailModalProps {
   onOpenChange: (open: boolean) => void;
   /** When provided, the modal edits this thumbnail instead of creating one. */
   editing?: Thumbnail | null;
+  /** Optional override: called instead of the store's addThumbnail action. */
+  onAdd?: (thumbnail: Thumbnail) => void;
+  /** Optional override: called instead of the store's updateThumbnail action. */
+  onUpdate?: (id: string, patch: Partial<Thumbnail>) => void;
+  /** Optional override: called instead of the store's removeThumbnail action. */
+  onRemove?: (id: string) => void;
 }
 
 type FaviconState =
@@ -34,6 +40,9 @@ export function CustomThumbnailModal({
   open,
   onOpenChange,
   editing,
+  onAdd,
+  onUpdate,
+  onRemove,
 }: CustomThumbnailModalProps) {
   const addThumbnail = useSettingsStore((state) => state.addThumbnail);
   const updateThumbnail = useSettingsStore((state) => state.updateThumbnail);
@@ -93,9 +102,9 @@ export function CustomThumbnailModal({
       name.trim() || new URL(normalized).hostname.replace(/^www\./, "");
 
     if (isEditing && editing) {
-      updateThumbnail(editing.id, { url: normalized, name: resolvedName, icon });
+      (onUpdate ?? updateThumbnail)(editing.id, { url: normalized, name: resolvedName, icon });
     } else {
-      addThumbnail({
+      (onAdd ?? addThumbnail)({
         id: `thumb-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         url: normalized,
         name: resolvedName,
@@ -107,7 +116,7 @@ export function CustomThumbnailModal({
 
   const handleRemove = () => {
     if (editing) {
-      removeThumbnail(editing.id);
+      (onRemove ?? removeThumbnail)(editing.id);
       onOpenChange(false);
     }
   };
@@ -209,7 +218,7 @@ export function CustomThumbnailModal({
                     })
                     .catch(() => setFavicon({ status: "error" }));
                 }}
-                className="flex aspect-square items-center justify-center rounded-lg text-sm font-semibold text-white transition hover:scale-105"
+                className="flex aspect-square items-center justify-center rounded-lg text-sm font-semibold text-foreground-inverse transition hover:scale-105"
                 style={{ backgroundColor: site.color }}
               >
                 {site.icon ? (

@@ -29,12 +29,12 @@ export function ThumbnailItem({ thumbnail, size, onEdit }: ThumbnailItemProps) {
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-white/60"
+      className="group relative flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-foreground-inverse/60"
       style={{ width: size + 24 }}
       title={thumbnail.name}
     >
       <ThumbnailIcon name={thumbnail.name} icon={thumbnail.icon} size={size} />
-      <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-white drop-shadow-md">
+      <span className="line-clamp-1 max-w-full text-center text-xs font-medium text-foreground-inverse drop-shadow-md">
         {thumbnail.name}
       </span>
 
@@ -43,7 +43,7 @@ export function ThumbnailItem({ thumbnail, size, onEdit }: ThumbnailItemProps) {
           type="button"
           onClick={handleEdit}
           aria-label={t("customThumbnail.editTitle")}
-          className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition group-hover:opacity-100"
+          className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-overlay/60 text-foreground-inverse opacity-0 transition group-hover:opacity-100"
         >
           <EditIcon className="h-3.5 w-3.5" />
         </button>

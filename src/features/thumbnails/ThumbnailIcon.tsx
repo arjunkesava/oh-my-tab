@@ -16,7 +16,7 @@ export function ThumbnailIcon({ name, icon, size, color }: ThumbnailIconProps) {
 
   return (
     <div
-      className="flex items-center justify-center overflow-hidden rounded-2xl bg-white/90 shadow-lg ring-1 ring-white/40 transition-all duration-300 group-hover:shadow-2xl group-hover:ring-white/70"
+      className="flex items-center justify-center overflow-hidden rounded-2xl bg-foreground-inverse/95 shadow-lg ring-1 ring-foreground-inverse/30 transition-all duration-300 group-hover:shadow-2xl group-hover:ring-foreground-inverse/60"
       style={{ width: size, height: size }}
     >
       {icon ? (
@@ -36,7 +36,7 @@ export function ThumbnailIcon({ name, icon, size, color }: ThumbnailIconProps) {
         />
       ) : null}
       <span
-        className="h-full w-full items-center justify-center text-lg font-semibold text-white"
+        className="h-full w-full items-center justify-center text-lg font-semibold text-foreground-inverse"
         style={{
           display: icon ? "none" : "flex",
           backgroundColor: color ?? "#4b5563",

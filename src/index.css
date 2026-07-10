@@ -3,49 +3,165 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * ── Semantic design tokens ─────────────────────────────────────────────
+   * All values are HSL triplets so Tailwind can wrap them as `hsl(var(--x))`
+   * and layer opacity via the `/ <alpha>` syntax. Premium SaaS aesthetic
+   * inspired by GitHub, Linear and shadcn/ui. Large surfaces avoid pure
+   * black/white; hierarchy comes from layered surfaces, subtle borders and
+   * soft shadows.
+   */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --radius: 0.5rem;
+    /* Foundation */
+    --background: 210 20% 98%;
+    --surface: 0 0% 100%;
+    --surface-elevated: 0 0% 100%;
+    --surface-hover: 220 16% 96%;
+    --surface-active: 220 15% 92%;
+
+    /* Typography */
+    --text-primary: 222 24% 12%;
+    --text-secondary: 220 12% 30%;
+    --text-muted: 220 9% 46%;
+    --text-disabled: 220 12% 70%;
+    /* On-media / inverse: kept light in both themes for text over wallpapers
+       and dark overlays (thumbnails, hero, header clock). */
+    --text-inverse: 0 0% 100%;
+
+    /* Borders */
+    --border-subtle: 220 18% 95%;
+    --border-default: 220 13% 88%;
+    --border-strong: 220 12% 76%;
+
+    /* Interactive — primary */
+    --primary: 243 75% 58%;
+    --primary-hover: 243 68% 52%;
+    --primary-active: 243 70% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Interactive — secondary */
+    --secondary: 220 15% 95%;
+    --secondary-hover: 220 15% 90%;
+    --secondary-foreground: 222 24% 16%;
+
+    /* Interactive — accent */
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Feedback */
+    --success: 142 71% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-background: 142 60% 94%;
+
+    --warning: 32 92% 44%;
+    --warning-foreground: 0 0% 100%;
+    --warning-background: 40 92% 94%;
+
+    --danger: 0 72% 51%;
+    --danger-foreground: 0 0% 100%;
+    --danger-background: 0 80% 96%;
+
+    --info: 217 91% 53%;
+    --info-foreground: 0 0% 100%;
+    --info-background: 214 95% 95%;
+
+    /* Misc */
+    --focus-ring: 243 75% 58%;
+    --selection: 243 75% 88%;
+    --overlay: 222 32% 8%;
+    --shadow: 220 40% 12%;
+    --scrollbar: 220 10% 55%;
+
+    /* Shape & motion */
+    --radius: 0.75rem;
+
+    /* ── Legacy shadcn aliases (mapped onto the semantic tokens) ────────── */
+    --foreground: var(--text-primary);
+    --card: var(--surface-elevated);
+    --card-foreground: var(--text-primary);
+    --popover: var(--surface-elevated);
+    --popover-foreground: var(--text-primary);
+    --muted: var(--surface-hover);
+    --muted-foreground: var(--text-muted);
+    --destructive: var(--danger);
+    --destructive-foreground: var(--danger-foreground);
+    --border: var(--border-default);
+    --input: var(--border-default);
+    --ring: var(--focus-ring);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    /* Foundation */
+    --background: 224 22% 8%;
+    --surface: 222 18% 11%;
+    --surface-elevated: 222 16% 14%;
+    --surface-hover: 222 15% 18%;
+    --surface-active: 222 14% 22%;
+
+    /* Typography */
+    --text-primary: 210 20% 96%;
+    --text-secondary: 216 14% 78%;
+    --text-muted: 217 12% 60%;
+    --text-disabled: 218 12% 42%;
+    --text-inverse: 0 0% 100%;
+
+    /* Borders */
+    --border-subtle: 220 14% 16%;
+    --border-default: 220 12% 22%;
+    --border-strong: 220 11% 34%;
+
+    /* Interactive — primary */
+    --primary: 243 82% 70%;
+    --primary-hover: 243 84% 75%;
+    --primary-active: 243 80% 64%;
+    --primary-foreground: 224 44% 10%;
+
+    /* Interactive — secondary */
+    --secondary: 222 15% 18%;
+    --secondary-hover: 222 15% 23%;
+    --secondary-foreground: 210 20% 96%;
+
+    /* Interactive — accent */
+    --accent: 262 83% 70%;
+    --accent-foreground: 224 44% 10%;
+
+    /* Feedback */
+    --success: 142 60% 46%;
+    --success-foreground: 144 60% 8%;
+    --success-background: 142 40% 14%;
+
+    --warning: 38 92% 56%;
+    --warning-foreground: 40 60% 10%;
+    --warning-background: 38 50% 15%;
+
+    --danger: 0 72% 60%;
+    --danger-foreground: 0 0% 100%;
+    --danger-background: 0 45% 17%;
+
+    --info: 217 91% 64%;
+    --info-foreground: 216 60% 10%;
+    --info-background: 217 45% 17%;
+
+    /* Misc */
+    --focus-ring: 243 82% 70%;
+    --selection: 243 50% 34%;
+    --overlay: 224 44% 3%;
+    --shadow: 224 60% 2%;
+    --scrollbar: 220 10% 42%;
+
+    /* ── Legacy shadcn aliases ──────────────────────────────────────────── */
+    --foreground: var(--text-primary);
+    --card: var(--surface-elevated);
+    --card-foreground: var(--text-primary);
+    --popover: var(--surface-elevated);
+    --popover-foreground: var(--text-primary);
+    --muted: var(--surface-hover);
+    --muted-foreground: var(--text-muted);
+    --destructive: var(--danger);
+    --destructive-foreground: var(--danger-foreground);
+    --border: var(--border-default);
+    --input: var(--border-default);
+    --ring: var(--focus-ring);
   }
 }
 
@@ -67,55 +183,58 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
+  ::selection {
+    background: hsl(var(--selection));
+    color: hsl(var(--text-primary));
+  }
 }
 
 @layer components {
   /*
-   * Readable light-gray frosted surface used across the new-tab UI. The high
-   * opacity keeps text/icons legible with a compliant contrast ratio no matter
-   * how light or busy the underlying background is.
+   * Frosted surface used across the new-tab UI. Backed by the semantic
+   * `--surface` token so it adapts to light and dark themes while keeping
+   * foreground content legible over any wallpaper.
    */
   .glass-panel {
-    background: hsl(220 16% 96% / 0.82);
+    background: hsl(var(--surface) / 0.82);
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid hsl(0 0% 100% / 0.6);
+    border: 1px solid hsl(var(--border-subtle) / 0.8);
     box-shadow:
-      0 10px 30px -12px hsl(220 40% 5% / 0.35),
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.7);
+      0 10px 30px -12px hsl(var(--shadow) / 0.35),
+      inset 0 1px 0 0 hsl(var(--surface-elevated) / 0.6);
   }
 
-  /* Keep the surface light-gray in dark mode too so controls stay readable. */
   .dark .glass-panel {
-    background: hsl(220 16% 94% / 0.8);
-    border-color: hsl(0 0% 100% / 0.5);
+    background: hsl(var(--surface) / 0.78);
+    border-color: hsl(var(--border-default) / 0.7);
     box-shadow:
-      0 16px 40px -14px hsl(220 60% 2% / 0.5),
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.6);
+      0 16px 40px -14px hsl(var(--shadow) / 0.6),
+      inset 0 1px 0 0 hsl(var(--surface-elevated) / 0.4);
   }
 
   .glass-panel-focus {
     box-shadow:
-      0 10px 40px -10px hsl(220 40% 5% / 0.4),
-      0 0 0 3px hsl(221 83% 53% / 0.45),
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.7);
+      0 10px 40px -10px hsl(var(--shadow) / 0.4),
+      0 0 0 3px hsl(var(--focus-ring) / 0.45),
+      inset 0 1px 0 0 hsl(var(--surface-elevated) / 0.7);
   }
 }
 
 @layer base {
-  /* Sleek, unobtrusive scrollbars. */
+  /* Sleek, unobtrusive scrollbars driven by the semantic scrollbar token. */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(0 0% 50% / 0.35);
+    background: hsl(var(--scrollbar) / 0.4);
     border-radius: 9999px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(0 0% 50% / 0.55);
+    background: hsl(var(--scrollbar) / 0.6);
     background-clip: content-box;
   }
   ::-webkit-scrollbar-track {
@@ -130,5 +249,24 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
+  }
+}
+
+@layer components {
+  /* Thin translucent scrollbar for the groups panel. */
+  .groups-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+  .groups-scroll::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 100% / 0.2);
+    border-radius: 9999px;
+    border: none;
+    background-clip: border-box;
+  }
+  .groups-scroll::-webkit-scrollbar-thumb:hover {
+    background: hsl(0 0% 100% / 0.4);
+  }
+  .groups-scroll::-webkit-scrollbar-track {
+    background: transparent;
   }
 }

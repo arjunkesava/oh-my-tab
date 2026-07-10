@@ -9,7 +9,7 @@
     "48": "public/icons/icon-48.png",
     "128": "public/icons/icon-128.png"
   },
-  "permissions": ["history"],
+  "permissions": ["history", "bookmarks"],
   "chrome_url_overrides": {
     "newtab": "index.html"
   }

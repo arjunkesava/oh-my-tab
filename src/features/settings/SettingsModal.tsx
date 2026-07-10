@@ -14,6 +14,7 @@ import { GeneralSection } from "@/features/settings/GeneralSection";
 import { ThumbnailsSection } from "@/features/settings/ThumbnailsSection";
 import { BackgroundSection } from "@/features/settings/BackgroundSection";
 import { FeaturesSection } from "@/features/settings/FeaturesSection";
+import { SystemSection } from "@/features/settings/SystemSection";
 
 export function SettingsModal() {
   const [open, setOpen] = useState(false);
@@ -25,7 +26,7 @@ export function SettingsModal() {
           variant="ghost"
           size="icon"
           aria-label={t("settings.open")}
-          className="glass-panel rounded-full text-slate-700 transition-all duration-300 hover:rotate-45 hover:scale-105"
+          className="glass-panel rounded-full text-foreground-secondary transition-all duration-300 hover:rotate-45 hover:scale-105"
         >
           <SettingsIcon className="h-5 w-5" />
         </Button>
@@ -52,6 +53,9 @@ export function SettingsModal() {
             <TabsTrigger value="features">
               {t("settings.tab.features")}
             </TabsTrigger>
+            <TabsTrigger value="system">
+              {t("settings.tab.system")}
+            </TabsTrigger>
           </TabsList>
 
           <div className="min-h-0 flex-1 overflow-y-auto pr-1">
@@ -66,6 +70,9 @@ export function SettingsModal() {
             </TabsContent>
             <TabsContent value="features" className="mt-0">
               <FeaturesSection />
+            </TabsContent>
+            <TabsContent value="system" className="mt-0">
+              <SystemSection />
             </TabsContent>
           </div>
         </Tabs>

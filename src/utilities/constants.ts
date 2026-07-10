@@ -311,22 +311,27 @@ export const UNSPLASH_BACKGROUNDS: { id: string; name: string; query: string }[]
 ];
 
 export const DEFAULT_BACKGROUND: BackgroundSettings = {
-  type: "standard",
+  type: "images",
   scale: "fill",
-  value: "aurora",
+  value: "simon",
   unsplashQuery: "nature",
 };
 
 export const DEFAULT_THUMBNAILS: ThumbnailSettings = {
   columns: 6,
-  size: 64,
+  size: 120,
   gap: 24,
+  hideAddButton: false,
+  hideNewGroupButton: false,
+  // Seed the popular sites as ungrouped shortcuts; groups start empty so the
+  // user is free to organize (or not) however they like.
   list: POPULAR_SITES.slice(0, 10).map<Thumbnail>((site) => ({
     id: site.id,
     name: site.name,
     url: site.url,
     icon: site.icon,
   })),
+  groups: [],
 };
 
 export const DEFAULT_FEATURE_TOGGLES: FeatureToggles = {
@@ -338,6 +343,6 @@ export const DEFAULT_FEATURE_TOGGLES: FeatureToggles = {
 
 export const THUMBNAIL_LIMITS = {
   columns: { min: 2, max: 10, step: 1 },
-  size: { min: 56, max: 120, step: 4 },
+  size: { min: 64, max: 256, step: 4 },
   gap: { min: 8, max: 48, step: 4 },
 };

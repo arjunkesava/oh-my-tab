@@ -44,6 +44,12 @@ export interface Thumbnail {
   icon?: string;
 }
 
+export interface ThumbnailGroup {
+  id: string;
+  name: string;
+  thumbnails: Thumbnail[];
+}
+
 export type BackgroundType =
   | "color"
   | "standard"
@@ -72,7 +78,11 @@ export interface ThumbnailSettings {
   columns: number;
   size: number;
   gap: number;
+  hideAddButton: boolean;
+  hideNewGroupButton: boolean;
+  /** Ungrouped, top-level shortcuts (shown alongside group folders). */
   list: Thumbnail[];
+  groups: ThumbnailGroup[];
 }
 
 export type FeatureKey = "spotlight" | "search" | "aiAgent" | "thumbnails";

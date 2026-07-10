@@ -13,7 +13,10 @@ export function normalizeUrl(input: string): string | null {
 
   try {
     const url = new URL(withScheme);
-    if (!url.hostname.includes(".")) {
+    // Allow hostnames without a dot only when there is a real path (e.g. "go/myac").
+    // Plain single-word inputs like "hello" have no path and should fall through to search.
+    const hasPath = url.pathname !== "/" && url.pathname !== "";
+    if (!url.hostname.includes(".") && !hasPath) {
       return null;
     }
     return url.toString();

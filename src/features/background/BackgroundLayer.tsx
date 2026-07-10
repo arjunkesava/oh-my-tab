@@ -100,15 +100,15 @@ export function BackgroundLayer() {
 
       {/* Ambient floating light blobs add depth and gentle motion. */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-32 -top-32 h-[36rem] w-[36rem] rounded-full bg-white/20 opacity-40 blur-3xl animate-float" />
-        <div className="absolute -bottom-40 -right-24 h-[32rem] w-[32rem] rounded-full bg-fuchsia-300/25 opacity-40 blur-3xl animate-float-slow" />
-        <div className="absolute left-1/3 top-1/4 h-72 w-72 rounded-full bg-sky-200/20 opacity-30 blur-3xl animate-float-slow" />
+        <div className="absolute -left-32 -top-32 h-[36rem] w-[36rem] rounded-full bg-foreground-inverse/20 opacity-40 blur-3xl animate-float" />
+        <div className="absolute -bottom-40 -right-24 h-[32rem] w-[32rem] rounded-full bg-accent/25 opacity-40 blur-3xl animate-float-slow" />
+        <div className="absolute left-1/3 top-1/4 h-72 w-72 rounded-full bg-info/25 opacity-30 blur-3xl animate-float-slow" />
       </div>
 
       {/* Subtle vignette scrim improves foreground legibility. */}
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-black/10 via-transparent to-black/30"
+        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-overlay/10 via-transparent to-overlay/40"
       />
     </>
   );
