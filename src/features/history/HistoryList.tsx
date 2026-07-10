@@ -176,7 +176,7 @@ export function HistoryList({ query }: HistoryListProps) {
                   className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface-hover"
                   title={entry.url}
                 >
-                  <span className="w-10 shrink-0 text-xs tabular-nums text-foreground-muted">
+                  <span className="w-auto shrink-0 text-xs tabular-nums text-foreground-muted">
                     {formatTime(entry.lastVisitTime)}
                   </span>
                   <Favicon url={entry.url} />

@@ -73,6 +73,11 @@ function App() {
   const [spotlightActive, setSpotlightActive] = useState(false);
   useTheme();
 
+  function onSpotlightActiveChange(active: boolean): void {
+    setSpotlightActive(active);
+    if (active) setHistoryOpen(false);
+  }
+
   return (
     <div className="relative flex min-h-screen w-full flex-col">
       <BackgroundLayer />
@@ -100,7 +105,7 @@ function App() {
         <h1 className="flex justify-center mb-2 text-5xl font-bold text-foreground-inverse text-shadow-lg/30">What's on your mind?</h1>
         {features.spotlight ? (
           <div className="relative z-50 w-full animate-fade-in-up">
-            <Spotlight onActiveChange={setSpotlightActive} />
+            <Spotlight onActiveChange={onSpotlightActiveChange} />
           </div>
         ) : null}
 
