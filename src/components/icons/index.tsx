@@ -131,12 +131,13 @@ export function UploadIcon(props: IconProps) {
   );
 }
 
-export function MenuIcon(props: IconProps) {
+export function HistoryIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
-      <path d="M4 6h16" />
-      <path d="M4 12h16" />
-      <path d="M4 18h16" />
+      <path d="M3 7V3" />
+      <path d="M7 7H3" />
+      <path d="M4.6 6.9A9 9 0 1 1 3 12" />
+      <path d="M12 7v5l4 2" />
     </svg>
   );
 }
