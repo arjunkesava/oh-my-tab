@@ -9,6 +9,7 @@ import { BookmarkImportModal } from "@/features/thumbnails/BookmarkImportModal";
 import { SettingsModal } from "@/features/settings/SettingsModal";
 import { HistoryButton } from "@/features/history/HistoryButton";
 import { HistoryDrawer } from "@/features/history/HistoryDrawer";
+import { GreetingHeadline } from "@/components/GreetingHeadline";
 
 /** Applies the theme class to the document root based on settings. */
 function useTheme() {
@@ -102,7 +103,7 @@ function App() {
       <HistoryDrawer open={historyOpen} onClose={() => setHistoryOpen(false)} />
 
       <main className="flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-20">
-        <h1 className="flex justify-center mb-2 text-5xl font-bold text-foreground-inverse text-shadow-lg/30">What's on your mind?</h1>
+        <GreetingHeadline />
         {features.spotlight ? (
           <div className="relative z-50 w-full animate-fade-in-up">
             <Spotlight onActiveChange={onSpotlightActiveChange} />
