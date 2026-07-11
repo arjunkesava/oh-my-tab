@@ -89,3 +89,20 @@ export interface ThumbnailSettings {
 export type FeatureKey = "spotlight" | "search" | "aiAgent" | "thumbnails";
 
 export type FeatureToggles = Record<FeatureKey, boolean>;
+
+export interface Quote {
+  id: number;
+  quote: string;
+  author: string;
+  category?: string;
+  tags?: string[];
+}
+
+export type QuoteFrequency = "newtab" | "daily" | "weekly" | "monthly";
+
+export interface QuoteSettings {
+  /** When true, the quote card is hidden. Defaults to false (shown). */
+  hidden: boolean;
+  /** How often the displayed quote rotates. */
+  frequency: QuoteFrequency;
+}

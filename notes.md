@@ -1,8 +1,7 @@
 #### Bugs / Issues to fix:
-[] The time on the history section should show on single line. CSS Fix
-[] When the history section is open, on click of spotlight, the history section should close. It's not working.
-
-[] Edit shortcut:
+[x] The time on the history section should show on single line. CSS Fix.
+[x] When the history section is open, on click of spotlight, the history section should close. It's not working.
+[x] Edit shortcut:
     - The modal should be the size of same to the settings modal.
     - When the globe icon is clicked, the title should be updated, as of now the favicon is only getting updated.
     - All popular icons should have a light(white) background.
@@ -10,9 +9,10 @@
     - User should have the option to upload a custom icon / png / svg / gif / image of their own.
     - If the url domain matches with the default list of URLs then the existing icon should be pre selected.
     - On the place of thumbnail icon as of now, there should be preview section which should exactly show how a thumbnail will look after added. It should take the current size of the thumbnail.
-
+    - [] The name fetch is not working yet, let's check it later - non blocker.
 [] Unsplash background is not working. Fix it. Blocker.
-[] The CSS patterns in the backgrounds is not correct, fix it.
+[x] The CSS patterns in the backgrounds is not correct, fix it.
+[] If user misses "import bookmark" option in the beginning, then he should still have the option to import bookmarks via the settings modal.
 
 
 #### Features to build:
@@ -32,6 +32,7 @@
     - The text should adapt the theme, currently it's always white.
     - On each load, it should randomly change from a list.
     - build this list:
+    ```
         [
             "What are we working on today?",
             "What's the plan?",
@@ -61,4 +62,42 @@
             "What's on your mind?",
             "What’s on the agenda today?"
         ]
--  
+    ```
+
+[] Quotes:
+- Generate quotes.json file with this below prompt on google gemini.
+```
+- Generate an json file with 360 quotes.
+- Each quote should be unique.
+- Each quote should follow this below structure:
+```
+{
+ id: 345,
+ quote: "Stay hungry, stay foolish",
+ author: "Steve Jobs",
+ category: "startup",
+ tags: ["success", "inovation"],
+}
+```
+- Out of 360, split it such that each 30 quotes should be of same category. Ex: 30 motivational quotes, 30 confidence related quotes, 30 self improvement related quotes, 30 startup related quotes etc.
+```
+- Here is the below prompt for claude on vscode:
+
+### Implement quotes:
+
+- The goal is to add quote on the bottom left of the extension.
+
+#### Rules:
+- Create a new quote component and place this component at the bottom left of the page.
+- Use the `/public/data/quotes.json` to fetch each quote.
+- The color of the quote text should be white in light mode and black in dark mode.
+- A quote should contain the "quote" - "author".
+- There should two icons, "copy", "share" & "refresh"
+    - on click of copy, the quote with author name should be copied to the clipboard.
+    - on click of share, the SHARE API should be called. Note that firefox doesn't support SHARE API yet, so hide this button on firefox.
+    - on click of refresh, the user should be able to view a new quote.
+- The quote should change for each day, meaning same quote should remain for the entire day.
+- Provide option to "hide quotes" toggle on the settings modal, by default it should be set to false.
+- Add an option in the "Settings -> General" such that the user can choose the frequency of the quotes.
+- The frequency select could be on of "every new tab", "daily", "weekly", "monthly".
+- The default option is "daily".

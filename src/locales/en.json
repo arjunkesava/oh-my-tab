@@ -105,6 +105,17 @@
   "settings.general.theme.dark": "Dark",
   "settings.general.theme.system": "System",
 
+  "settings.general.hideQuotes": "Hide quotes",
+  "settings.general.quoteFrequency": "Quote frequency",
+  "settings.general.quoteFrequency.newtab": "Every new tab",
+  "settings.general.quoteFrequency.daily": "Daily",
+  "settings.general.quoteFrequency.weekly": "Weekly",
+  "settings.general.quoteFrequency.monthly": "Monthly",
+
+  "quotes.copy": "Copy quote",
+  "quotes.share": "Share quote",
+  "quotes.refresh": "New quote",
+
   "settings.thumbnails.columns": "Columns per row",
   "settings.thumbnails.size": "Thumbnail size",
   "settings.thumbnails.gap": "Spacing",

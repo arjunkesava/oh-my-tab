@@ -3,6 +3,7 @@ import type {
   BackgroundSettings,
   FeatureToggles,
   PopularSite,
+  QuoteSettings,
   SearchEngine,
   Thumbnail,
   ThumbnailSettings,
@@ -349,6 +350,11 @@ export const DEFAULT_FEATURE_TOGGLES: FeatureToggles = {
   search: false,
   aiAgent: false,
   thumbnails: true,
+};
+
+export const DEFAULT_QUOTES: QuoteSettings = {
+  hidden: false,
+  frequency: "daily",
 };
 
 export const THUMBNAIL_LIMITS = {

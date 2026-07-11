@@ -1,0 +1,3962 @@
+[
+    {
+        "id": 1,
+        "quote": "True disruption navigates the market needs.",
+        "author": "Steve Jobs",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 2,
+        "quote": "True disruption accelerates hidden opportunities.",
+        "author": "Elon Musk",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 3,
+        "quote": "Building a company embraces the future landscape.",
+        "author": "Paul Graham",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 4,
+        "quote": "The entrepreneurial journey embraces the customer experience.",
+        "author": "Peter Thiel",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 5,
+        "quote": "A great startup navigates the market needs.",
+        "author": "Reid Hoffman",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 6,
+        "quote": "True disruption accelerates untested waters.",
+        "author": "Marc Andreessen",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 7,
+        "quote": "The entrepreneurial journey embraces untested waters.",
+        "author": "Steve Jobs",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 8,
+        "quote": "Building a company embraces untested waters.",
+        "author": "Elon Musk",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 9,
+        "quote": "True disruption challenges the customer experience.",
+        "author": "Paul Graham",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 10,
+        "quote": "Innovation simplifies untested waters.",
+        "author": "Peter Thiel",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 11,
+        "quote": "A successful founder simplifies the future landscape.",
+        "author": "Reid Hoffman",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 12,
+        "quote": "A great startup accelerates untested waters.",
+        "author": "Marc Andreessen",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 13,
+        "quote": "True disruption transforms untested waters.",
+        "author": "Steve Jobs",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 14,
+        "quote": "Building a company transforms the future landscape.",
+        "author": "Elon Musk",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 15,
+        "quote": "Innovation transforms the future landscape.",
+        "author": "Paul Graham",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 16,
+        "quote": "Innovation accelerates untested waters.",
+        "author": "Peter Thiel",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 17,
+        "quote": "The entrepreneurial journey transforms complex problems.",
+        "author": "Reid Hoffman",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 18,
+        "quote": "A great startup embraces the future landscape.",
+        "author": "Marc Andreessen",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 19,
+        "quote": "A visionary product transforms untested waters.",
+        "author": "Steve Jobs",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 20,
+        "quote": "The entrepreneurial journey transforms the status quo.",
+        "author": "Elon Musk",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 21,
+        "quote": "A successful founder navigates the status quo.",
+        "author": "Paul Graham",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 22,
+        "quote": "A visionary product transforms the customer experience.",
+        "author": "Peter Thiel",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 23,
+        "quote": "A successful founder redefines the future landscape.",
+        "author": "Reid Hoffman",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 24,
+        "quote": "The entrepreneurial journey simplifies the future landscape.",
+        "author": "Marc Andreessen",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 25,
+        "quote": "A visionary product navigates the status quo.",
+        "author": "Steve Jobs",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 26,
+        "quote": "A great startup transforms complex problems.",
+        "author": "Elon Musk",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 27,
+        "quote": "True disruption challenges the future landscape.",
+        "author": "Paul Graham",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 28,
+        "quote": "Building a company transforms complex problems.",
+        "author": "Peter Thiel",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 29,
+        "quote": "A great startup challenges the status quo.",
+        "author": "Reid Hoffman",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 30,
+        "quote": "True disruption accelerates complex problems.",
+        "author": "Marc Andreessen",
+        "category": "startup",
+        "tags": [
+            "startup",
+            "business",
+            "entrepreneurship"
+        ]
+    },
+    {
+        "id": 31,
+        "quote": "Courage drives the path to glory.",
+        "author": "Tony Robbins",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 32,
+        "quote": "Courage unlocks boundless possibilities.",
+        "author": "Les Brown",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 33,
+        "quote": "True motivation ignites boundless possibilities.",
+        "author": "Zig Ziglar",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 34,
+        "quote": "Courage awakens extraordinary achievements.",
+        "author": "Jim Rohn",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 35,
+        "quote": "Inner strength ignites the path to glory.",
+        "author": "Eric Thomas",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 36,
+        "quote": "The pursuit of greatness conquers impossible challenges.",
+        "author": "Nick Vujicic",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 37,
+        "quote": "Courage drives extraordinary achievements.",
+        "author": "Tony Robbins",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 38,
+        "quote": "Courage overcomes impossible challenges.",
+        "author": "Les Brown",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 39,
+        "quote": "True motivation drives the path to glory.",
+        "author": "Zig Ziglar",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 40,
+        "quote": "The pursuit of greatness overcomes extraordinary achievements.",
+        "author": "Jim Rohn",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 41,
+        "quote": "Inner strength overcomes your ultimate potential.",
+        "author": "Eric Thomas",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 42,
+        "quote": "Inner strength overcomes boundless possibilities.",
+        "author": "Nick Vujicic",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 43,
+        "quote": "Relentless determination conquers extraordinary achievements.",
+        "author": "Tony Robbins",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 44,
+        "quote": "The pursuit of greatness conquers boundless possibilities.",
+        "author": "Les Brown",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 45,
+        "quote": "A positive mindset conquers boundless possibilities.",
+        "author": "Zig Ziglar",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 46,
+        "quote": "Unwavering belief overcomes impossible challenges.",
+        "author": "Jim Rohn",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 47,
+        "quote": "Unwavering belief awakens the darkest moments.",
+        "author": "Eric Thomas",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 48,
+        "quote": "A positive mindset unlocks extraordinary achievements.",
+        "author": "Nick Vujicic",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 49,
+        "quote": "True motivation ignites impossible challenges.",
+        "author": "Tony Robbins",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 50,
+        "quote": "Courage fuels the darkest moments.",
+        "author": "Les Brown",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 51,
+        "quote": "A positive mindset awakens extraordinary achievements.",
+        "author": "Zig Ziglar",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 52,
+        "quote": "A positive mindset overcomes extraordinary achievements.",
+        "author": "Jim Rohn",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 53,
+        "quote": "Unwavering belief fuels every obstacle.",
+        "author": "Eric Thomas",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 54,
+        "quote": "Relentless determination drives your ultimate potential.",
+        "author": "Nick Vujicic",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 55,
+        "quote": "Courage ignites impossible challenges.",
+        "author": "Tony Robbins",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 56,
+        "quote": "A positive mindset overcomes impossible challenges.",
+        "author": "Les Brown",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 57,
+        "quote": "True motivation overcomes every obstacle.",
+        "author": "Zig Ziglar",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 58,
+        "quote": "The pursuit of greatness unlocks the darkest moments.",
+        "author": "Jim Rohn",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 59,
+        "quote": "True motivation conquers boundless possibilities.",
+        "author": "Eric Thomas",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 60,
+        "quote": "Unwavering belief fuels boundless possibilities.",
+        "author": "Nick Vujicic",
+        "category": "motivational",
+        "tags": [
+            "motivation",
+            "inspiration",
+            "mindset"
+        ]
+    },
+    {
+        "id": 61,
+        "quote": "Inner certainty commands lasting success.",
+        "author": "Marcus Aurelius",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 62,
+        "quote": "A bold mindset builds a powerful presence.",
+        "author": "Eleanor Roosevelt",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 63,
+        "quote": "Self-assurance secures lasting success.",
+        "author": "Ralph Waldo Emerson",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 64,
+        "quote": "Trusting yourself builds a powerful presence.",
+        "author": "Helen Keller",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 65,
+        "quote": "A bold mindset secures absolute respect.",
+        "author": "Maya Angelou",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 66,
+        "quote": "Genuine confidence commands unnecessary doubts.",
+        "author": "Bren\u00e9 Brown",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 67,
+        "quote": "True self-worth radiates unshakable resolve.",
+        "author": "Marcus Aurelius",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 68,
+        "quote": "A bold mindset eliminates a powerful presence.",
+        "author": "Eleanor Roosevelt",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 69,
+        "quote": "Genuine confidence inspires lasting success.",
+        "author": "Ralph Waldo Emerson",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 70,
+        "quote": "Trusting yourself commands unnecessary doubts.",
+        "author": "Helen Keller",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 71,
+        "quote": "Unapologetic belief projects bold actions.",
+        "author": "Maya Angelou",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 72,
+        "quote": "Inner certainty eliminates absolute respect.",
+        "author": "Bren\u00e9 Brown",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 73,
+        "quote": "Trusting yourself eliminates unshakable resolve.",
+        "author": "Marcus Aurelius",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 74,
+        "quote": "Genuine confidence eliminates endless opportunities.",
+        "author": "Eleanor Roosevelt",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 75,
+        "quote": "A bold mindset radiates bold actions.",
+        "author": "Ralph Waldo Emerson",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 76,
+        "quote": "Self-assurance inspires a powerful presence.",
+        "author": "Helen Keller",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 77,
+        "quote": "True self-worth builds endless opportunities.",
+        "author": "Maya Angelou",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 78,
+        "quote": "Unapologetic belief commands a powerful presence.",
+        "author": "Bren\u00e9 Brown",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 79,
+        "quote": "Self-assurance builds absolute respect.",
+        "author": "Marcus Aurelius",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 80,
+        "quote": "A bold mindset builds lasting success.",
+        "author": "Eleanor Roosevelt",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 81,
+        "quote": "Inner certainty radiates bold actions.",
+        "author": "Ralph Waldo Emerson",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 82,
+        "quote": "True self-worth builds bold actions.",
+        "author": "Helen Keller",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 83,
+        "quote": "True self-worth projects a powerful presence.",
+        "author": "Maya Angelou",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 84,
+        "quote": "Inner certainty radiates a powerful presence.",
+        "author": "Bren\u00e9 Brown",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 85,
+        "quote": "A bold mindset projects unnecessary doubts.",
+        "author": "Marcus Aurelius",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 86,
+        "quote": "True self-worth projects unshakable resolve.",
+        "author": "Eleanor Roosevelt",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 87,
+        "quote": "Unapologetic belief eliminates endless opportunities.",
+        "author": "Ralph Waldo Emerson",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 88,
+        "quote": "Inner certainty secures unnecessary doubts.",
+        "author": "Helen Keller",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 89,
+        "quote": "A bold mindset commands bold actions.",
+        "author": "Maya Angelou",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 90,
+        "quote": "Genuine confidence radiates unshakable resolve.",
+        "author": "Bren\u00e9 Brown",
+        "category": "confidence",
+        "tags": [
+            "confidence",
+            "self-esteem",
+            "courage"
+        ]
+    },
+    {
+        "id": 91,
+        "quote": "Consistent learning shapes a resilient mind.",
+        "author": "James Clear",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 92,
+        "quote": "Mastering yourself shapes future success.",
+        "author": "Robin Sharma",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 93,
+        "quote": "The habit of reading refines new perspectives.",
+        "author": "Eckhart Tolle",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 94,
+        "quote": "Daily growth sharpens your true character.",
+        "author": "Stephen Covey",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 95,
+        "quote": "The habit of reading shapes your true character.",
+        "author": "Dale Carnegie",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 96,
+        "quote": "Mastering yourself elevates lasting wisdom.",
+        "author": "Seneca",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 97,
+        "quote": "Self-reflection elevates a resilient mind.",
+        "author": "James Clear",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 98,
+        "quote": "Incremental progress expands your potential.",
+        "author": "Robin Sharma",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 99,
+        "quote": "Consistent learning cultivates lasting wisdom.",
+        "author": "Eckhart Tolle",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 100,
+        "quote": "Daily growth strengthens a resilient mind.",
+        "author": "Stephen Covey",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 101,
+        "quote": "Daily growth expands future success.",
+        "author": "Dale Carnegie",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 102,
+        "quote": "Self-reflection expands a resilient mind.",
+        "author": "Seneca",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 103,
+        "quote": "The habit of reading refines your true character.",
+        "author": "James Clear",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 104,
+        "quote": "Incremental progress refines the soul.",
+        "author": "Robin Sharma",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 105,
+        "quote": "Daily growth strengthens your potential.",
+        "author": "Eckhart Tolle",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 106,
+        "quote": "Incremental progress expands a resilient mind.",
+        "author": "Stephen Covey",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 107,
+        "quote": "Self-reflection shapes new perspectives.",
+        "author": "Dale Carnegie",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 108,
+        "quote": "Incremental progress expands new perspectives.",
+        "author": "Seneca",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 109,
+        "quote": "Incremental progress refines a resilient mind.",
+        "author": "James Clear",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 110,
+        "quote": "Mastering yourself cultivates a resilient mind.",
+        "author": "Robin Sharma",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 111,
+        "quote": "Consistent learning refines your potential.",
+        "author": "Eckhart Tolle",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 112,
+        "quote": "Mastering yourself strengthens lasting wisdom.",
+        "author": "Stephen Covey",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 113,
+        "quote": "Consistent learning elevates new perspectives.",
+        "author": "Dale Carnegie",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 114,
+        "quote": "Incremental progress sharpens lasting wisdom.",
+        "author": "Seneca",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 115,
+        "quote": "The habit of reading shapes the soul.",
+        "author": "James Clear",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 116,
+        "quote": "Self-reflection elevates new perspectives.",
+        "author": "Robin Sharma",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 117,
+        "quote": "Consistent learning elevates a resilient mind.",
+        "author": "Eckhart Tolle",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 118,
+        "quote": "Mastering yourself sharpens your potential.",
+        "author": "Stephen Covey",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 119,
+        "quote": "The habit of reading shapes lasting wisdom.",
+        "author": "Dale Carnegie",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 120,
+        "quote": "Incremental progress refines your potential.",
+        "author": "Seneca",
+        "category": "self-improvement",
+        "tags": [
+            "growth",
+            "learning",
+            "improvement"
+        ]
+    },
+    {
+        "id": 121,
+        "quote": "AI-assisted development decouples the user experience.",
+        "author": "Martin Fowler",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 122,
+        "quote": "Component-driven architecture enhances the user experience.",
+        "author": "Linus Torvalds",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 123,
+        "quote": "Effective state management optimizes our digital infrastructure.",
+        "author": "Robert C. Martin",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 124,
+        "quote": "Refactoring simplifies the development lifecycle.",
+        "author": "Ada Lovelace",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 125,
+        "quote": "A well-architected framework streamlines our digital infrastructure.",
+        "author": "Grace Hopper",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 126,
+        "quote": "Component-driven architecture modernizes the debugging process.",
+        "author": "Tim Berners-Lee",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 127,
+        "quote": "Component-driven architecture scales application performance.",
+        "author": "Martin Fowler",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 128,
+        "quote": "Clean code enhances the debugging process.",
+        "author": "Linus Torvalds",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 129,
+        "quote": "A robust design system scales component reusability.",
+        "author": "Robert C. Martin",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 130,
+        "quote": "Clean code optimizes the development lifecycle.",
+        "author": "Ada Lovelace",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 131,
+        "quote": "Effective state management decouples component reusability.",
+        "author": "Grace Hopper",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 132,
+        "quote": "A well-architected framework simplifies application performance.",
+        "author": "Tim Berners-Lee",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 133,
+        "quote": "Effective state management simplifies complex UI migrations.",
+        "author": "Martin Fowler",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 134,
+        "quote": "Refactoring optimizes complex UI migrations.",
+        "author": "Linus Torvalds",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 135,
+        "quote": "Refactoring streamlines application performance.",
+        "author": "Robert C. Martin",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 136,
+        "quote": "A robust design system simplifies application performance.",
+        "author": "Ada Lovelace",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 137,
+        "quote": "Component-driven architecture optimizes component reusability.",
+        "author": "Grace Hopper",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 138,
+        "quote": "Component-driven architecture modernizes application performance.",
+        "author": "Tim Berners-Lee",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 139,
+        "quote": "A well-architected framework modernizes the debugging process.",
+        "author": "Martin Fowler",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 140,
+        "quote": "Refactoring enhances the debugging process.",
+        "author": "Linus Torvalds",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 141,
+        "quote": "Clean code scales the development lifecycle.",
+        "author": "Robert C. Martin",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 142,
+        "quote": "Effective state management modernizes application performance.",
+        "author": "Ada Lovelace",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 143,
+        "quote": "AI-assisted development modernizes application performance.",
+        "author": "Grace Hopper",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 144,
+        "quote": "Component-driven architecture enhances our digital infrastructure.",
+        "author": "Tim Berners-Lee",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 145,
+        "quote": "Refactoring simplifies complex UI migrations.",
+        "author": "Martin Fowler",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 146,
+        "quote": "Effective state management simplifies application performance.",
+        "author": "Linus Torvalds",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 147,
+        "quote": "Effective state management simplifies the debugging process.",
+        "author": "Robert C. Martin",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 148,
+        "quote": "A well-architected framework enhances the development lifecycle.",
+        "author": "Ada Lovelace",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 149,
+        "quote": "AI-assisted development modernizes the development lifecycle.",
+        "author": "Grace Hopper",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 150,
+        "quote": "A well-architected framework decouples the debugging process.",
+        "author": "Tim Berners-Lee",
+        "category": "software-engineering",
+        "tags": [
+            "programming",
+            "engineering",
+            "technology"
+        ]
+    },
+    {
+        "id": 151,
+        "quote": "The five-day split requires raw power.",
+        "author": "Arnold Schwarzenegger",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 152,
+        "quote": "The five-day split develops mental toughness.",
+        "author": "Ronnie Coleman",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 153,
+        "quote": "Progressive overload proves iron willpower.",
+        "author": "Dorian Yates",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 154,
+        "quote": "A strong bench press proves true endurance.",
+        "author": "Jay Cutler",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 155,
+        "quote": "A heavy deadlift requires raw power.",
+        "author": "Franco Columbu",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 156,
+        "quote": "The five-day split develops peak performance.",
+        "author": "Ed Corney",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 157,
+        "quote": "A strong bench press proves peak performance.",
+        "author": "Arnold Schwarzenegger",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 158,
+        "quote": "Progressive overload proves peak performance.",
+        "author": "Ronnie Coleman",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 159,
+        "quote": "The five-day split forges true endurance.",
+        "author": "Dorian Yates",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 160,
+        "quote": "Consistent strength training tests peak performance.",
+        "author": "Jay Cutler",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 161,
+        "quote": "Deep squats tests iron willpower.",
+        "author": "Franco Columbu",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 162,
+        "quote": "A heavy deadlift develops peak performance.",
+        "author": "Ed Corney",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 163,
+        "quote": "The five-day split builds peak performance.",
+        "author": "Arnold Schwarzenegger",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 164,
+        "quote": "Progressive overload builds iron willpower.",
+        "author": "Ronnie Coleman",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 165,
+        "quote": "Consistent strength training builds iron willpower.",
+        "author": "Dorian Yates",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 166,
+        "quote": "Consistent strength training develops peak performance.",
+        "author": "Jay Cutler",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 167,
+        "quote": "A strong bench press builds a formidable foundation.",
+        "author": "Franco Columbu",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 168,
+        "quote": "A heavy deadlift proves iron willpower.",
+        "author": "Ed Corney",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 169,
+        "quote": "Physical resilience builds peak performance.",
+        "author": "Arnold Schwarzenegger",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 170,
+        "quote": "A strong bench press builds unshakable discipline.",
+        "author": "Ronnie Coleman",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 171,
+        "quote": "Deep squats requires unshakable discipline.",
+        "author": "Dorian Yates",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 172,
+        "quote": "Physical resilience builds true endurance.",
+        "author": "Jay Cutler",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 173,
+        "quote": "Deep squats demands iron willpower.",
+        "author": "Franco Columbu",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 174,
+        "quote": "A strong bench press tests iron willpower.",
+        "author": "Ed Corney",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 175,
+        "quote": "Physical resilience requires unshakable discipline.",
+        "author": "Arnold Schwarzenegger",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 176,
+        "quote": "A heavy deadlift builds a formidable foundation.",
+        "author": "Ronnie Coleman",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 177,
+        "quote": "The five-day split forges iron willpower.",
+        "author": "Dorian Yates",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 178,
+        "quote": "Progressive overload builds a formidable foundation.",
+        "author": "Jay Cutler",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 179,
+        "quote": "A heavy deadlift forges unshakable discipline.",
+        "author": "Franco Columbu",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 180,
+        "quote": "The five-day split develops a formidable foundation.",
+        "author": "Ed Corney",
+        "category": "fitness",
+        "tags": [
+            "fitness",
+            "strength",
+            "health"
+        ]
+    },
+    {
+        "id": 181,
+        "quote": "A diversified portfolio yields economic stability.",
+        "author": "Warren Buffett",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 182,
+        "quote": "A diversified portfolio outperforms consistent returns.",
+        "author": "Charlie Munger",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 183,
+        "quote": "Market analysis ensures market volatility.",
+        "author": "Ray Dalio",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 184,
+        "quote": "Long-term compounding ensures purchasing power.",
+        "author": "Peter Lynch",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 185,
+        "quote": "Physical gold investment yields economic stability.",
+        "author": "Benjamin Graham",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 186,
+        "quote": "A diversified portfolio outperforms your financial legacy.",
+        "author": "Robert Kiyosaki",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 187,
+        "quote": "Long-term compounding ensures your financial legacy.",
+        "author": "Warren Buffett",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 188,
+        "quote": "Market analysis ensures your financial legacy.",
+        "author": "Charlie Munger",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 189,
+        "quote": "A diversified portfolio generates purchasing power.",
+        "author": "Ray Dalio",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 190,
+        "quote": "Strategic consulting preserves your financial legacy.",
+        "author": "Peter Lynch",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 191,
+        "quote": "Smart tax filing preserves market volatility.",
+        "author": "Benjamin Graham",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 192,
+        "quote": "Physical gold investment outperforms your financial legacy.",
+        "author": "Robert Kiyosaki",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 193,
+        "quote": "A diversified portfolio secures your financial legacy.",
+        "author": "Warren Buffett",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 194,
+        "quote": "Market analysis secures market volatility.",
+        "author": "Charlie Munger",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 195,
+        "quote": "Strategic consulting secures market volatility.",
+        "author": "Ray Dalio",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 196,
+        "quote": "Strategic consulting outperforms your financial legacy.",
+        "author": "Peter Lynch",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 197,
+        "quote": "Long-term compounding secures future freedom.",
+        "author": "Benjamin Graham",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 198,
+        "quote": "Physical gold investment ensures market volatility.",
+        "author": "Robert Kiyosaki",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 199,
+        "quote": "Financial literacy secures your financial legacy.",
+        "author": "Warren Buffett",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 200,
+        "quote": "Long-term compounding secures generational wealth.",
+        "author": "Charlie Munger",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 201,
+        "quote": "Smart tax filing yields generational wealth.",
+        "author": "Ray Dalio",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 202,
+        "quote": "Financial literacy secures purchasing power.",
+        "author": "Peter Lynch",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 203,
+        "quote": "Smart tax filing protects market volatility.",
+        "author": "Benjamin Graham",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 204,
+        "quote": "Long-term compounding preserves market volatility.",
+        "author": "Robert Kiyosaki",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 205,
+        "quote": "Financial literacy yields generational wealth.",
+        "author": "Warren Buffett",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 206,
+        "quote": "Physical gold investment secures future freedom.",
+        "author": "Charlie Munger",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 207,
+        "quote": "A diversified portfolio generates market volatility.",
+        "author": "Ray Dalio",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 208,
+        "quote": "Market analysis secures future freedom.",
+        "author": "Peter Lynch",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 209,
+        "quote": "Physical gold investment generates generational wealth.",
+        "author": "Benjamin Graham",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 210,
+        "quote": "A diversified portfolio outperforms future freedom.",
+        "author": "Robert Kiyosaki",
+        "category": "finance",
+        "tags": [
+            "finance",
+            "investing",
+            "wealth"
+        ]
+    },
+    {
+        "id": 211,
+        "quote": "A performance-oriented sedan rewards driver engagement.",
+        "author": "Ayrton Senna",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 212,
+        "quote": "A performance-oriented sedan enhances pure exhilaration.",
+        "author": "Ken Miles",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 213,
+        "quote": "Perfect gear shifts commands every corner.",
+        "author": "Carroll Shelby",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 214,
+        "quote": "Optimal torque delivery commands the journey ahead.",
+        "author": "Enzo Ferrari",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 215,
+        "quote": "A manual transmission rewards driver engagement.",
+        "author": "Niki Lauda",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 216,
+        "quote": "A performance-oriented sedan enhances the driving experience.",
+        "author": "Ferdinand Porsche",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 217,
+        "quote": "Optimal torque delivery commands the driving experience.",
+        "author": "Ayrton Senna",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 218,
+        "quote": "Perfect gear shifts commands the driving experience.",
+        "author": "Ken Miles",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 219,
+        "quote": "A performance-oriented sedan elevates the journey ahead.",
+        "author": "Carroll Shelby",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 220,
+        "quote": "Precise driving dynamics delivers the driving experience.",
+        "author": "Enzo Ferrari",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 221,
+        "quote": "The open road delivers every corner.",
+        "author": "Niki Lauda",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 222,
+        "quote": "A manual transmission enhances the driving experience.",
+        "author": "Ferdinand Porsche",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 223,
+        "quote": "A performance-oriented sedan amplifies the driving experience.",
+        "author": "Ayrton Senna",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 224,
+        "quote": "Perfect gear shifts amplifies every corner.",
+        "author": "Ken Miles",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 225,
+        "quote": "Precise driving dynamics amplifies every corner.",
+        "author": "Carroll Shelby",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 226,
+        "quote": "Precise driving dynamics enhances the driving experience.",
+        "author": "Enzo Ferrari",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 227,
+        "quote": "Optimal torque delivery amplifies ultimate control.",
+        "author": "Niki Lauda",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 228,
+        "quote": "A manual transmission commands every corner.",
+        "author": "Ferdinand Porsche",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 229,
+        "quote": "A finely tuned engine amplifies the driving experience.",
+        "author": "Ayrton Senna",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 230,
+        "quote": "Optimal torque delivery amplifies the joy of driving.",
+        "author": "Ken Miles",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 231,
+        "quote": "The open road rewards the joy of driving.",
+        "author": "Carroll Shelby",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 232,
+        "quote": "A finely tuned engine amplifies the journey ahead.",
+        "author": "Enzo Ferrari",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 233,
+        "quote": "The open road connects every corner.",
+        "author": "Niki Lauda",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 234,
+        "quote": "Optimal torque delivery delivers every corner.",
+        "author": "Ferdinand Porsche",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 235,
+        "quote": "A finely tuned engine rewards the joy of driving.",
+        "author": "Ayrton Senna",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 236,
+        "quote": "A manual transmission amplifies ultimate control.",
+        "author": "Ken Miles",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 237,
+        "quote": "A performance-oriented sedan elevates every corner.",
+        "author": "Carroll Shelby",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 238,
+        "quote": "Perfect gear shifts amplifies ultimate control.",
+        "author": "Enzo Ferrari",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 239,
+        "quote": "A manual transmission elevates the joy of driving.",
+        "author": "Niki Lauda",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 240,
+        "quote": "A performance-oriented sedan enhances ultimate control.",
+        "author": "Ferdinand Porsche",
+        "category": "driving",
+        "tags": [
+            "driving",
+            "cars",
+            "performance"
+        ]
+    },
+    {
+        "id": 241,
+        "quote": "True authority guides individual strengths.",
+        "author": "John C. Maxwell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 242,
+        "quote": "Leading by example fosters shared goals.",
+        "author": "Simon Sinek",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 243,
+        "quote": "A visionary leader directs individual strengths.",
+        "author": "Nelson Mandela",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 244,
+        "quote": "Empathetic management fosters shared goals.",
+        "author": "Winston Churchill",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 245,
+        "quote": "Leading by example directs the entire team.",
+        "author": "Sheryl Sandberg",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 246,
+        "quote": "Great leadership guides a culture of trust.",
+        "author": "Colin Powell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 247,
+        "quote": "Inspirational guidance empowers unprecedented growth.",
+        "author": "John C. Maxwell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 248,
+        "quote": "Leading by example unites shared goals.",
+        "author": "Simon Sinek",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 249,
+        "quote": "Great leadership cultivates individual strengths.",
+        "author": "Nelson Mandela",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 250,
+        "quote": "Empathetic management guides a culture of trust.",
+        "author": "Winston Churchill",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 251,
+        "quote": "A dedicated mentor champions collective success.",
+        "author": "Sheryl Sandberg",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 252,
+        "quote": "True authority unites the entire team.",
+        "author": "Colin Powell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 253,
+        "quote": "Empathetic management unites unprecedented growth.",
+        "author": "John C. Maxwell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 254,
+        "quote": "Great leadership unites future leaders.",
+        "author": "Simon Sinek",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 255,
+        "quote": "Leading by example empowers collective success.",
+        "author": "Nelson Mandela",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 256,
+        "quote": "A visionary leader cultivates shared goals.",
+        "author": "Winston Churchill",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 257,
+        "quote": "Inspirational guidance fosters future leaders.",
+        "author": "Sheryl Sandberg",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 258,
+        "quote": "A dedicated mentor guides shared goals.",
+        "author": "Colin Powell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 259,
+        "quote": "A visionary leader fosters the entire team.",
+        "author": "John C. Maxwell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 260,
+        "quote": "Leading by example fosters individual strengths.",
+        "author": "Simon Sinek",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 261,
+        "quote": "True authority empowers collective success.",
+        "author": "Nelson Mandela",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 262,
+        "quote": "Inspirational guidance fosters collective success.",
+        "author": "Winston Churchill",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 263,
+        "quote": "Inspirational guidance champions shared goals.",
+        "author": "Sheryl Sandberg",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 264,
+        "quote": "True authority empowers shared goals.",
+        "author": "Colin Powell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 265,
+        "quote": "Leading by example champions a culture of trust.",
+        "author": "John C. Maxwell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 266,
+        "quote": "Inspirational guidance champions unprecedented growth.",
+        "author": "Simon Sinek",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 267,
+        "quote": "A dedicated mentor unites future leaders.",
+        "author": "Nelson Mandela",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 268,
+        "quote": "True authority directs a culture of trust.",
+        "author": "Winston Churchill",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 269,
+        "quote": "Leading by example guides collective success.",
+        "author": "Sheryl Sandberg",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 270,
+        "quote": "Great leadership empowers unprecedented growth.",
+        "author": "Colin Powell",
+        "category": "leadership",
+        "tags": [
+            "leadership",
+            "management",
+            "success"
+        ]
+    },
+    {
+        "id": 271,
+        "quote": "Hard work manifests lifelong fulfillment.",
+        "author": "Oprah Winfrey",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 272,
+        "quote": "Hard work produces meaningful impact.",
+        "author": "Albert Schweitzer",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 273,
+        "quote": "A winning strategy realizes unprecedented milestones.",
+        "author": "Colin Powell",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 274,
+        "quote": "Persistence realizes inevitable victory.",
+        "author": "Pele",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 275,
+        "quote": "True success manifests lifelong fulfillment.",
+        "author": "Vince Lombardi",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 276,
+        "quote": "Hard work produces ultimate triumph.",
+        "author": "John Wooden",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 277,
+        "quote": "Persistence realizes ultimate triumph.",
+        "author": "Oprah Winfrey",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 278,
+        "quote": "A winning strategy realizes ultimate triumph.",
+        "author": "Albert Schweitzer",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 279,
+        "quote": "Hard work guarantees inevitable victory.",
+        "author": "Colin Powell",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 280,
+        "quote": "Achieving your goals attracts ultimate triumph.",
+        "author": "Pele",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 281,
+        "quote": "Unwavering focus attracts unprecedented milestones.",
+        "author": "Vince Lombardi",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 282,
+        "quote": "True success produces ultimate triumph.",
+        "author": "John Wooden",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 283,
+        "quote": "Hard work demands ultimate triumph.",
+        "author": "Oprah Winfrey",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 284,
+        "quote": "A winning strategy demands unprecedented milestones.",
+        "author": "Albert Schweitzer",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 285,
+        "quote": "Achieving your goals demands unprecedented milestones.",
+        "author": "Colin Powell",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 286,
+        "quote": "Achieving your goals produces ultimate triumph.",
+        "author": "Pele",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 287,
+        "quote": "Persistence demands a legacy of greatness.",
+        "author": "Vince Lombardi",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 288,
+        "quote": "True success realizes unprecedented milestones.",
+        "author": "John Wooden",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 289,
+        "quote": "Dedication demands ultimate triumph.",
+        "author": "Oprah Winfrey",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 290,
+        "quote": "Persistence demands extraordinary results.",
+        "author": "Albert Schweitzer",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 291,
+        "quote": "Unwavering focus manifests extraordinary results.",
+        "author": "Colin Powell",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 292,
+        "quote": "Dedication demands inevitable victory.",
+        "author": "Pele",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 293,
+        "quote": "Unwavering focus creates unprecedented milestones.",
+        "author": "Vince Lombardi",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 294,
+        "quote": "Persistence attracts unprecedented milestones.",
+        "author": "John Wooden",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 295,
+        "quote": "Dedication manifests extraordinary results.",
+        "author": "Oprah Winfrey",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 296,
+        "quote": "True success demands a legacy of greatness.",
+        "author": "Albert Schweitzer",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 297,
+        "quote": "Hard work guarantees unprecedented milestones.",
+        "author": "Colin Powell",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 298,
+        "quote": "A winning strategy demands a legacy of greatness.",
+        "author": "Pele",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 299,
+        "quote": "True success guarantees extraordinary results.",
+        "author": "Vince Lombardi",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 300,
+        "quote": "Hard work produces a legacy of greatness.",
+        "author": "John Wooden",
+        "category": "success",
+        "tags": [
+            "success",
+            "achievement",
+            "goals"
+        ]
+    },
+    {
+        "id": 301,
+        "quote": "A breakthrough algorithm empowers traditional industries.",
+        "author": "Bill Gates",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 302,
+        "quote": "Digital transformation automates everyday tasks.",
+        "author": "Satya Nadella",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 303,
+        "quote": "Artificial intelligence bridges traditional industries.",
+        "author": "Sundar Pichai",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 304,
+        "quote": "Cloud computing automates everyday tasks.",
+        "author": "Jeff Bezos",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 305,
+        "quote": "Digital transformation bridges global communication.",
+        "author": "Alan Turing",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 306,
+        "quote": "Emerging technology empowers human potential.",
+        "author": "Nikola Tesla",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 307,
+        "quote": "Machine learning revolutionizes future paradigms.",
+        "author": "Bill Gates",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 308,
+        "quote": "Digital transformation connects everyday tasks.",
+        "author": "Satya Nadella",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 309,
+        "quote": "Emerging technology disrupts traditional industries.",
+        "author": "Sundar Pichai",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 310,
+        "quote": "Cloud computing empowers human potential.",
+        "author": "Jeff Bezos",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 311,
+        "quote": "Continuous innovation advances the global economy.",
+        "author": "Alan Turing",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 312,
+        "quote": "A breakthrough algorithm connects global communication.",
+        "author": "Nikola Tesla",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 313,
+        "quote": "Cloud computing connects future paradigms.",
+        "author": "Bill Gates",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 314,
+        "quote": "Emerging technology connects complex datasets.",
+        "author": "Satya Nadella",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 315,
+        "quote": "Digital transformation revolutionizes the global economy.",
+        "author": "Sundar Pichai",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 316,
+        "quote": "Artificial intelligence disrupts everyday tasks.",
+        "author": "Jeff Bezos",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 317,
+        "quote": "Machine learning automates complex datasets.",
+        "author": "Alan Turing",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 318,
+        "quote": "Continuous innovation empowers everyday tasks.",
+        "author": "Nikola Tesla",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 319,
+        "quote": "Artificial intelligence automates global communication.",
+        "author": "Bill Gates",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 320,
+        "quote": "Digital transformation automates traditional industries.",
+        "author": "Satya Nadella",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 321,
+        "quote": "A breakthrough algorithm revolutionizes the global economy.",
+        "author": "Sundar Pichai",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 322,
+        "quote": "Machine learning automates the global economy.",
+        "author": "Jeff Bezos",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 323,
+        "quote": "Machine learning advances everyday tasks.",
+        "author": "Alan Turing",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 324,
+        "quote": "A breakthrough algorithm revolutionizes everyday tasks.",
+        "author": "Nikola Tesla",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 325,
+        "quote": "Digital transformation advances human potential.",
+        "author": "Bill Gates",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 326,
+        "quote": "Machine learning advances future paradigms.",
+        "author": "Satya Nadella",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 327,
+        "quote": "Continuous innovation connects complex datasets.",
+        "author": "Sundar Pichai",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 328,
+        "quote": "A breakthrough algorithm bridges human potential.",
+        "author": "Jeff Bezos",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 329,
+        "quote": "Digital transformation empowers the global economy.",
+        "author": "Alan Turing",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 330,
+        "quote": "Emerging technology revolutionizes future paradigms.",
+        "author": "Nikola Tesla",
+        "category": "technology",
+        "tags": [
+            "technology",
+            "innovation",
+            "future"
+        ]
+    },
+    {
+        "id": 331,
+        "quote": "Steadfast commitment overcomes the toughest challenges.",
+        "author": "Winston Churchill",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 332,
+        "quote": "Steadfast commitment defeats every limitation.",
+        "author": "Harriet Tubman",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 333,
+        "quote": "Relentless perseverance survives every limitation.",
+        "author": "Abraham Lincoln",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 334,
+        "quote": "Steadfast commitment wears down inevitable setbacks.",
+        "author": "Thomas Edison",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 335,
+        "quote": "Quiet endurance survives the toughest challenges.",
+        "author": "Marie Curie",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 336,
+        "quote": "Staying the course conquers insurmountable odds.",
+        "author": "Rosa Parks",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 337,
+        "quote": "Steadfast commitment overcomes inevitable setbacks.",
+        "author": "Winston Churchill",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 338,
+        "quote": "Steadfast commitment transcends insurmountable odds.",
+        "author": "Harriet Tubman",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 339,
+        "quote": "Relentless perseverance overcomes the toughest challenges.",
+        "author": "Abraham Lincoln",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 340,
+        "quote": "Staying the course transcends inevitable setbacks.",
+        "author": "Thomas Edison",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 341,
+        "quote": "Quiet endurance transcends temporary failures.",
+        "author": "Marie Curie",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 342,
+        "quote": "Quiet endurance transcends every limitation.",
+        "author": "Rosa Parks",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 343,
+        "quote": "Pushing through pain conquers inevitable setbacks.",
+        "author": "Winston Churchill",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 344,
+        "quote": "Staying the course conquers every limitation.",
+        "author": "Harriet Tubman",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 345,
+        "quote": "A resilient spirit conquers every limitation.",
+        "author": "Abraham Lincoln",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 346,
+        "quote": "Overcoming adversity transcends insurmountable odds.",
+        "author": "Thomas Edison",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 347,
+        "quote": "Overcoming adversity wears down the fiercest storms.",
+        "author": "Marie Curie",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 348,
+        "quote": "A resilient spirit defeats inevitable setbacks.",
+        "author": "Rosa Parks",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 349,
+        "quote": "Relentless perseverance survives insurmountable odds.",
+        "author": "Winston Churchill",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 350,
+        "quote": "Steadfast commitment outlasts the fiercest storms.",
+        "author": "Harriet Tubman",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 351,
+        "quote": "A resilient spirit wears down inevitable setbacks.",
+        "author": "Abraham Lincoln",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 352,
+        "quote": "A resilient spirit transcends inevitable setbacks.",
+        "author": "Thomas Edison",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 353,
+        "quote": "Overcoming adversity outlasts all resistance.",
+        "author": "Marie Curie",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 354,
+        "quote": "Pushing through pain overcomes temporary failures.",
+        "author": "Rosa Parks",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 355,
+        "quote": "Steadfast commitment survives insurmountable odds.",
+        "author": "Winston Churchill",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 356,
+        "quote": "A resilient spirit transcends insurmountable odds.",
+        "author": "Harriet Tubman",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 357,
+        "quote": "Relentless perseverance transcends all resistance.",
+        "author": "Abraham Lincoln",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 358,
+        "quote": "Staying the course defeats the fiercest storms.",
+        "author": "Thomas Edison",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 359,
+        "quote": "Relentless perseverance conquers every limitation.",
+        "author": "Marie Curie",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    },
+    {
+        "id": 360,
+        "quote": "Overcoming adversity outlasts every limitation.",
+        "author": "Rosa Parks",
+        "category": "perseverance",
+        "tags": [
+            "perseverance",
+            "resilience",
+            "endurance"
+        ]
+    }
+]

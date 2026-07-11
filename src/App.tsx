@@ -9,6 +9,7 @@ import { BookmarkImportModal } from "@/features/thumbnails/BookmarkImportModal";
 import { SettingsModal } from "@/features/settings/SettingsModal";
 import { HistoryButton } from "@/features/history/HistoryButton";
 import { HistoryDrawer } from "@/features/history/HistoryDrawer";
+import { QuoteCard } from "@/features/quotes/QuoteCard";
 import { GreetingHeadline } from "@/components/GreetingHeadline";
 
 /** Applies the theme class to the document root based on settings. */
@@ -129,6 +130,8 @@ function App() {
           </section>
         ) : null}
       </main>
+
+      <QuoteCard />
 
       <BookmarkImportModal />
     </div>
