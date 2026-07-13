@@ -3,6 +3,7 @@ import type {
   BackgroundSettings,
   FeatureToggles,
   PopularSite,
+  PopularSiteCategory,
   QuoteSettings,
   SearchEngine,
   Thumbnail,
@@ -97,23 +98,108 @@ export const AI_AGENTS: AiAgent[] = [
 
 export const DEFAULT_AI_AGENT_ID = "chatgpt";
 
+/**
+ * Ordered list of popular-site categories. Drives section ordering in the
+ * thumbnail picker; `POPULAR_SITES` is grouped and alphabetized to match.
+ */
+export const POPULAR_SITE_CATEGORIES: PopularSiteCategory[] = [
+  "Productivity",
+  "Developer",
+  "Design",
+  "Social",
+  "Entertainment",
+  "Shopping",
+  "Food Delivery",
+  "AI",
+  "Search & Reference",
+  "Finance",
+];
+
 export const POPULAR_SITES: PopularSite[] = [
-  { id: "gmail", name: "Gmail", url: "https://mail.google.com", color: "#EA4335", icon: "/thumbnails/gmail.svg" },
-  { id: "youtube", name: "YouTube", url: "https://www.youtube.com", color: "#FF0000", icon: "/thumbnails/youtube.svg" },
-  { id: "instagram", name: "Instagram", url: "https://www.instagram.com", color: "#E4405F", icon: "/thumbnails/instagram.svg" },
-  { id: "whatsapp", name: "WhatsApp Web", url: "https://web.whatsapp.com", color: "#25D366", icon: "/thumbnails/whatsapp.svg" },
-  { id: "slack", name: "Slack", url: "https://slack.com", color: "#4A154B", icon: "/thumbnails/slack.svg" },
-  { id: "netflix", name: "Netflix", url: "https://www.netflix.com", color: "#E50914", icon: "/thumbnails/netflix.svg" },
-  { id: "hotstar", name: "Hotstar", url: "https://www.hotstar.com", color: "#1F80E0" },
-  { id: "hulu", name: "Hulu", url: "https://www.hulu.com", color: "#1CE783" },
-  { id: "outlook", name: "Outlook", url: "https://outlook.live.com", color: "#0078D4" },
-  { id: "github", name: "GitHub", url: "https://github.com", color: "#181717", icon: "/thumbnails/github.svg" },
-  { id: "x", name: "X", url: "https://x.com", color: "#000000", icon: "/thumbnails/x.svg" },
-  { id: "reddit", name: "Reddit", url: "https://www.reddit.com", color: "#FF4500", icon: "/thumbnails/reddit.svg" },
-  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com", color: "#0A66C2", icon: "/thumbnails/linkedin.svg" },
-  { id: "amazon", name: "Amazon", url: "https://www.amazon.com", color: "#FF9900", icon: "/thumbnails/amazon.svg" },
-  { id: "spotify", name: "Spotify", url: "https://open.spotify.com", color: "#1DB954", icon: "/thumbnails/spotify.svg" },
-  { id: "maps", name: "Maps", url: "https://maps.google.com", color: "#34A853" },
+  // Productivity
+  { id: "atlassian", name: "Atlassian", url: "https://www.atlassian.com", color: "#0052CC", icon: "/thumbnails/atlassian.svg", category: "Productivity" },
+  { id: "confluence", name: "Confluence", url: "https://www.atlassian.com/software/confluence", color: "#172B4D", icon: "/thumbnails/confluence-logo.svg", category: "Productivity" },
+  { id: "excel", name: "Excel", url: "https://www.office.com/launch/excel", color: "#217346", icon: "/thumbnails/microsoft-excel-2013.svg", category: "Productivity" },
+  { id: "gmail", name: "Gmail", url: "https://mail.google.com", color: "#EA4335", icon: "/thumbnails/gmail.svg", category: "Productivity" },
+  { id: "google-drive", name: "Google Drive", url: "https://drive.google.com", color: "#1FA463", icon: "/thumbnails/google-drive.svg", category: "Productivity" },
+  { id: "office", name: "Microsoft Office", url: "https://www.office.com", color: "#D83B01", icon: "/thumbnails/microsoft-office-2013.svg", category: "Productivity" },
+  { id: "miro", name: "Miro", url: "https://miro.com", color: "#FFD02F", icon: "/thumbnails/miro.svg", category: "Productivity" },
+  { id: "notion", name: "Notion", url: "https://www.notion.so", color: "#000000", icon: "/thumbnails/notion.svg", category: "Productivity" },
+  { id: "outlook", name: "Outlook", url: "https://outlook.live.com", color: "#0078D4", icon: "/thumbnails/outlook.svg", category: "Productivity" },
+  { id: "powerpoint", name: "PowerPoint", url: "https://www.office.com/launch/powerpoint", color: "#B7472A", icon: "/thumbnails/microsoft-powerpoint-2013.svg", category: "Productivity" },
+  { id: "sharepoint", name: "SharePoint", url: "https://www.office.com/launch/sharepoint", color: "#038387", icon: "/thumbnails/microsoft-sharepoint.svg", category: "Productivity" },
+  { id: "slack", name: "Slack", url: "https://slack.com", color: "#4A154B", icon: "/thumbnails/slack.svg", category: "Productivity" },
+  { id: "trello", name: "Trello", url: "https://trello.com", color: "#0079BF", icon: "/thumbnails/trello-logo.svg", category: "Productivity" },
+  { id: "word", name: "Word", url: "https://www.office.com/launch/word", color: "#2B579A", icon: "/thumbnails/microsoft-word-2013.svg", category: "Productivity" },
+  { id: "zoom", name: "Zoom", url: "https://zoom.us", color: "#2D8CFF", icon: "/thumbnails/zoom.svg", category: "Productivity" },
+
+  // Developer
+  { id: "bitbucket", name: "Bitbucket", url: "https://bitbucket.org", color: "#0052CC", icon: "/thumbnails/bitbucket.svg", category: "Developer" },
+  { id: "cloudflare", name: "Cloudflare", url: "https://www.cloudflare.com", color: "#F38020", icon: "/thumbnails/cloudflare.svg", category: "Developer" },
+  { id: "digitalocean", name: "DigitalOcean", url: "https://www.digitalocean.com", color: "#0080FF", icon: "/thumbnails/digitalocean.svg", category: "Developer" },
+  { id: "github", name: "GitHub", url: "https://github.com", color: "#181717", icon: "/thumbnails/github.svg", category: "Developer" },
+  { id: "gitlab", name: "GitLab", url: "https://gitlab.com", color: "#FC6D26", icon: "/thumbnails/gitlab.svg", category: "Developer" },
+  { id: "salesforce", name: "Salesforce", url: "https://www.salesforce.com", color: "#00A1E0", icon: "/thumbnails/salesforce.svg", category: "Developer" },
+
+  // Design
+  { id: "behance", name: "Behance", url: "https://www.behance.net", color: "#1769FF", icon: "/thumbnails/behance.svg", category: "Design" },
+  { id: "canva", name: "Canva", url: "https://www.canva.com", color: "#00C4CC", icon: "/thumbnails/canva.svg", category: "Design" },
+  { id: "dribbble", name: "Dribbble", url: "https://dribbble.com", color: "#EA4C89", icon: "/thumbnails/dribble.svg", category: "Design" },
+  { id: "figma", name: "Figma", url: "https://www.figma.com", color: "#F24E1E", icon: "/thumbnails/figma-icon.svg", category: "Design" },
+
+  // Social
+  { id: "discord", name: "Discord", url: "https://discord.com", color: "#5865F2", icon: "/thumbnails/discord.svg", category: "Social" },
+  { id: "facebook", name: "Facebook", url: "https://www.facebook.com", color: "#1877F2", icon: "/thumbnails/facebook-app-logo.svg", category: "Social" },
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com", color: "#E4405F", icon: "/thumbnails/instagram.svg", category: "Social" },
+  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com", color: "#0A66C2", icon: "/thumbnails/linkedin.svg", category: "Social" },
+  { id: "pinterest", name: "Pinterest", url: "https://www.pinterest.com", color: "#BD081C", icon: "/thumbnails/pinterest.svg", category: "Social" },
+  { id: "reddit", name: "Reddit", url: "https://www.reddit.com", color: "#FF4500", icon: "/thumbnails/reddit.svg", category: "Social" },
+  { id: "telegram", name: "Telegram", url: "https://web.telegram.org", color: "#26A5E4", icon: "/thumbnails/telegram.svg", category: "Social" },
+  { id: "whatsapp", name: "WhatsApp Web", url: "https://web.whatsapp.com", color: "#25D366", icon: "/thumbnails/whatsapp.svg", category: "Social" },
+  { id: "x", name: "X", url: "https://x.com", color: "#000000", icon: "/thumbnails/x.svg", category: "Social" },
+
+  // Entertainment
+  { id: "apple-tv", name: "Apple TV", url: "https://tv.apple.com", color: "#000000", icon: "/thumbnails/apple-tv-logo.svg", category: "Entertainment" },
+  { id: "hbo", name: "HBO", url: "https://www.hbo.com", color: "#000000", icon: "/thumbnails/hbo.svg", category: "Entertainment" },
+  { id: "hotstar", name: "Hotstar", url: "https://www.hotstar.com", color: "#1F80E0", category: "Entertainment" },
+  { id: "hulu", name: "Hulu", url: "https://www.hulu.com", color: "#1CE783", icon: "/thumbnails/hulu-logo.svg", category: "Entertainment" },
+  { id: "netflix", name: "Netflix", url: "https://www.netflix.com", color: "#E50914", icon: "/thumbnails/netflix.svg", category: "Entertainment" },
+  { id: "soundcloud", name: "SoundCloud", url: "https://soundcloud.com", color: "#FF5500", icon: "/thumbnails/soundcloud.svg", category: "Entertainment" },
+  { id: "spotify", name: "Spotify", url: "https://open.spotify.com", color: "#1DB954", icon: "/thumbnails/spotify.svg", category: "Entertainment" },
+  { id: "twitch", name: "Twitch", url: "https://www.twitch.tv", color: "#9146FF", icon: "/thumbnails/twitch-logo-2019.svg", category: "Entertainment" },
+  { id: "youtube", name: "YouTube", url: "https://www.youtube.com", color: "#FF0000", icon: "/thumbnails/youtube.svg", category: "Entertainment" },
+
+  // Shopping
+  { id: "airbnb", name: "Airbnb", url: "https://www.airbnb.com", color: "#FF5A5F", icon: "/thumbnails/airbnb.svg", category: "Shopping" },
+  { id: "ajio", name: "Ajio", url: "https://www.ajio.com", color: "#435f74", icon: "/thumbnails/ajio-logo.svg", category: "Shopping" },
+  { id: "amazon", name: "Amazon", url: "https://www.amazon.com", color: "#FF9900", icon: "/thumbnails/amazon.svg", category: "Shopping" },
+  { id: "ebay", name: "eBay", url: "https://www.ebay.com", color: "#E53238", icon: "/thumbnails/ebay.svg", category: "Shopping" },
+  { id: "etsy", name: "Etsy", url: "https://www.etsy.com", color: "#F16521", icon: "/thumbnails/etsy.svg", category: "Shopping" },
+  { id: "flipkart", name: "Flipkart", url: "https://www.flipkart.com", color: "#2874F0", icon: "/thumbnails/flipkart.svg", category: "Shopping" },
+  { id: "myntra", name: "Myntra", url: "https://www.myntra.com", color: "#F16700", icon: "/thumbnails/myntra.svg", category: "Shopping" },
+  { id: "shopify", name: "Shopify", url: "https://www.shopify.com", color: "#96BF48", icon: "/thumbnails/shopify.svg", category: "Shopping" },
+  { id: "target", name: "Target", url: "https://www.target.com", color: "#CC0000", icon: "/thumbnails/target.svg", category: "Shopping" },
+
+  // Food Delivery
+  { id: "swiggy", name: "Swiggy", url: "https://www.swiggy.com", color: "#FC8019", icon: "/thumbnails/swiggy.svg", category: "Food Delivery" },
+  { id: "uber-eats", name: "Uber Eats", url: "https://www.ubereats.com", color: "#06C167", icon: "/thumbnails/uber-eats.svg", category: "Food Delivery" },
+  { id: "zomato", name: "Zomato", url: "https://www.zomato.com", color: "#E23744", icon: "/thumbnails/zomato.svg", category: "Food Delivery" },
+
+  // AI
+  { id: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com", color: "#10A37F", icon: "/thumbnails/chatgpt.svg", category: "AI" },
+  { id: "claude", name: "Claude", url: "https://www.claude.com", color: "#d97757", icon: "/thumbnails/claude.svg", category: "AI" },
+
+  // Search & Reference
+  { id: "apple", name: "Apple", url: "https://www.apple.com", color: "#000000", icon: "/thumbnails/apple.svg", category: "Search & Reference" },
+  { id: "bing", name: "Bing", url: "https://www.bing.com", color: "#008373", icon: "/thumbnails/bing.svg", category: "Search & Reference" },
+  { id: "duckduckgo", name: "DuckDuckGo", url: "https://duckduckgo.com", color: "#DE5833", icon: "/thumbnails/duckduckgo.svg", category: "Search & Reference" },
+  { id: "maps", name: "Maps", url: "https://maps.google.com", color: "#34A853", icon: "/thumbnails/google-maps-logo.svg", category: "Search & Reference" },
+  { id: "wikipedia", name: "Wikipedia", url: "https://www.wikipedia.org", color: "#000000", icon: "/thumbnails/wikipedia.svg", category: "Search & Reference" },
+  { id: "yandex", name: "Yandex", url: "https://yandex.com", color: "#FC3F1D", icon: "/thumbnails/yandex-2021.svg", category: "Search & Reference" },
+
+  // Finance
+  { id: "paypal", name: "PayPal", url: "https://www.paypal.com", color: "#003087", icon: "/thumbnails/paypal.svg", category: "Finance" },
+  { id: "stripe", name: "Stripe", url: "https://stripe.com", color: "#635BFF", icon: "/thumbnails/stripe.svg", category: "Finance" },
 ];
 
 export const STANDARD_BACKGROUNDS: { id: string; name: string; value: string }[] = [
@@ -329,21 +415,34 @@ export const DEFAULT_BACKGROUND: BackgroundSettings = {
   value: "simon",
 };
 
+/** Builds a default `Thumbnail` from a popular-site id. Throws in dev if the
+ * id is unknown so the fixed default list can't silently drift. */
+function popularThumbnail(id: string): Thumbnail {
+  const site = POPULAR_SITES.find((s) => s.id === id);
+  if (!site) {
+    throw new Error(`Unknown popular site id in default thumbnails: ${id}`);
+  }
+  return { id: site.id, name: site.name, url: site.url, icon: site.icon };
+}
+
 export const DEFAULT_THUMBNAILS: ThumbnailSettings = {
   columns: 6,
   size: 120,
   gap: 24,
   hideAddButton: false,
   hideNewGroupButton: false,
-  // Seed the popular sites as ungrouped shortcuts; groups start empty so the
-  // user is free to organize (or not) however they like.
-  list: POPULAR_SITES.slice(0, 10).map<Thumbnail>((site) => ({
-    id: site.id,
-    name: site.name,
-    url: site.url,
-    icon: site.icon,
-  })),
-  groups: [],
+  // Fixed default layout used on first install: a handful of top shortcuts
+  // plus a "Chat" group. Kept intentionally stable across releases.
+  list: ["youtube", "chatgpt", "gmail", "pinterest", "instagram", "netflix", "linkedin"].map(
+    popularThumbnail
+  ),
+  groups: [
+    {
+      id: "chat",
+      name: "Chat",
+      thumbnails: ["whatsapp", "telegram", "x", "facebook"].map(popularThumbnail),
+    },
+  ],
 };
 
 export const DEFAULT_FEATURE_TOGGLES: FeatureToggles = {

@@ -26,6 +26,18 @@ export interface AiAgent {
   tier: Tier;
 }
 
+export type PopularSiteCategory =
+  | "Productivity"
+  | "Developer"
+  | "Design"
+  | "Social"
+  | "Entertainment"
+  | "Shopping"
+  | "Food Delivery"
+  | "AI"
+  | "Search & Reference"
+  | "Finance";
+
 export interface PopularSite {
   id: string;
   name: string;
@@ -34,6 +46,8 @@ export interface PopularSite {
   color: string;
   /** Bundled icon src (served from the public folder). */
   icon?: string;
+  /** Grouping category used by the popular-sites picker. */
+  category: PopularSiteCategory;
 }
 
 export interface Thumbnail {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Thumbnail } from "@/utilities/types";
 import { useSettingsStore } from "@/store/useSettingsStore";
-import { POPULAR_SITES } from "@/utilities/constants";
+import { POPULAR_SITES, POPULAR_SITE_CATEGORIES } from "@/utilities/constants";
 import { loadFavicon } from "@/utilities/favicon";
 import { normalizeUrl } from "@/utilities/url";
 import { t } from "@/utilities/i18n";
@@ -73,12 +73,29 @@ export function CustomThumbnailModal({
   const [icon, setIcon] = useState<string | undefined>(undefined);
   const [favicon, setFavicon] = useState<FaviconState>({ status: "idle" });
   const [error, setError] = useState<string | null>(null);
+  const [siteSearch, setSiteSearch] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isEditing = Boolean(editing);
 
   // Derive which popular site (if any) corresponds to the current URL.
   const selectedSiteId = useMemo(() => findMatchingSite(url)?.id ?? null, [url]);
+
+  // Group the popular sites by category, filtered by the picker's search box.
+  // The search only matches against POPULAR_SITES (name/id/url), never favicons.
+  const popularSiteGroups = useMemo(() => {
+    const query = siteSearch.trim().toLowerCase();
+    const matches = query
+      ? POPULAR_SITES.filter((site) =>
+          `${site.name} ${site.id} ${site.url}`.toLowerCase().includes(query)
+        )
+      : POPULAR_SITES;
+
+    return POPULAR_SITE_CATEGORIES.map((category) => ({
+      category,
+      sites: matches.filter((site) => site.category === category),
+    })).filter((group) => group.sites.length > 0);
+  }, [siteSearch]);
 
   // Sync form state whenever the modal opens or the editing target changes.
   useEffect(() => {
@@ -92,6 +109,7 @@ export function CustomThumbnailModal({
           : { status: "idle" }
       );
       setError(null);
+      setSiteSearch("");
     }
   }, [open, editing]);
 
@@ -274,49 +292,72 @@ export function CustomThumbnailModal({
 
           {/* Popular sites picker */}
           <div className="space-y-2">
-            <Label>{t("customThumbnail.pickFromPopular")}</Label>
-            <div className="grid grid-cols-5 gap-3">
-              {POPULAR_SITES.map((site) => (
-                <button
-                  key={site.id}
-                  type="button"
-                  title={site.name}
-                  onClick={() => {
-                    setUrl(site.url);
-                    setName(site.name);
-                    if (site.icon) {
-                      setIcon(site.icon);
-                      setFavicon({ status: "success", icon: site.icon });
-                      return;
-                    }
-                    setIcon(undefined);
-                    setFavicon({ status: "idle" });
-                    void loadFavicon(site.url)
-                      .then((found) => {
-                        setIcon(found);
-                        setFavicon({ status: "success", icon: found });
-                      })
-                      .catch(() => setFavicon({ status: "error" }));
-                  }}
-                  className={cn(
-                    "group flex flex-col items-center gap-1 rounded-2xl p-1 transition-all",
-                    selectedSiteId === site.id
-                      ? "ring-2 ring-foreground-inverse/70 scale-105"
-                      : "hover:scale-105"
-                  )}
-                >
-                  <ThumbnailIcon
-                    name={site.name}
-                    icon={site.icon}
-                    size={120}
-                    color={site.color}
-                  />
-                  <span className="w-full truncate text-center text-xs text-foreground-secondary">
-                    {site.name}
-                  </span>
-                </button>
-              ))}
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="popular-search">{t("customThumbnail.pickFromPopular")}</Label>
+              <Input
+                id="popular-search"
+                type="search"
+                value={siteSearch}
+                onChange={(event) => setSiteSearch(event.target.value)}
+                placeholder={t("customThumbnail.searchPopular")}
+                className="h-8 w-56"
+              />
             </div>
+            {popularSiteGroups.length === 0 ? (
+              <p className="py-6 text-center text-sm text-foreground-secondary">
+                {t("customThumbnail.noPopularResults")}
+              </p>
+            ) : (
+              popularSiteGroups.map((group) => (
+                <div key={group.category} className="space-y-2">
+                  <p className="text-xs font-medium uppercase tracking-wide text-foreground-secondary">
+                    {group.category}
+                  </p>
+                  <div className="grid grid-cols-5 gap-3">
+                    {group.sites.map((site) => (
+                      <button
+                        key={site.id}
+                        type="button"
+                        title={site.name}
+                        onClick={() => {
+                          setUrl(site.url);
+                          setName(site.name);
+                          if (site.icon) {
+                            setIcon(site.icon);
+                            setFavicon({ status: "success", icon: site.icon });
+                            return;
+                          }
+                          setIcon(undefined);
+                          setFavicon({ status: "idle" });
+                          void loadFavicon(site.url)
+                            .then((found) => {
+                              setIcon(found);
+                              setFavicon({ status: "success", icon: found });
+                            })
+                            .catch(() => setFavicon({ status: "error" }));
+                        }}
+                        className={cn(
+                          "group flex flex-col items-center gap-1 rounded-2xl p-1 transition-all",
+                          selectedSiteId === site.id
+                            ? "ring-2 ring-foreground-inverse/70 scale-105"
+                            : "hover:scale-105"
+                        )}
+                      >
+                        <ThumbnailIcon
+                          name={site.name}
+                          icon={site.icon}
+                          size={120}
+                          color={site.color}
+                        />
+                        <span className="w-full truncate text-center text-xs text-foreground-secondary">
+                          {site.name}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
 

@@ -71,6 +71,8 @@
   "customThumbnail.thumbnailLabel": "Thumbnail",
   "customThumbnail.fetchFavicon": "Fetch favicon",
   "customThumbnail.pickFromPopular": "Or pick a popular icon",
+  "customThumbnail.searchPopular": "Search popular sites",
+  "customThumbnail.noPopularResults": "No matching sites found.",
   "customThumbnail.save": "Save",
   "customThumbnail.cancel": "Cancel",
   "customThumbnail.remove": "Remove",
