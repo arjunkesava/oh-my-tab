@@ -7,6 +7,7 @@ import type {
   SearchEngine,
   Thumbnail,
   ThumbnailSettings,
+  VisibilitySettings,
 } from "@/utilities/types";
 
 export const SEARCH_ENGINES: SearchEngine[] = [
@@ -350,6 +351,13 @@ export const DEFAULT_FEATURE_TOGGLES: FeatureToggles = {
   search: false,
   aiAgent: false,
   thumbnails: true,
+};
+
+export const DEFAULT_VISIBILITY_SETTINGS: VisibilitySettings = {
+  hideHistory: false,
+  hideGreeting: false,
+  hideDateTime: false,
+  hideGroups: false,
 };
 
 export const DEFAULT_QUOTES: QuoteSettings = {

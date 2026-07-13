@@ -90,6 +90,13 @@ export type FeatureKey = "spotlight" | "search" | "aiAgent" | "thumbnails";
 
 export type FeatureToggles = Record<FeatureKey, boolean>;
 
+export interface VisibilitySettings {
+  hideHistory: boolean;
+  hideGreeting: boolean;
+  hideDateTime: boolean;
+  hideGroups: boolean;
+}
+
 export interface Quote {
   id: number;
   quote: string;

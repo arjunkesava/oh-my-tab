@@ -13,7 +13,6 @@ import { SettingsIcon } from "@/components/icons";
 import { GeneralSection } from "@/features/settings/GeneralSection";
 import { ThumbnailsSection } from "@/features/settings/ThumbnailsSection";
 import { BackgroundSection } from "@/features/settings/BackgroundSection";
-import { FeaturesSection } from "@/features/settings/FeaturesSection";
 import { SystemSection } from "@/features/settings/SystemSection";
 
 export function SettingsModal() {
@@ -50,9 +49,6 @@ export function SettingsModal() {
             <TabsTrigger value="background">
               {t("settings.tab.background")}
             </TabsTrigger>
-            <TabsTrigger value="features">
-              {t("settings.tab.features")}
-            </TabsTrigger>
             <TabsTrigger value="system">
               {t("settings.tab.system")}
             </TabsTrigger>
@@ -67,9 +63,6 @@ export function SettingsModal() {
             </TabsContent>
             <TabsContent value="background" className="mt-0">
               <BackgroundSection />
-            </TabsContent>
-            <TabsContent value="features" className="mt-0">
-              <FeaturesSection />
             </TabsContent>
             <TabsContent value="system" className="mt-0">
               <SystemSection />

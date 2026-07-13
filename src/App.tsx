@@ -71,9 +71,14 @@ function HeaderDateTime() {
 
 function App() {
   const features = useSettingsStore((state) => state.features);
+  const visibility = useSettingsStore((state) => state.visibility);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [spotlightActive, setSpotlightActive] = useState(false);
   useTheme();
+
+  useEffect(() => {
+    if (visibility.hideHistory) setHistoryOpen(false);
+  }, [visibility.hideHistory]);
 
   function onSpotlightActiveChange(active: boolean): void {
     setSpotlightActive(active);
@@ -93,18 +98,24 @@ function App() {
       />
 
       <header className="flex justify-between p-4 animate-fade-in">
-        <HistoryButton onClick={() => setHistoryOpen(true)} />
+        <div>
+          {!visibility.hideHistory ? (
+            <HistoryButton onClick={() => setHistoryOpen(true)} />
+          ) : null}
+        </div>
 
         <div className="flex items-center gap-6">
-          <HeaderDateTime />
+          {!visibility.hideDateTime ? <HeaderDateTime /> : null}
           <SettingsModal />
         </div>
       </header>
 
-      <HistoryDrawer open={historyOpen} onClose={() => setHistoryOpen(false)} />
+      {!visibility.hideHistory ? (
+        <HistoryDrawer open={historyOpen} onClose={() => setHistoryOpen(false)} />
+      ) : null}
 
       <main className="flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-20">
-        <GreetingHeadline />
+        {!visibility.hideGreeting ? <GreetingHeadline /> : null}
         {features.spotlight ? (
           <div className="relative z-50 w-full animate-fade-in-up">
             <Spotlight onActiveChange={onSpotlightActiveChange} />

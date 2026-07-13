@@ -1,5 +1,7 @@
-import type { Thumbnail, ThumbnailGroup } from "@/utilities/types";
+import type { Thumbnail, ThumbnailGroup, ThumbnailSettings } from "@/utilities/types";
 import { getFaviconUrl } from "@/utilities/favicon";
+
+const BOOKMARK_EXPORT_FOLDER_TITLE = "Oh My Tab Shortcuts";
 
 export interface BookmarkImportResult {
   ungrouped: Thumbnail[];
@@ -96,4 +98,122 @@ export function importBrowserBookmarks(): Promise<BookmarkImportResult> {
       resolve(acc);
     });
   });
+}
+
+function getBookmarkError(): Error | null {
+  const message = chrome.runtime?.lastError?.message;
+  return message ? new Error(message) : null;
+}
+
+function createBookmark(
+  bookmark: chrome.bookmarks.BookmarkCreateArg
+): Promise<chrome.bookmarks.BookmarkTreeNode> {
+  return new Promise((resolve, reject) => {
+    chrome.bookmarks.create(bookmark, (node) => {
+      const error = getBookmarkError();
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(node);
+    });
+  });
+}
+
+function removeBookmarkTree(id: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    chrome.bookmarks.removeTree(id, () => {
+      const error = getBookmarkError();
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve();
+    });
+  });
+}
+
+function searchBookmarks(
+  query: chrome.bookmarks.BookmarkSearchQuery
+): Promise<chrome.bookmarks.BookmarkTreeNode[]> {
+  return new Promise((resolve, reject) => {
+    chrome.bookmarks.search(query, (nodes) => {
+      const error = getBookmarkError();
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(nodes);
+    });
+  });
+}
+
+function getBookmarkTree(): Promise<chrome.bookmarks.BookmarkTreeNode[]> {
+  return new Promise((resolve, reject) => {
+    chrome.bookmarks.getTree((roots) => {
+      const error = getBookmarkError();
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(roots);
+    });
+  });
+}
+
+async function getExportParentId(): Promise<string> {
+  const roots = await getBookmarkTree();
+  const root = roots[0];
+  const bookmarksBar = root?.children?.find(
+    (node) => node.id === "1" || node.title === "Bookmarks Bar"
+  );
+  return bookmarksBar?.id ?? root?.children?.[0]?.id ?? root.id;
+}
+
+async function removeExistingExportFolders(parentId: string): Promise<void> {
+  const matches = await searchBookmarks({ title: BOOKMARK_EXPORT_FOLDER_TITLE });
+  const folders = matches.filter(
+    (node) => !node.url && node.parentId === parentId
+  );
+
+  await Promise.all(folders.map((folder) => removeBookmarkTree(folder.id)));
+}
+
+async function createShortcutBookmarks(
+  parentId: string,
+  thumbnails: Thumbnail[]
+): Promise<void> {
+  for (const thumbnail of thumbnails) {
+    await createBookmark({
+      parentId,
+      title: thumbnail.name,
+      url: thumbnail.url,
+    });
+  }
+}
+
+export async function exportShortcutsToBrowserBookmarks(
+  thumbnails: Pick<ThumbnailSettings, "list" | "groups">
+): Promise<void> {
+  if (!isBookmarksAvailable()) {
+    return;
+  }
+
+  const parentId = await getExportParentId();
+  await removeExistingExportFolders(parentId);
+
+  const exportFolder = await createBookmark({
+    parentId,
+    title: BOOKMARK_EXPORT_FOLDER_TITLE,
+  });
+
+  await createShortcutBookmarks(exportFolder.id, thumbnails.list);
+
+  for (const group of thumbnails.groups) {
+    const groupFolder = await createBookmark({
+      parentId: exportFolder.id,
+      title: group.name,
+    });
+    await createShortcutBookmarks(groupFolder.id, group.thumbnails);
+  }
 }

@@ -10,11 +10,13 @@ import type {
   Thumbnail,
   ThumbnailGroup,
   ThumbnailSettings,
+  VisibilitySettings,
 } from "@/utilities/types";
 import {
   DEFAULT_AI_AGENT_ID,
   DEFAULT_BACKGROUND,
   DEFAULT_FEATURE_TOGGLES,
+  DEFAULT_VISIBILITY_SETTINGS,
   DEFAULT_QUOTES,
   DEFAULT_SEARCH_ENGINE_ID,
   DEFAULT_THUMBNAILS,
@@ -27,6 +29,7 @@ interface SettingsState {
   thumbnails: ThumbnailSettings;
   background: BackgroundSettings;
   features: FeatureToggles;
+  visibility: VisibilitySettings;
   quotes: QuoteSettings;
   /** True once the first-run onboarding (bookmark import) has been handled. */
   onboarded: boolean;
@@ -62,6 +65,7 @@ interface SettingsState {
   setBackground: (patch: Partial<BackgroundSettings>) => void;
 
   toggleFeature: (feature: FeatureKey, enabled: boolean) => void;
+  setVisibility: (patch: Partial<VisibilitySettings>) => void;
 
   setQuotesHidden: (hidden: boolean) => void;
   setQuotesFrequency: (frequency: QuoteFrequency) => void;
@@ -80,6 +84,7 @@ export const useSettingsStore = create<SettingsState>()(
       thumbnails: DEFAULT_THUMBNAILS,
       background: DEFAULT_BACKGROUND,
       features: DEFAULT_FEATURE_TOGGLES,
+      visibility: DEFAULT_VISIBILITY_SETTINGS,
       quotes: DEFAULT_QUOTES,
       onboarded: false,
 
@@ -204,6 +209,11 @@ export const useSettingsStore = create<SettingsState>()(
           features: { ...state.features, [feature]: enabled },
         })),
 
+      setVisibility: (patch) =>
+        set((state) => ({
+          visibility: { ...state.visibility, ...patch },
+        })),
+
       setQuotesHidden: (hidden) =>
         set((state) => ({ quotes: { ...state.quotes, hidden } })),
 
@@ -218,13 +228,14 @@ export const useSettingsStore = create<SettingsState>()(
           thumbnails: DEFAULT_THUMBNAILS,
           background: DEFAULT_BACKGROUND,
           features: DEFAULT_FEATURE_TOGGLES,
+          visibility: DEFAULT_VISIBILITY_SETTINGS,
           quotes: DEFAULT_QUOTES,
           onboarded: true,
         }),
     }),
     {
       name: STORAGE_KEY,
-      version: 5,
+      version: 6,
       migrate: (persisted, version) => {
         const state = persisted as SettingsState;
         if (version < 2 && state?.features) {
@@ -259,6 +270,12 @@ export const useSettingsStore = create<SettingsState>()(
         if (version < 5 && !state?.quotes) {
           // Seed quote settings added in v5.
           state.quotes = DEFAULT_QUOTES;
+        }
+        if (version < 6) {
+          state.visibility = {
+            ...DEFAULT_VISIBILITY_SETTINGS,
+            ...(state?.visibility ?? {}),
+          };
         }
         return state;
       },
