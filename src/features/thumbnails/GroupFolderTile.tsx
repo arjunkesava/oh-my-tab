@@ -3,6 +3,7 @@ import type { ThumbnailGroup } from "@/utilities/types";
 import { getMonogram } from "@/utilities/url";
 import { t } from "@/utilities/i18n";
 import { EditIcon, FolderIcon, TrashIcon } from "@/components/icons";
+import { cn } from "@/lib/utils";
 
 interface GroupFolderTileProps {
   group: ThumbnailGroup;
@@ -11,6 +12,17 @@ interface GroupFolderTileProps {
   onOpen: (group: ThumbnailGroup) => void;
   onEdit: (group: ThumbnailGroup) => void;
   onDelete: (group: ThumbnailGroup) => void;
+  // Drag-and-drop
+  draggable?: boolean;
+  isDragging?: boolean;
+  isDropTarget?: boolean;
+  insertAfter?: boolean;
+  /** When true, highlights the tile as an "add into group" drop zone. */
+  isDropIntoTarget?: boolean;
+  onDragStart?: (id: string) => void;
+  onDragOver?: (id: string, insertAfter: boolean) => void;
+  onDrop?: (id: string) => void;
+  onDragEnd?: () => void;
 }
 
 /** A single mini preview cell shown inside the folder squircle. */
@@ -46,6 +58,15 @@ export function GroupFolderTile({
   onOpen,
   onEdit,
   onDelete,
+  draggable = false,
+  isDragging = false,
+  isDropTarget = false,
+  insertAfter = false,
+  isDropIntoTarget = false,
+  onDragStart,
+  onDragOver,
+  onDrop,
+  onDragEnd,
 }: GroupFolderTileProps) {
   const [hovered, setHovered] = useState(false);
   const previews = group.thumbnails.slice(0, 4);
@@ -59,12 +80,38 @@ export function GroupFolderTile({
   return (
     <button
       type="button"
+      draggable={draggable}
       onClick={() => onOpen(group)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onDragStart={(e) => {
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", group.id);
+        const el = e.currentTarget;
+        e.dataTransfer.setDragImage(el, el.offsetWidth / 2, el.offsetHeight / 2);
+        onDragStart?.(group.id);
+      }}
+      onDragOver={(e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        const rect = e.currentTarget.getBoundingClientRect();
+        onDragOver?.(group.id, e.clientX > rect.left + rect.width / 2);
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        onDrop?.(group.id);
+      }}
+      onDragEnd={() => onDragEnd?.()}
       aria-label={group.name}
       title={group.name}
-      className="group relative flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-white/60"
+      className={cn(
+        "group relative flex flex-col items-center gap-2 rounded-2xl p-2 outline-none transition-all duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-white/60",
+        draggable && "cursor-grab active:cursor-grabbing select-none",
+        isDragging && "opacity-30 scale-95",
+        isDropTarget && !insertAfter && "shadow-[-3px_0_0_0_rgba(96,165,250,0.8)]",
+        isDropTarget && insertAfter && "shadow-[3px_0_0_0_rgba(96,165,250,0.8)]",
+        isDropIntoTarget && "ring-2 ring-green-400/80 ring-offset-1 ring-offset-transparent scale-110",
+      )}
       style={{ width: size + 24 }}
     >
       {/* Folder squircle with a 2×2 preview grid — matches thumbnail footprint */}

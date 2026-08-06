@@ -51,6 +51,7 @@ export function GeneralSection() {
   const setAiAgent = useSettingsStore((state) => state.setAiAgent);
   const toggleFeature = useSettingsStore((state) => state.toggleFeature);
   const setVisibility = useSettingsStore((state) => state.setVisibility);
+  const setThumbnailLayout = useSettingsStore((state) => state.setThumbnailLayout);
   const importThumbnails = useSettingsStore((state) => state.importThumbnails);
   const quotesHidden = useSettingsStore((state) => state.quotes.hidden);
   const quoteFrequency = useSettingsStore((state) => state.quotes.frequency);
@@ -302,6 +303,18 @@ export function GeneralSection() {
             id="visibility-hide-groups"
             checked={visibility.hideGroups}
             onCheckedChange={(checked) => setVisibility({ hideGroups: checked })}
+          />
+        </div>
+        <div className="flex items-center justify-between rounded-lg border p-3">
+          <Label htmlFor="allow-reposition">
+            {t("settings.general.allowReposition")}
+          </Label>
+          <Switch
+            id="allow-reposition"
+            checked={thumbnails.allowReposition}
+            onCheckedChange={(checked) =>
+              setThumbnailLayout({ allowReposition: checked })
+            }
           />
         </div>
       </section>

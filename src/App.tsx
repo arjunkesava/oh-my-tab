@@ -153,6 +153,16 @@ function App() {
       <QuoteCard />
 
       <BookmarkImportModal />
+
+      {/* Feedback button */}
+      <a
+        href="https://forms.gle/1toCPanV36W6dkBHA"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-4 right-4 z-50 rounded-full bg-black/40 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur-sm transition-colors hover:bg-black/60 hover:text-white"
+      >
+        Provide feedback on "Oh My Tab" extension
+      </a>
     </div>
   );
 }

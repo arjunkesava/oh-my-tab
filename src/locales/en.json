@@ -125,6 +125,7 @@
   "settings.general.hideGreeting": "Hide greetings",
   "settings.general.hideDateTime": "Hide date and time",
   "settings.general.hideGroups": "Hide groups",
+  "settings.general.allowReposition": "Allow reordering shortcuts & groups",
   "settings.general.featuresHint": "Show or hide the main tab features.",
   "settings.general.theme": "Theme",
   "settings.general.theme.light": "Light",

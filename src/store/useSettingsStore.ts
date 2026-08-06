@@ -38,7 +38,7 @@ interface SettingsState {
   setAiAgent: (id: string) => void;
   setTheme: (theme: ThemeMode) => void;
 
-  setThumbnailLayout: (patch: Partial<Pick<ThumbnailSettings, "columns" | "size" | "gap" | "hideAddButton" | "hideNewGroupButton">>) => void;
+  setThumbnailLayout: (patch: Partial<Pick<ThumbnailSettings, "columns" | "size" | "gap" | "hideAddButton" | "hideNewGroupButton" | "allowReposition">>) => void;
   addThumbnail: (thumbnail: Thumbnail) => void;
   updateThumbnail: (id: string, patch: Partial<Thumbnail>) => void;
   removeThumbnail: (id: string) => void;
@@ -49,6 +49,15 @@ interface SettingsState {
   addThumbnailToGroup: (groupId: string, thumbnail: Thumbnail) => void;
   updateThumbnailInGroup: (groupId: string, id: string, patch: Partial<Thumbnail>) => void;
   removeThumbnailFromGroup: (groupId: string, id: string) => void;
+
+  /** Reorder the flat thumbnail list (used in ThumbnailGrid mode). */
+  reorderThumbnails: (newList: Thumbnail[]) => void;
+  /** Reorder thumbnails inside a group. */
+  reorderThumbnailsInGroup: (groupId: string, newList: Thumbnail[]) => void;
+  /** Persist a new combined display order for the groups overview. */
+  reorderOverview: (newOrder: string[]) => void;
+  /** Move an ungrouped thumbnail into a group. */
+  moveThumbnailToGroup: (thumbnailId: string, groupId: string) => void;
 
   /**
    * Merges imported ungrouped shortcuts and groups into the existing sets.
@@ -100,6 +109,9 @@ export const useSettingsStore = create<SettingsState>()(
           thumbnails: {
             ...state.thumbnails,
             list: [...state.thumbnails.list, thumbnail],
+            overviewOrder: state.thumbnails.overviewOrder
+              ? [...state.thumbnails.overviewOrder, thumbnail.id]
+              : undefined,
           },
         })),
 
@@ -118,6 +130,9 @@ export const useSettingsStore = create<SettingsState>()(
           thumbnails: {
             ...state.thumbnails,
             list: state.thumbnails.list.filter((item) => item.id !== id),
+            overviewOrder: state.thumbnails.overviewOrder
+              ? state.thumbnails.overviewOrder.filter((oid) => oid !== id)
+              : undefined,
           },
         })),
 
@@ -126,6 +141,9 @@ export const useSettingsStore = create<SettingsState>()(
           thumbnails: {
             ...state.thumbnails,
             groups: [...state.thumbnails.groups, group],
+            overviewOrder: state.thumbnails.overviewOrder
+              ? [...state.thumbnails.overviewOrder, group.id]
+              : undefined,
           },
         })),
 
@@ -144,6 +162,9 @@ export const useSettingsStore = create<SettingsState>()(
           thumbnails: {
             ...state.thumbnails,
             groups: state.thumbnails.groups.filter((g) => g.id !== id),
+            overviewOrder: state.thumbnails.overviewOrder
+              ? state.thumbnails.overviewOrder.filter((oid) => oid !== id)
+              : undefined,
           },
         })),
 
@@ -188,6 +209,46 @@ export const useSettingsStore = create<SettingsState>()(
           },
         })),
 
+      reorderThumbnails: (newList) =>
+        set((state) => ({
+          thumbnails: { ...state.thumbnails, list: newList },
+        })),
+
+      reorderThumbnailsInGroup: (groupId, newList) =>
+        set((state) => ({
+          thumbnails: {
+            ...state.thumbnails,
+            groups: state.thumbnails.groups.map((g) =>
+              g.id === groupId ? { ...g, thumbnails: newList } : g
+            ),
+          },
+        })),
+
+      reorderOverview: (newOrder) =>
+        set((state) => ({
+          thumbnails: { ...state.thumbnails, overviewOrder: newOrder },
+        })),
+
+      moveThumbnailToGroup: (thumbnailId, groupId) =>
+        set((state) => {
+          const thumbnail = state.thumbnails.list.find((t) => t.id === thumbnailId);
+          if (!thumbnail) return state;
+          return {
+            thumbnails: {
+              ...state.thumbnails,
+              list: state.thumbnails.list.filter((t) => t.id !== thumbnailId),
+              groups: state.thumbnails.groups.map((g) =>
+                g.id === groupId
+                  ? { ...g, thumbnails: [...g.thumbnails, thumbnail] }
+                  : g
+              ),
+              overviewOrder: state.thumbnails.overviewOrder
+                ? state.thumbnails.overviewOrder.filter((id) => id !== thumbnailId)
+                : undefined,
+            },
+          };
+        }),
+
       importThumbnails: ({ ungrouped = [], groups = [], replace = false }) =>
         set((state) => ({
           thumbnails: {
@@ -196,6 +257,8 @@ export const useSettingsStore = create<SettingsState>()(
             groups: replace
               ? groups
               : [...state.thumbnails.groups, ...groups],
+            // Reset overviewOrder on import so items appear in natural order.
+            overviewOrder: undefined,
           },
         })),
 
@@ -235,7 +298,7 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 6,
+      version: 7,
       migrate: (persisted, version) => {
         const state = persisted as SettingsState;
         if (version < 2 && state?.features) {
@@ -276,6 +339,12 @@ export const useSettingsStore = create<SettingsState>()(
             ...DEFAULT_VISIBILITY_SETTINGS,
             ...(state?.visibility ?? {}),
           };
+        }
+        if (version < 7 && state?.thumbnails) {
+          // Enable reposition by default for existing users.
+          if (state.thumbnails.allowReposition === undefined) {
+            state.thumbnails.allowReposition = true;
+          }
         }
         return state;
       },

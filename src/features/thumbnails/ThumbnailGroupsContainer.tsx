@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { t } from "@/utilities/i18n";
 import { GroupFolderTile } from "@/features/thumbnails/GroupFolderTile";
@@ -16,10 +16,16 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
+type OverviewItem =
+  | { type: "thumbnail"; data: Thumbnail }
+  | { type: "group"; data: ThumbnailGroup };
+
 export function ThumbnailGroupsContainer() {
   const thumbnails = useSettingsStore((s) => s.thumbnails);
   const addGroup = useSettingsStore((s) => s.addGroup);
   const removeGroup = useSettingsStore((s) => s.removeGroup);
+  const reorderOverview = useSettingsStore((s) => s.reorderOverview);
+  const moveThumbnailToGroup = useSettingsStore((s) => s.moveThumbnailToGroup);
 
   const [activeGroupId, setActiveGroupId] = useState<string | null>(null);
   const [startRenaming, setStartRenaming] = useState(false);
@@ -31,6 +37,16 @@ export function ThumbnailGroupsContainer() {
   const [thumbModalOpen, setThumbModalOpen] = useState(false);
   const [editingThumbnail, setEditingThumbnail] = useState<Thumbnail | null>(null);
 
+  // Drag-and-drop state for the overview.
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dragType, setDragType] = useState<"thumbnail" | "group" | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [insertAfter, setInsertAfter] = useState(false);
+  /** ID of the group tile that is highlighted as a "move into group" target. */
+  const [dropIntoGroupId, setDropIntoGroupId] = useState<string | null>(null);
+
+  const allowReposition = thumbnails.allowReposition;
+
   const activeGroup =
     thumbnails.groups.find((g) => g.id === activeGroupId) ?? null;
 
@@ -41,6 +57,34 @@ export function ThumbnailGroupsContainer() {
       setStartRenaming(false);
     }
   }, [activeGroupId, activeGroup]);
+
+  /**
+   * Build the combined overview item list, respecting overviewOrder when set.
+   * Items not present in overviewOrder are appended at the end (e.g. newly
+   * added after the first reorder).
+   */
+  const overviewItems = useMemo<OverviewItem[]>(() => {
+    const { list, groups, overviewOrder } = thumbnails;
+    if (overviewOrder && overviewOrder.length > 0) {
+      const allMap = new Map<string, OverviewItem>();
+      list.forEach((t) => allMap.set(t.id, { type: "thumbnail", data: t }));
+      groups.forEach((g) => allMap.set(g.id, { type: "group", data: g }));
+      const result: OverviewItem[] = [];
+      for (const id of overviewOrder) {
+        const item = allMap.get(id);
+        if (item) result.push(item);
+      }
+      // Append anything not yet tracked in overviewOrder.
+      allMap.forEach((item, id) => {
+        if (!overviewOrder.includes(id)) result.push(item);
+      });
+      return result;
+    }
+    return [
+      ...list.map((t): OverviewItem => ({ type: "thumbnail", data: t })),
+      ...groups.map((g): OverviewItem => ({ type: "group", data: g })),
+    ];
+  }, [thumbnails]);
 
   const openGroup = (group: ThumbnailGroup, rename = false) => {
     setStartRenaming(rename);
@@ -69,6 +113,71 @@ export function ThumbnailGroupsContainer() {
     setEditingThumbnail(thumbnail);
     setThumbModalOpen(true);
   };
+
+  // ── Drag-and-drop handlers ─────────────────────────────────────
+
+  const handleDragStart = (id: string, type: "thumbnail" | "group") => {
+    setDragId(id);
+    setDragType(type);
+    setDragOverId(null);
+    setDropIntoGroupId(null);
+  };
+
+  /**
+   * When dragging a thumbnail over a group tile: highlight it as a drop-into
+   * target instead of showing a reorder indicator. Groups dragged over groups
+   * just reorder.
+   */
+  const handleDragOver = (id: string, after: boolean) => {
+    if (id === dragId) return;
+    const overItem = overviewItems.find((i) => i.data.id === id);
+    if (dragType === "thumbnail" && overItem?.type === "group") {
+      // Hovering a thumbnail over a group folder → "move into" mode.
+      setDropIntoGroupId(id);
+      setDragOverId(null);
+    } else {
+      setDropIntoGroupId(null);
+      setDragOverId(id);
+      setInsertAfter(after);
+    }
+  };
+
+  const handleDrop = (id: string) => {
+    if (!dragId) { clearDrag(); return; }
+
+    // Drop into group: move thumbnail into the group.
+    if (dropIntoGroupId && dropIntoGroupId === id && dragType === "thumbnail") {
+      moveThumbnailToGroup(dragId, id);
+      clearDrag();
+      return;
+    }
+
+    if (dragId === id) { clearDrag(); return; }
+
+    // Reorder within the overview list.
+    const fromIndex = overviewItems.findIndex((i) => i.data.id === dragId);
+    if (fromIndex === -1) { clearDrag(); return; }
+
+    const newItems = [...overviewItems];
+    const [moved] = newItems.splice(fromIndex, 1);
+    const toIndex = newItems.findIndex((i) => i.data.id === id);
+    if (toIndex === -1) { clearDrag(); return; }
+
+    newItems.splice(insertAfter ? toIndex + 1 : toIndex, 0, moved);
+    reorderOverview(newItems.map((i) => i.data.id));
+    clearDrag();
+  };
+
+  const handleDragEnd = () => clearDrag();
+
+  const clearDrag = () => {
+    setDragId(null);
+    setDragType(null);
+    setDragOverId(null);
+    setDropIntoGroupId(null);
+  };
+
+  // ──────────────────────────────────────────────────────────────
 
   const itemWidth = thumbnails.size + 24;
   const rowMaxWidth =
@@ -102,27 +211,46 @@ export function ThumbnailGroupsContainer() {
               maxWidth: `min(90vw, ${rowMaxWidth}px)`,
             }}
           >
-            {/* Ungrouped, top-level shortcuts */}
-            {thumbnails.list.map((thumbnail) => (
-              <ThumbnailItem
-                key={thumbnail.id}
-                thumbnail={thumbnail}
-                size={thumbnails.size}
-                onEdit={openEditThumbnail}
-              />
-            ))}
-
-            {/* Group folders */}
-            {thumbnails.groups.map((group) => (
-              <GroupFolderTile
-                key={group.id}
-                group={group}
-                size={thumbnails.size}
-                onOpen={openGroup}
-                onEdit={(g) => openGroup(g, true)}
-                onDelete={(g) => setDeleteTarget(g)}
-              />
-            ))}
+            {/* Combined overview: ungrouped thumbnails + group folders in overviewOrder. */}
+            {overviewItems.map((item) => {
+              if (item.type === "thumbnail") {
+                return (
+                  <ThumbnailItem
+                    key={item.data.id}
+                    thumbnail={item.data}
+                    size={thumbnails.size}
+                    onEdit={openEditThumbnail}
+                    draggable={allowReposition}
+                    isDragging={dragId === item.data.id}
+                    isDropTarget={dragOverId === item.data.id}
+                    insertAfter={insertAfter}
+                    onDragStart={(id) => handleDragStart(id, "thumbnail")}
+                    onDragOver={handleDragOver}
+                    onDrop={handleDrop}
+                    onDragEnd={handleDragEnd}
+                  />
+                );
+              }
+              return (
+                <GroupFolderTile
+                  key={item.data.id}
+                  group={item.data}
+                  size={thumbnails.size}
+                  onOpen={openGroup}
+                  onEdit={(g) => openGroup(g, true)}
+                  onDelete={(g) => setDeleteTarget(g)}
+                  draggable={allowReposition}
+                  isDragging={dragId === item.data.id}
+                  isDropTarget={dragOverId === item.data.id}
+                  insertAfter={insertAfter}
+                  isDropIntoTarget={dropIntoGroupId === item.data.id}
+                  onDragStart={(id) => handleDragStart(id, "group")}
+                  onDragOver={handleDragOver}
+                  onDrop={handleDrop}
+                  onDragEnd={handleDragEnd}
+                />
+              );
+            })}
 
             {/* Add-shortcut tile (ungrouped) */}
             {!thumbnails.hideAddButton && (

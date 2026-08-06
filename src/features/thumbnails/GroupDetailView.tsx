@@ -46,6 +46,7 @@ export function GroupDetailView({
   const addThumbnailToGroup = useSettingsStore((s) => s.addThumbnailToGroup);
   const updateThumbnailInGroup = useSettingsStore((s) => s.updateThumbnailInGroup);
   const removeThumbnailFromGroup = useSettingsStore((s) => s.removeThumbnailFromGroup);
+  const reorderThumbnailsInGroup = useSettingsStore((s) => s.reorderThumbnailsInGroup);
 
   const [isEditingName, setIsEditingName] = useState(startRenaming);
   const [nameValue, setNameValue] = useState(group.name);
@@ -53,6 +54,13 @@ export function GroupDetailView({
   const [modalOpen, setModalOpen] = useState(false);
   const [editingThumbnail, setEditingThumbnail] = useState<Thumbnail | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Drag state for reordering within the group
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [insertAfter, setInsertAfter] = useState(false);
+
+  const allowReposition = thumbnailSettings.allowReposition;
 
   useEffect(() => {
     if (!isEditingName) setNameValue(group.name);
@@ -93,6 +101,43 @@ export function GroupDetailView({
   const openEdit = (thumbnail: Thumbnail) => {
     setEditingThumbnail(thumbnail);
     setModalOpen(true);
+  };
+
+  const handleDragStart = (id: string) => {
+    setDragId(id);
+    setDragOverId(null);
+  };
+
+  const handleDragOver = (id: string, after: boolean) => {
+    if (id === dragId) return;
+    setDragOverId(id);
+    setInsertAfter(after);
+  };
+
+  const handleDrop = (id: string) => {
+    if (!dragId || dragId === id) {
+      setDragId(null);
+      setDragOverId(null);
+      return;
+    }
+    const list = group.thumbnails;
+    const fromIndex = list.findIndex((t) => t.id === dragId);
+    if (fromIndex === -1) { setDragId(null); setDragOverId(null); return; }
+
+    const newList = [...list];
+    const [moved] = newList.splice(fromIndex, 1);
+    const toIndex = newList.findIndex((t) => t.id === id);
+    if (toIndex === -1) { setDragId(null); setDragOverId(null); return; }
+
+    newList.splice(insertAfter ? toIndex + 1 : toIndex, 0, moved);
+    reorderThumbnailsInGroup(group.id, newList);
+    setDragId(null);
+    setDragOverId(null);
+  };
+
+  const handleDragEnd = () => {
+    setDragId(null);
+    setDragOverId(null);
   };
 
   const itemWidth = thumbnailSettings.size + 24;
@@ -185,6 +230,14 @@ export function GroupDetailView({
             thumbnail={thumbnail}
             size={thumbnailSettings.size}
             onEdit={openEdit}
+            draggable={allowReposition}
+            isDragging={dragId === thumbnail.id}
+            isDropTarget={dragOverId === thumbnail.id}
+            insertAfter={insertAfter}
+            onDragStart={handleDragStart}
+            onDragOver={handleDragOver}
+            onDrop={handleDrop}
+            onDragEnd={handleDragEnd}
           />
         ))}
 

@@ -431,6 +431,7 @@ export const DEFAULT_THUMBNAILS: ThumbnailSettings = {
   gap: 24,
   hideAddButton: false,
   hideNewGroupButton: false,
+  allowReposition: true,
   // Fixed default layout used on first install: a handful of top shortcuts
   // plus a "Chat" group. Kept intentionally stable across releases.
   list: ["youtube", "chatgpt", "gmail", "pinterest", "instagram", "netflix", "linkedin"].map(

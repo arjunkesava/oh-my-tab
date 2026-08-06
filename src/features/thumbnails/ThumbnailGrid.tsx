@@ -8,8 +8,16 @@ import { PlusIcon } from "@/components/icons";
 
 export function ThumbnailGrid() {
   const thumbnails = useSettingsStore((state) => state.thumbnails);
+  const reorderThumbnails = useSettingsStore((state) => state.reorderThumbnails);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Thumbnail | null>(null);
+
+  // Drag state
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [insertAfter, setInsertAfter] = useState(false);
+
+  const allowReposition = thumbnails.allowReposition;
 
   const openAdd = () => {
     setEditing(null);
@@ -19,6 +27,43 @@ export function ThumbnailGrid() {
   const openEdit = (thumbnail: Thumbnail) => {
     setEditing(thumbnail);
     setModalOpen(true);
+  };
+
+  const handleDragStart = (id: string) => {
+    setDragId(id);
+    setDragOverId(null);
+  };
+
+  const handleDragOver = (id: string, after: boolean) => {
+    if (id === dragId) return;
+    setDragOverId(id);
+    setInsertAfter(after);
+  };
+
+  const handleDrop = (id: string) => {
+    if (!dragId || dragId === id) {
+      setDragId(null);
+      setDragOverId(null);
+      return;
+    }
+    const list = thumbnails.list;
+    const fromIndex = list.findIndex((t) => t.id === dragId);
+    if (fromIndex === -1) { setDragId(null); setDragOverId(null); return; }
+
+    const newList = [...list];
+    const [moved] = newList.splice(fromIndex, 1);
+    const toIndex = newList.findIndex((t) => t.id === id);
+    if (toIndex === -1) { setDragId(null); setDragOverId(null); return; }
+
+    newList.splice(insertAfter ? toIndex + 1 : toIndex, 0, moved);
+    reorderThumbnails(newList);
+    setDragId(null);
+    setDragOverId(null);
+  };
+
+  const handleDragEnd = () => {
+    setDragId(null);
+    setDragOverId(null);
   };
 
   // Constrain the row width so it wraps at exactly `columns` items.
@@ -41,6 +86,14 @@ export function ThumbnailGrid() {
             thumbnail={thumbnail}
             size={thumbnails.size}
             onEdit={openEdit}
+            draggable={allowReposition}
+            isDragging={dragId === thumbnail.id}
+            isDropTarget={dragOverId === thumbnail.id}
+            insertAfter={insertAfter}
+            onDragStart={handleDragStart}
+            onDragOver={handleDragOver}
+            onDrop={handleDrop}
+            onDragEnd={handleDragEnd}
           />
         ))}
 

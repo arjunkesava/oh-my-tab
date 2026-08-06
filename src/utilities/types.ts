@@ -95,9 +95,17 @@ export interface ThumbnailSettings {
   gap: number;
   hideAddButton: boolean;
   hideNewGroupButton: boolean;
+  /** When true, thumbnails and groups can be reordered via drag-and-drop. */
+  allowReposition: boolean;
   /** Ungrouped, top-level shortcuts (shown alongside group folders). */
   list: Thumbnail[];
   groups: ThumbnailGroup[];
+  /**
+   * Combined display order for the groups overview (list of IDs for both
+   * ungrouped thumbnails and group folders). When absent the default order
+   * is: all ungrouped thumbnails first, then all groups.
+   */
+  overviewOrder?: string[];
 }
 
 export type FeatureKey = "spotlight" | "search" | "aiAgent" | "thumbnails";
