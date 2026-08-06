@@ -6,7 +6,7 @@ import type { QuoteFrequency } from "@/utilities/types";
 import {
   exportShortcutsToBrowserBookmarks,
   importBrowserBookmarks,
-  isBookmarksAvailable,
+  isBookmarksSupported,
 } from "@/utilities/bookmarks";
 import { t } from "@/utilities/i18n";
 import { Label } from "@/components/ui/label";
@@ -58,7 +58,7 @@ export function GeneralSection() {
   const setQuotesFrequency = useSettingsStore(
     (state) => state.setQuotesFrequency
   );
-  const bookmarksAvailable = isBookmarksAvailable();
+  const bookmarksAvailable = isBookmarksSupported();
 
   const handleImportBookmarks = async (replace: boolean) => {
     setBookmarkBusy(true);

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import {
   importBrowserBookmarks,
-  isBookmarksAvailable,
+  isBookmarksSupported,
 } from "@/utilities/bookmarks";
 import { t } from "@/utilities/i18n";
 import {
@@ -31,7 +31,7 @@ export function BookmarkImportModal() {
 
   useEffect(() => {
     if (onboarded) return;
-    if (isBookmarksAvailable()) {
+    if (isBookmarksSupported()) {
       setOpen(true);
     } else {
       // Nothing to import (e.g. dev preview) — complete onboarding silently.

@@ -13,10 +13,9 @@
     "service_worker": "src/background.ts",
     "type": "module"
   },
-  "permissions": ["history", "bookmarks"],
-  "host_permissions": [
-    "<all_urls>"
-  ],
+  "permissions": [],
+  "optional_permissions": ["history", "bookmarks"],
+  "optional_host_permissions": ["<all_urls>"],
   "chrome_url_overrides": {
     "newtab": "index.html"
   }

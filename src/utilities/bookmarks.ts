@@ -1,5 +1,6 @@
 import type { Thumbnail, ThumbnailGroup, ThumbnailSettings } from "@/utilities/types";
 import { getFaviconUrl } from "@/utilities/favicon";
+import { isExtensionContext, requestPermission } from "@/utilities/permissions";
 
 const BOOKMARK_EXPORT_FOLDER_TITLE = "Oh My Tab Shortcuts";
 
@@ -8,7 +9,16 @@ export interface BookmarkImportResult {
   groups: ThumbnailGroup[];
 }
 
-/** True when the extension bookmarks API is available (i.e. inside Chrome). */
+/**
+ * True when the bookmarks feature can be offered at all — i.e. we're inside an
+ * extension context. The `bookmarks` permission itself is optional and may not
+ * be granted yet; call `requestPermission("bookmarks")` before using the API.
+ */
+export function isBookmarksSupported(): boolean {
+  return isExtensionContext();
+}
+
+/** True when the bookmarks API is available right now (permission granted). */
 export function isBookmarksAvailable(): boolean {
   return (
     typeof chrome !== "undefined" &&
@@ -78,16 +88,17 @@ function collect(
 
 /**
  * Reads the browser's bookmark tree and converts it into ungrouped shortcuts
- * plus groups (from bookmark folders). Resolves with empty arrays when the
- * bookmarks API is unavailable.
+ * plus groups (from bookmark folders). Requests the optional `bookmarks`
+ * permission first; resolves with empty arrays when it is denied or the API is
+ * unavailable.
  */
-export function importBrowserBookmarks(): Promise<BookmarkImportResult> {
-  return new Promise((resolve) => {
-    if (!isBookmarksAvailable()) {
-      resolve({ ungrouped: [], groups: [] });
-      return;
-    }
+export async function importBrowserBookmarks(): Promise<BookmarkImportResult> {
+  const granted = await requestPermission("bookmarks");
+  if (!granted || !isBookmarksAvailable()) {
+    return { ungrouped: [], groups: [] };
+  }
 
+  return new Promise((resolve) => {
     chrome.bookmarks.getTree((roots) => {
       const acc: BookmarkImportResult = { ungrouped: [], groups: [] };
       for (const root of roots) {
@@ -195,7 +206,8 @@ async function createShortcutBookmarks(
 export async function exportShortcutsToBrowserBookmarks(
   thumbnails: Pick<ThumbnailSettings, "list" | "groups">
 ): Promise<void> {
-  if (!isBookmarksAvailable()) {
+  const granted = await requestPermission("bookmarks");
+  if (!granted || !isBookmarksAvailable()) {
     return;
   }
 

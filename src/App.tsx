@@ -11,6 +11,7 @@ import { HistoryButton } from "@/features/history/HistoryButton";
 import { HistoryDrawer } from "@/features/history/HistoryDrawer";
 import { QuoteCard } from "@/features/quotes/QuoteCard";
 import { GreetingHeadline } from "@/components/GreetingHeadline";
+import { requestPermission } from "@/utilities/permissions";
 
 /** Applies the theme class to the document root based on settings. */
 function useTheme() {
@@ -85,6 +86,13 @@ function App() {
     if (active) setHistoryOpen(false);
   }
 
+  // Request the optional `history` permission (from this click gesture) before
+  // opening the drawer. If denied, the drawer still opens and shows the
+  // "unavailable" state.
+  function openHistory(): void {
+    void requestPermission("history").finally(() => setHistoryOpen(true));
+  }
+
   return (
     <div className="relative flex min-h-screen w-full flex-col">
       <BackgroundLayer />
@@ -100,7 +108,7 @@ function App() {
       <header className="flex justify-between p-4 animate-fade-in">
         <div>
           {!visibility.hideHistory ? (
-            <HistoryButton onClick={() => setHistoryOpen(true)} />
+            <HistoryButton onClick={openHistory} />
           ) : null}
         </div>
 

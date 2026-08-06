@@ -101,3 +101,9 @@
 - Add an option in the "Settings -> General" such that the user can choose the frequency of the quotes.
 - The frequency select could be on of "every new tab", "daily", "weekly", "monthly".
 - The default option is "daily".
+
+
+##### Ideas:
+- Add emojis as a thumbnail icons.
+- Add drag and drop support for thumbnails
+- Add reposition option, user can change the drag order also.

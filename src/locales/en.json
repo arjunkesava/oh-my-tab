@@ -85,7 +85,7 @@
   "history.searchPlaceholder": "Search history",
   "history.empty": "No history found.",
   "history.loading": "Loading history…",
-  "history.unavailable": "History is only available inside the extension.",
+  "history.unavailable": "History is only available inside the extension. Please provide access to view your browser history over here.",
   "history.today": "Today",
   "history.yesterday": "Yesterday",
 
